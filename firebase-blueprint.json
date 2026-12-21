@@ -1,0 +1,431 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator granted full back-office access to CLC Imobiliária.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "name", "role", "addedBy", "createdAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Real estate listing managed in the CLC Imobiliária back-office.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "referenceCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 140
+        },
+        "purpose": {
+          "type": "string",
+          "enum": ["venda", "locacao", "lancamento"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["casa", "apartamento", "terreno", "comercial"]
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "neighborhood": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "regionNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "locationDisclosure": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "price": {
+          "type": "number"
+        },
+        "priceLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "condominiumFee": {
+          "type": "number"
+        },
+        "areaTotal": {
+          "type": "number"
+        },
+        "areaBuilt": {
+          "type": "number"
+        },
+        "bedrooms": {
+          "type": "number"
+        },
+        "suites": {
+          "type": "number"
+        },
+        "bathrooms": {
+          "type": "number"
+        },
+        "parkingSpaces": {
+          "type": "number"
+        },
+        "landPurpose": {
+          "type": "string",
+          "enum": ["residencial", "comercial", "loteamento", "misto", ""]
+        },
+        "frontageMeters": {
+          "type": "number"
+        },
+        "topography": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "zoningNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "commercialRooms": {
+          "type": "number"
+        },
+        "ceilingHeight": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 400
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "features": {
+          "type": "array"
+        },
+        "commercialNotes": {
+          "type": "array"
+        },
+        "imageUrls": {
+          "type": "array"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "referenceCode",
+        "title",
+        "purpose",
+        "category",
+        "city",
+        "neighborhood",
+        "areaTotal",
+        "summary",
+        "description",
+        "features",
+        "commercialNotes",
+        "imageUrls",
+        "featured",
+        "published",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Promotional or seasonal real estate campaign displayed on the CLC Imobiliária website.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "eyebrow": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 600
+        },
+        "ctaLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "ctaTarget": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "highlightCity": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "validUntil": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "priority": {
+          "type": "number"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "ctaLabel",
+        "ctaTarget",
+        "active",
+        "priority",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public institutional and commercial settings editable by CLC Imobiliária administrators.",
+      "type": "object",
+      "properties": {
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "phoneDisplay": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "creci": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "responsibleName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "officeAddress": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "officeHours": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "aboutLeaderBio": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "aboutLeaderPhotoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["updatedBy", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Private customer inquiry, visit request, or owner listing submission (PII-isolated; admin read only).",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["property_detail", "contact_page", "advertise_property", "development_interest"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "neighborhood": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "propertyCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["novo", "em_atendimento", "concluido", "arquivado"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["source", "name", "phone", "subject", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Trusted admin allowlist keyed by Firebase Auth UID."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Real estate listings; published items readable publicly, all writes admin-only."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Marketing campaigns and seasonal highlights managed by admins."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public commercial settings document (siteSettings/public) editable by admins."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "PII-isolated lead inbox; public create with strict validation, read/update/delete strictly admin-only."
+    }
+  }
+}

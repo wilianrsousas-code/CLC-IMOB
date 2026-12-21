@@ -1,0 +1,6 @@
+{
+  "name": "CLC Imobiliária",
+  "description": "Plataforma imobiliária digital da CLC Imobiliária — compra, venda, locação de imóveis, terrenos e lançamentos em Franco da Rocha, Caieiras, Francisco Morato, Jundiaí e região da Bacia do Juqueri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
