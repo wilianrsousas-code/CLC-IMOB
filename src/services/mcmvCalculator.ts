@@ -7,6 +7,12 @@
  * Taxas efetivas (CET), subsídios, tetos municipais, seguros obrigatórios (MIP/DFI)
  * e aprovação de crédito dependem exclusivamente de análise oficial da Caixa Econômica
  * Federal ou instituição financeira habilitada.
+ *
+ * Faixas de renda e tetos de imóvel: Portaria MCID nº 333/2026 (DOU 01/04/2026), operada pela
+ * Caixa desde 22/04/2026. Fontes: gov.br/secom (notícia de 04/2026) e Agência Gov (22/04/2026).
+ * Faixas 1 e 2: teto regional de até R$ 275 mil, conforme o porte do município (usamos o máximo).
+ * As taxas de juros e a curva de subsídio abaixo NÃO foram atualizadas com a portaria: são
+ * apenas referência educativa e precisam ser conferidas na tabela atual da Caixa.
  */
 
 export type McmvBracketId = 'faixa-1' | 'faixa-2' | 'faixa-3' | 'faixa-4' | 'sbpe';
@@ -73,8 +79,8 @@ export const MCMV_BRACKETS: McmvBracketInfo[] = [
   {
     id: 'faixa-1',
     name: 'Faixa 1',
-    incomeRangeLabel: 'Até R$ 2.850 / mês',
-    propertyCap: 264000,
+    incomeRangeLabel: 'Até R$ 3.200 / mês',
+    propertyCap: 275000,
     baseAnnualRate: 0.0475,
     fgtsDiscount: 0.005,
     eligibleForSubsidy: true,
@@ -84,8 +90,8 @@ export const MCMV_BRACKETS: McmvBracketInfo[] = [
   {
     id: 'faixa-2',
     name: 'Faixa 2',
-    incomeRangeLabel: 'R$ 2.850,01 a R$ 4.700 / mês',
-    propertyCap: 264000,
+    incomeRangeLabel: 'R$ 3.200,01 a R$ 5.000 / mês',
+    propertyCap: 275000,
     baseAnnualRate: 0.065,
     fgtsDiscount: 0.005,
     eligibleForSubsidy: true,
@@ -95,8 +101,8 @@ export const MCMV_BRACKETS: McmvBracketInfo[] = [
   {
     id: 'faixa-3',
     name: 'Faixa 3',
-    incomeRangeLabel: 'R$ 4.700,01 a R$ 8.600 / mês',
-    propertyCap: 350000,
+    incomeRangeLabel: 'R$ 5.000,01 a R$ 9.600 / mês',
+    propertyCap: 400000,
     baseAnnualRate: 0.0816,
     fgtsDiscount: 0.005,
     eligibleForSubsidy: false,
@@ -106,20 +112,20 @@ export const MCMV_BRACKETS: McmvBracketInfo[] = [
   {
     id: 'faixa-4',
     name: 'Faixa 4 (Classe Média)',
-    incomeRangeLabel: 'R$ 8.600,01 a R$ 12.000 / mês',
-    propertyCap: 500000,
+    incomeRangeLabel: 'R$ 9.600,01 a R$ 13.000 / mês',
+    propertyCap: 600000,
     baseAnnualRate: 0.1,
     fgtsDiscount: 0,
     eligibleForSubsidy: false,
     isMcmv: true,
-    shortNote: 'Faixa ampliada para famílias de classe média com imóveis de até R$ 500 mil.',
+    shortNote: 'Faixa ampliada para famílias de classe média com imóveis de até R$ 600 mil.',
   },
 ];
 
 const SBPE_FALLBACK: McmvBracketInfo = {
   id: 'sbpe',
   name: 'Financiamento Tradicional (SBPE)',
-  incomeRangeLabel: 'Acima de R$ 12.000 / mês',
+  incomeRangeLabel: 'Acima de R$ 13.000 / mês',
   propertyCap: 1500000,
   baseAnnualRate: 0.1099,
   fgtsDiscount: 0,
@@ -137,10 +143,10 @@ function resolveBracket(totalIncome: number, alreadyOwnsProperty: boolean): Mcmv
         'Em regra, quem já possui imóvel residencial próprio na mesma região não se enquadra no MCMV subsidiado.',
     };
   }
-  if (totalIncome <= 2850) return MCMV_BRACKETS[0];
-  if (totalIncome <= 4700) return MCMV_BRACKETS[1];
-  if (totalIncome <= 8600) return MCMV_BRACKETS[2];
-  if (totalIncome <= 12000) return MCMV_BRACKETS[3];
+  if (totalIncome <= 3200) return MCMV_BRACKETS[0];
+  if (totalIncome <= 5000) return MCMV_BRACKETS[1];
+  if (totalIncome <= 9600) return MCMV_BRACKETS[2];
+  if (totalIncome <= 13000) return MCMV_BRACKETS[3];
   return SBPE_FALLBACK;
 }
 
@@ -152,12 +158,12 @@ function estimateIndicativeSubsidy(totalIncome: number, bracket: McmvBracketInfo
   if (!bracket.eligibleForSubsidy || totalIncome <= 0) return 0;
 
   if (bracket.id === 'faixa-1') {
-    const ratio = Math.min(Math.max((totalIncome - 1500) / (2850 - 1500), 0), 1);
+    const ratio = Math.min(Math.max((totalIncome - 1500) / (3200 - 1500), 0), 1);
     return Math.round((55000 - ratio * 23000) / 500) * 500;
   }
 
   if (bracket.id === 'faixa-2') {
-    const ratio = Math.min(Math.max((totalIncome - 2850) / (4700 - 2850), 0), 1);
+    const ratio = Math.min(Math.max((totalIncome - 3200) / (5000 - 3200), 0), 1);
     return Math.round((28000 - ratio * 24000) / 500) * 500;
   }
 

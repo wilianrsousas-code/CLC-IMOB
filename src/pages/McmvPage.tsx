@@ -85,10 +85,10 @@ export function McmvPage() {
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <AppLink
-                  to="/comprar?preco=0-500000"
+                  to="/comprar?preco=0-600000"
                   className="inline-flex min-h-[46px] items-center gap-2 border border-[#222222] px-6 py-3 text-xs font-medium tracking-[0.1em] uppercase text-[#222222] transition-colors hover:bg-[#FAF6EF] whitespace-nowrap"
                 >
-                  <span>Ver imóveis até R$ 500 mil</span>
+                  <span>Ver imóveis até R$ 600 mil</span>
                 </AppLink>
               </div>
             </div>
