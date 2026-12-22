@@ -1,0 +1,2 @@
+# Roteamento do site: toda página abre o index.html (arquivos reais continuam servidos normalmente)
+/*    /index.html   200
