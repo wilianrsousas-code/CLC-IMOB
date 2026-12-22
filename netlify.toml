@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 e Firebase 13 pedem Node recente (Firebase 13 declara Node >= 24.12)
+  NODE_VERSION = "24"
