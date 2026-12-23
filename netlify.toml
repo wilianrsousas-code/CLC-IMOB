@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 e Firebase 13 pedem Node recente (Firebase 13 declara Node >= 24.12)
+  NODE_VERSION = "24"
+  # A "detecção inteligente" de segredos do Netlify barrava a publicação por causa da chave
+  # web do Firebase (firebase-applet-config.json). Essa chave é pública por natureza: vai para
+  # o navegador de todo visitante. A proteção dos dados está nas regras do Firestore
+  # (firestore.rules) e em restringir a chave aos domínios do site no Google Cloud.
+  # A varredura normal de segredos do Netlify continua ligada.
+  SECRETS_SCAN_SMART_DETECTION_ENABLED = "false"

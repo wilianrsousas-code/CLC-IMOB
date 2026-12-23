@@ -15,16 +15,49 @@ interface WhatsAppContextValue {
 
 const WhatsAppContext = createContext<WhatsAppContextValue | null>(null);
 
+type AnalyticsWindow = Window & {
+  dataLayer?: Record<string, unknown>[];
+  gtag?: (...args: unknown[]) => void;
+};
+
+/** Registra o clique no WhatsApp no Google Analytics / Tag Manager, quando estiverem instalados. */
+function trackWhatsAppClick(origem: string) {
+  const w = window as AnalyticsWindow;
+  try {
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', 'clique_whatsapp', { origem });
+    } else if (Array.isArray(w.dataLayer)) {
+      w.dataLayer.push({ event: 'clique_whatsapp', origem });
+    }
+  } catch {
+    // Medição nunca pode impedir o atendimento.
+  }
+}
+
 export function WhatsAppProvider({ children }: { children: React.ReactNode }) {
   const [activeRequest, setActiveRequest] = useState<WhatsAppRequest | null>(null);
   const [copied, setCopied] = useState(false);
   const { navigate } = useRouter();
   const { settings, buildWhatsAppLink } = useSiteSettings();
 
-  const openWhatsApp = useCallback((request: WhatsAppRequest) => {
-    setCopied(false);
-    setActiveRequest(request);
-  }, []);
+  const openWhatsApp = useCallback(
+    (request: WhatsAppRequest) => {
+      const url = buildWhatsAppLink(request.message);
+      trackWhatsAppClick(request.subject);
+      if (url) {
+        // Número configurado: abre a conversa direto, sem janela intermediária.
+        const opened = window.open(url, '_blank');
+        if (opened) {
+          opened.opener = null;
+          return;
+        }
+      }
+      // Sem número configurado (ou bloqueio de pop-up): mostra a mensagem pronta para copiar.
+      setCopied(false);
+      setActiveRequest(request);
+    },
+    [buildWhatsAppLink]
+  );
 
   const closeModal = useCallback(() => {
     setActiveRequest(null);
@@ -47,6 +80,23 @@ export function WhatsAppProvider({ children }: { children: React.ReactNode }) {
   return (
     <WhatsAppContext.Provider value={{ openWhatsApp }}>
       {children}
+
+      {settings.whatsappNumber && (
+        <button
+          type="button"
+          onClick={() =>
+            openWhatsApp({
+              subject: 'Botão flutuante',
+              message:
+                'Olá, equipe CLC Imobiliária! Vim pelo site e gostaria de atendimento.',
+            })
+          }
+          aria-label="Falar com a CLC Imobiliária no WhatsApp"
+          className="fixed right-4 bottom-20 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#222222] text-[#E5CCA0] shadow-lg transition-colors hover:bg-[#3A3835] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A03B] sm:right-6"
+        >
+          <MessageCircle className="h-6 w-6" />
+        </button>
+      )}
 
       {activeRequest && (
         <div

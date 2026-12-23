@@ -169,8 +169,8 @@ export function McmvCalculator() {
 
             <div className="flex items-center justify-between text-[11px] text-[#6E675F] tabular-nums">
               <span>R$ 1.500</span>
-              <span>R$ 4.700</span>
-              <span>R$ 8.600</span>
+              <span>R$ 5.000</span>
+              <span>R$ 9.600</span>
               <span>R$ 15.000</span>
             </div>
 
@@ -613,7 +613,8 @@ export function McmvCalculator() {
               Casa, Minha Vida. Não constitui proposta vinculante, oferta de crédito nem promessa de
               aprovação bancária. Taxas reais (CET), seguros obrigatórios (MIP/DFI), subsídio e
               enquadramento municipal são validados exclusivamente na análise oficial da Caixa
-              Econômica Federal ou instituição financeira habilitada.
+              Econômica Federal ou instituição financeira habilitada. Faixas de renda e tetos conforme
+              as regras do programa vigentes desde 22/04/2026; taxas de juros são apenas referência.
             </p>
           </div>
         </div>
