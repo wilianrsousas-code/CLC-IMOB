@@ -25,6 +25,23 @@
   </head>
   <body class="bg-[#FAF6EF] text-[#222222] antialiased selection:bg-[#E5CCA0] selection:text-[#222222]">
     <div id="root"></div>
+    <!--
+      Formulário oculto só para o Netlify Forms detectar o "novo-contato" no deploy.
+      Os envios de verdade saem de src/services/leadNotification.ts (os campos precisam bater).
+    -->
+    <form name="novo-contato" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="novo-contato" />
+      <input name="bot-field" />
+      <input name="origem" />
+      <input name="nome" />
+      <input name="telefone" />
+      <input name="email" />
+      <input name="cidade" />
+      <input name="bairro" />
+      <input name="assunto" />
+      <input name="codigo_imovel" />
+      <textarea name="mensagem"></textarea>
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

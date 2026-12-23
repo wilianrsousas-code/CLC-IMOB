@@ -31,6 +31,12 @@ export function PrivacyPolicyPage() {
               telefone, e-mail opcional e preferências imobiliárias) têm como finalidade exclusiva
               viabilizar o atendimento solicitado junto à CLC Imobiliária.
             </p>
+            <p>
+              Ao enviar um formulário, os dados ficam guardados no painel interno da CLC
+              Imobiliária (Google Firebase) e uma cópia é enviada por e-mail à equipe de
+              atendimento da CLC Imobiliária por meio da hospedagem do site (Netlify), apenas para
+              que o contato seja respondido.
+            </p>
           </section>
 
           <section className="space-y-2">

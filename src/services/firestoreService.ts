@@ -25,6 +25,7 @@ import {
   SiteSettingsRecord,
 } from '../types/admin';
 import { LandPurpose, PropertyCategory, PropertyListing, PropertyPurpose } from '../types/property';
+import { notifyLeadByEmail } from './leadNotification';
 
 function createValidDocId(prefix: string): string {
   const rand = Math.random().toString(36).slice(2, 10);
@@ -274,6 +275,8 @@ export async function submitPublicLead(input: PublicLeadInput): Promise<string> 
 
   try {
     await setDoc(doc(db, 'leads', leadId), payload);
+    // Cópia para o aviso por e-mail (não bloqueia nem quebra o envio do visitante).
+    void notifyLeadByEmail(input);
     return leadId;
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, path);
