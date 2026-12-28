@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { track } from '../services/analytics';
 
 const FAVORITES_STORAGE_KEY = 'clc_imobiliaria_favorites_v1';
 const COMPARE_STORAGE_KEY = 'clc_imobiliaria_compare_v1';
@@ -55,11 +56,17 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   const isFavorite = useCallback((id: string) => favoriteIds.includes(id), [favoriteIds]);
   const isCompared = useCallback((id: string) => compareIds.includes(id), [compareIds]);
 
-  const toggleFavorite = useCallback((id: string) => {
-    setFavoriteIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  }, []);
+  const toggleFavorite = useCallback(
+    (id: string) => {
+      if (!favoriteIds.includes(id)) {
+        track('add_to_wishlist', { items: [{ item_id: id }] });
+      }
+      setFavoriteIds((prev) =>
+        prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      );
+    },
+    [favoriteIds]
+  );
 
   const toggleCompare = useCallback(
     (id: string): { added: boolean; limitReached: boolean } => {

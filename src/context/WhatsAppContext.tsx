@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
+import { track } from '../services/analytics';
 import { Check, Copy, ExternalLink, MessageCircle, X } from 'lucide-react';
 import { useRouter } from './RouterContext';
 import { useSiteSettings } from './SiteSettingsContext';
@@ -15,23 +16,9 @@ interface WhatsAppContextValue {
 
 const WhatsAppContext = createContext<WhatsAppContextValue | null>(null);
 
-type AnalyticsWindow = Window & {
-  dataLayer?: Record<string, unknown>[];
-  gtag?: (...args: unknown[]) => void;
-};
-
-/** Registra o clique no WhatsApp no Google Analytics / Tag Manager, quando estiverem instalados. */
+/** Registra o clique no WhatsApp no Google Analytics (quando ligado e aceito pelo visitante). */
 function trackWhatsAppClick(origem: string) {
-  const w = window as AnalyticsWindow;
-  try {
-    if (typeof w.gtag === 'function') {
-      w.gtag('event', 'clique_whatsapp', { origem });
-    } else if (Array.isArray(w.dataLayer)) {
-      w.dataLayer.push({ event: 'clique_whatsapp', origem });
-    }
-  } catch {
-    // Medição nunca pode impedir o atendimento.
-  }
+  track('clique_whatsapp', { origem });
 }
 
 export function WhatsAppProvider({ children }: { children: React.ReactNode }) {

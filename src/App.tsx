@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -8,18 +8,38 @@ import { AppLink, RouterProvider, useRouter } from './context/RouterContext';
 import { SiteSettingsProvider } from './context/SiteSettingsContext';
 import { WhatsAppProvider } from './context/WhatsAppContext';
 import { REGIONAL_CITIES } from './data/regions';
-import { AboutPage } from './pages/AboutPage';
-import { AdminDashboardPage } from './pages/AdminDashboardPage';
-import { AdvertisePropertyPage } from './pages/AdvertisePropertyPage';
-import { CatalogPage } from './pages/CatalogPage';
-import { CityGuidePage } from './pages/CityGuidePage';
-import { ContactPage } from './pages/ContactPage';
-import { DevelopmentsPage } from './pages/DevelopmentsPage';
-import { FavoritesComparePage } from './pages/FavoritesComparePage';
 import { HomePage } from './pages/HomePage';
-import { PrivacyPolicyPage, TermsOfUsePage } from './pages/LegalAndAdminPages';
-import { McmvPage } from './pages/McmvPage';
-import { PropertyDetailPage } from './pages/PropertyDetailPage';
+import { CookieConsent } from './components/CookieConsent';
+import { applyPageMeta } from './config/seo';
+import { trackPageView } from './services/analytics';
+
+// Velocidade: só a página inicial vem no primeiro carregamento. As outras páginas são
+// baixadas quando o visitante abre cada uma.
+const named = <T extends Record<string, React.ComponentType<any>>, K extends keyof T>(
+  loader: () => Promise<T>,
+  key: K
+) => lazy(() => loader().then((m) => ({ default: m[key] as T[K] })));
+
+const AboutPage = named(() => import('./pages/AboutPage'), 'AboutPage');
+const AdminDashboardPage = named(() => import('./pages/AdminDashboardPage'), 'AdminDashboardPage');
+const AdvertisePropertyPage = named(() => import('./pages/AdvertisePropertyPage'), 'AdvertisePropertyPage');
+const CatalogPage = named(() => import('./pages/CatalogPage'), 'CatalogPage');
+const CityGuidePage = named(() => import('./pages/CityGuidePage'), 'CityGuidePage');
+const ContactPage = named(() => import('./pages/ContactPage'), 'ContactPage');
+const DevelopmentsPage = named(() => import('./pages/DevelopmentsPage'), 'DevelopmentsPage');
+const FavoritesComparePage = named(() => import('./pages/FavoritesComparePage'), 'FavoritesComparePage');
+const PrivacyPolicyPage = named(() => import('./pages/LegalAndAdminPages'), 'PrivacyPolicyPage');
+const TermsOfUsePage = named(() => import('./pages/LegalAndAdminPages'), 'TermsOfUsePage');
+const McmvPage = named(() => import('./pages/McmvPage'), 'McmvPage');
+const PropertyDetailPage = named(() => import('./pages/PropertyDetailPage'), 'PropertyDetailPage');
+
+function PageLoading() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center" role="status" aria-live="polite">
+      <span className="text-xs font-medium uppercase tracking-[0.18em] text-[#8F5A22]">Carregando…</span>
+    </div>
+  );
+}
 
 function NotFoundView() {
   return (
@@ -52,7 +72,7 @@ function NotFoundView() {
 }
 
 function PageContent() {
-  const { pathname } = useRouter();
+  const { pathname, search } = useRouter();
 
   const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 
@@ -87,7 +107,9 @@ function PageContent() {
     } else {
       document.title = titles[normalized] ?? 'Novo Solo — Semeando novos lares, novas histórias.';
     }
-  }, [normalized]);
+    applyPageMeta(normalized, document.title);
+    trackPageView();
+  }, [normalized, search]);
 
   if (normalized === '/') {
     return <HomePage />;
@@ -158,9 +180,12 @@ export default function App() {
                 <div className="flex min-h-screen flex-col bg-[#FCF5EE] text-[#3B2614]">
                   <Header />
                   <main className="flex-1">
-                    <PageContent />
+                    <Suspense fallback={<PageLoading />}>
+                      <PageContent />
+                    </Suspense>
                   </main>
                   <Footer />
+                  <CookieConsent />
                 </div>
               </WhatsAppProvider>
             </FavoritesProvider>

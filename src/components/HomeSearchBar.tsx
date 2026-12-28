@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { track } from '../services/analytics';
 import { Search } from 'lucide-react';
 import { useRouter } from '../context/RouterContext';
 import { ALL_CITIES, getNeighborhoodsByCity } from '../data/regions';
@@ -41,6 +42,14 @@ export function HomeSearchBar() {
         : '/comprar';
 
     const query = params.toString();
+    track('search', {
+      search_term: [purpose, city, neighborhood, category, priceRange].join(' | '),
+      finalidade: purpose,
+      cidade: city,
+      bairro: neighborhood,
+      tipo: category,
+      faixa_preco: priceRange,
+    });
     navigate(query ? `${baseRoute}?${query}` : baseRoute);
   };
 
