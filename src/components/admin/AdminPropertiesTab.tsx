@@ -76,7 +76,7 @@ interface EditorState {
 }
 
 function createEmptyEditor(): EditorState {
-  const randomCode = `CLC-${Math.floor(1000 + Math.random() * 9000)}`;
+  const randomCode = `NS-${Math.floor(1000 + Math.random() * 9000)}`;
   return {
     title: '',
     referenceCode: randomCode,
@@ -102,12 +102,12 @@ function createEmptyEditor(): EditorState {
     ceilingHeight: '',
     regionNote: '',
     locationDisclosure:
-      'Endereço exato disponibilizado mediante agendamento de visita acompanhada com a CLC Imobiliária.',
+      'Endereço exato disponibilizado mediante agendamento de visita acompanhada com a Novo Solo.',
     summary: '',
     description: '',
     featuresText: 'Iluminação natural\nDocumentação em análise / pronta para visita',
     commercialNotesText:
-      'Valores, disponibilidade e condições sujeitos à confirmação junto à CLC Imobiliária.',
+      'Valores, disponibilidade e condições sujeitos à confirmação junto à Novo Solo.',
     imageUrlsText: MEDIA_ASSETS.casaContemporanea,
     featured: true,
     published: true,
@@ -340,20 +340,20 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
   return (
     <div className="space-y-6">
       {/* Barra superior de ações */}
-      <div className="flex flex-col gap-4 border border-[#E6DFD3] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border border-[#E8DDCD] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1 max-w-md">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#6E675F]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#7A6A5A]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar por título, código, cidade ou bairro..."
-              className="h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 pr-3 pl-9 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+              className="h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 pr-3 pl-9 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
             />
           </div>
 
-          <div className="flex border border-[#E6DFD3] bg-[#FAF6EF] p-0.5 text-xs">
+          <div className="flex border border-[#E8DDCD] bg-[#FCF5EE] p-0.5 text-xs">
             {(['todos', 'publicados', 'rascunhos'] as const).map((tab) => (
               <button
                 key={tab}
@@ -361,8 +361,8 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 onClick={() => setStatusFilter(tab)}
                 className={`px-3 py-1.5 font-medium capitalize transition-colors ${
                   statusFilter === tab
-                    ? 'bg-[#222222] text-[#FFFFFF]'
-                    : 'text-[#4A4844] hover:text-[#222222]'
+                    ? 'bg-[#3B2614] text-[#FFFFFF]'
+                    : 'text-[#5A4A3C] hover:text-[#3B2614]'
                 }`}
               >
                 {tab}
@@ -377,9 +377,9 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
             setFeedback(null);
             setEditor(createEmptyEditor());
           }}
-          className="inline-flex min-h-[42px] items-center justify-center gap-2 bg-[#222222] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] transition-colors hover:bg-[#3A3835] whitespace-nowrap"
+          className="inline-flex min-h-[42px] items-center justify-center gap-2 bg-[#3B2614] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] transition-colors hover:bg-[#4A3626] whitespace-nowrap"
         >
-          <Plus className="h-4 w-4 text-[#E5CCA0]" />
+          <Plus className="h-4 w-4 text-[#EBC79A]" />
           <span>Novo imóvel</span>
         </button>
       </div>
@@ -389,18 +389,18 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
           role={feedback.type === 'err' ? 'alert' : 'status'}
           className={`flex items-center justify-between border px-4 py-3 text-xs ${
             feedback.type === 'ok'
-              ? 'border-[#C9A03B]/50 bg-[#FFFFFF] text-[#222222]'
+              ? 'border-[#C3853A]/50 bg-[#FFFFFF] text-[#3B2614]'
               : 'border-[#8B2E2E]/40 bg-[#FFF7F7] text-[#8B2E2E]'
           }`}
         >
           <span className="flex items-center gap-2">
-            {feedback.type === 'ok' && <Check className="h-4 w-4 text-[#A6822A]" />}
+            {feedback.type === 'ok' && <Check className="h-4 w-4 text-[#8F5A22]" />}
             <span>{feedback.text}</span>
           </span>
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-[#6E675F] hover:text-[#222222]"
+            className="text-[#7A6A5A] hover:text-[#3B2614]"
             aria-label="Fechar aviso"
           >
             <X className="h-3.5 w-3.5" />
@@ -412,22 +412,22 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
       {editor && (
         <form
           onSubmit={handleSave}
-          className="border border-[#C9A03B] bg-[#FFFFFF] p-6 sm:p-8 space-y-6"
+          className="border border-[#C3853A] bg-[#FFFFFF] p-6 sm:p-8 space-y-6"
           noValidate
         >
-          <div className="flex items-start justify-between gap-4 border-b border-[#E6DFD3] pb-4">
+          <div className="flex items-start justify-between gap-4 border-b border-[#E8DDCD] pb-4">
             <div>
-              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#A6822A]">
+              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#8F5A22]">
                 {editor.id ? 'Editando anúncio' : 'Cadastro de imóvel'}
               </p>
-              <h3 className="mt-1 font-serif text-2xl font-medium text-[#222222]">
+              <h3 className="mt-1 font-serif text-2xl font-medium text-[#3B2614]">
                 {editor.id ? editor.title || 'Editar imóvel' : 'Adicionar novo imóvel ao banco'}
               </h3>
             </div>
             <button
               type="button"
               onClick={() => setEditor(null)}
-              className="flex h-9 w-9 items-center justify-center border border-[#E6DFD3] text-[#4A4844] hover:border-[#222222] hover:text-[#222222]"
+              className="flex h-9 w-9 items-center justify-center border border-[#E8DDCD] text-[#5A4A3C] hover:border-[#3B2614] hover:text-[#3B2614]"
               aria-label="Fechar formulário"
             >
               <X className="h-4 w-4" />
@@ -436,7 +436,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-medium text-[#222222]">
+              <label className="block text-xs font-medium text-[#3B2614]">
                 Título do anúncio *
               </label>
               <input
@@ -444,31 +444,31 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 value={editor.title}
                 onChange={(e) => setEditor({ ...editor, title: e.target.value })}
                 placeholder="Ex.: Casa térrea com 3 dormitórios em Nova Caieiras"
-                className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">
+              <label className="block text-xs font-medium text-[#3B2614]">
                 Código de referência *
               </label>
               <input
                 type="text"
                 value={editor.referenceCode}
                 onChange={(e) => setEditor({ ...editor, referenceCode: e.target.value })}
-                placeholder="CLC-1001"
-                className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                placeholder="NS-1001"
+                className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">Finalidade *</label>
+              <label className="block text-xs font-medium text-[#3B2614]">Finalidade *</label>
               <select
                 value={editor.purpose}
                 onChange={(e) =>
                   setEditor({ ...editor, purpose: e.target.value as PropertyPurpose })
                 }
-                className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               >
                 <option value="venda">Venda</option>
                 <option value="locacao">Locação</option>
@@ -477,13 +477,13 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">Categoria *</label>
+              <label className="block text-xs font-medium text-[#3B2614]">Categoria *</label>
               <select
                 value={editor.category}
                 onChange={(e) =>
                   setEditor({ ...editor, category: e.target.value as PropertyCategory })
                 }
-                className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               >
                 <option value="casa">Casa</option>
                 <option value="apartamento">Apartamento</option>
@@ -493,11 +493,11 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">Cidade *</label>
+              <label className="block text-xs font-medium text-[#3B2614]">Cidade *</label>
               <select
                 value={ALL_CITIES.includes(editor.city) ? editor.city : ALL_CITIES[0]}
                 onChange={(e) => setEditor({ ...editor, city: e.target.value })}
-                className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               >
                 {ALL_CITIES.map((city) => (
                   <option key={city} value={city}>
@@ -508,18 +508,18 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">Bairro *</label>
+              <label className="block text-xs font-medium text-[#3B2614]">Bairro *</label>
               <input
                 type="text"
                 value={editor.neighborhood}
                 onChange={(e) => setEditor({ ...editor, neighborhood: e.target.value })}
                 placeholder="Ex.: Nova Caieiras, Centro..."
-                className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">
+              <label className="block text-xs font-medium text-[#3B2614]">
                 Valor (R$ — deixe vazio para Sob Consulta)
               </label>
               <input
@@ -529,12 +529,12 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 value={editor.price}
                 onChange={(e) => setEditor({ ...editor, price: e.target.value })}
                 placeholder="480000"
-                className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">
+              <label className="block text-xs font-medium text-[#3B2614]">
                 Condomínio mensal (R$, opcional)
               </label>
               <input
@@ -544,24 +544,24 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 value={editor.condominiumFee}
                 onChange={(e) => setEditor({ ...editor, condominiumFee: e.target.value })}
                 placeholder="450"
-                className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">Área total (m²) *</label>
+              <label className="block text-xs font-medium text-[#3B2614]">Área total (m²) *</label>
               <input
                 type="number"
                 min="1"
                 step="any"
                 value={editor.areaTotal}
                 onChange={(e) => setEditor({ ...editor, areaTotal: e.target.value })}
-                className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">
+              <label className="block text-xs font-medium text-[#3B2614]">
                 Área construída (m², opcional)
               </label>
               <input
@@ -570,14 +570,14 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 step="any"
                 value={editor.areaBuilt}
                 onChange={(e) => setEditor({ ...editor, areaBuilt: e.target.value })}
-                className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             {editor.category === 'terreno' ? (
               <>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222]">
+                  <label className="block text-xs font-medium text-[#3B2614]">
                     Finalidade do terreno
                   </label>
                   <select
@@ -585,7 +585,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                     onChange={(e) =>
                       setEditor({ ...editor, landPurpose: e.target.value as LandPurpose | '' })
                     }
-                    className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                    className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                   >
                     <option value="">Selecione</option>
                     <option value="residencial">Residencial</option>
@@ -595,7 +595,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222]">
+                  <label className="block text-xs font-medium text-[#3B2614]">
                     Testada / frente (m)
                   </label>
                   <input
@@ -605,24 +605,24 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                     value={editor.frontageMeters}
                     onChange={(e) => setEditor({ ...editor, frontageMeters: e.target.value })}
                     placeholder="10"
-                    className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                    className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222]">Topografia</label>
+                  <label className="block text-xs font-medium text-[#3B2614]">Topografia</label>
                   <input
                     type="text"
                     value={editor.topography}
                     onChange={(e) => setEditor({ ...editor, topography: e.target.value })}
                     placeholder="Plano / Leve aclive"
-                    className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                    className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                   />
                 </div>
               </>
             ) : editor.category === 'comercial' ? (
               <>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222]">
+                  <label className="block text-xs font-medium text-[#3B2614]">
                     Salas / Ambientes
                   </label>
                   <input
@@ -630,70 +630,70 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                     min="0"
                     value={editor.commercialRooms}
                     onChange={(e) => setEditor({ ...editor, commercialRooms: e.target.value })}
-                    className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                    className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222]">Banheiros</label>
+                  <label className="block text-xs font-medium text-[#3B2614]">Banheiros</label>
                   <input
                     type="number"
                     min="0"
                     value={editor.bathrooms}
                     onChange={(e) => setEditor({ ...editor, bathrooms: e.target.value })}
-                    className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                    className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222]">Vagas</label>
+                  <label className="block text-xs font-medium text-[#3B2614]">Vagas</label>
                   <input
                     type="number"
                     min="0"
                     value={editor.parkingSpaces}
                     onChange={(e) => setEditor({ ...editor, parkingSpaces: e.target.value })}
-                    className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                    className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                   />
                 </div>
               </>
             ) : (
               <>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222]">Dormitórios</label>
+                  <label className="block text-xs font-medium text-[#3B2614]">Dormitórios</label>
                   <input
                     type="number"
                     min="0"
                     value={editor.bedrooms}
                     onChange={(e) => setEditor({ ...editor, bedrooms: e.target.value })}
-                    className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                    className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222]">Suítes</label>
+                  <label className="block text-xs font-medium text-[#3B2614]">Suítes</label>
                   <input
                     type="number"
                     min="0"
                     value={editor.suites}
                     onChange={(e) => setEditor({ ...editor, suites: e.target.value })}
-                    className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                    className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222]">Banheiros</label>
+                  <label className="block text-xs font-medium text-[#3B2614]">Banheiros</label>
                   <input
                     type="number"
                     min="0"
                     value={editor.bathrooms}
                     onChange={(e) => setEditor({ ...editor, bathrooms: e.target.value })}
-                    className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                    className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#222222]">Vagas</label>
+                  <label className="block text-xs font-medium text-[#3B2614]">Vagas</label>
                   <input
                     type="number"
                     min="0"
                     value={editor.parkingSpaces}
                     onChange={(e) => setEditor({ ...editor, parkingSpaces: e.target.value })}
-                    className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] tabular-nums focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                    className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] tabular-nums focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                   />
                 </div>
               </>
@@ -702,7 +702,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-[#222222]">
+              <label className="block text-xs font-medium text-[#3B2614]">
                 Resumo curto para o cartão *
               </label>
               <textarea
@@ -710,12 +710,12 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 value={editor.summary}
                 onChange={(e) => setEditor({ ...editor, summary: e.target.value })}
                 placeholder="Breve chamada de destaque para a listagem de imóveis..."
-                className="mt-1 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 py-2 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 py-2 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">
+              <label className="block text-xs font-medium text-[#3B2614]">
                 Observação sobre a localização / entorno
               </label>
               <textarea
@@ -723,12 +723,12 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 value={editor.regionNote}
                 onChange={(e) => setEditor({ ...editor, regionNote: e.target.value })}
                 placeholder="Ex.: Próximo à estação, escolas e comércios do bairro..."
-                className="mt-1 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 py-2 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 py-2 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             <div className="lg:col-span-2">
-              <label className="block text-xs font-medium text-[#222222]">
+              <label className="block text-xs font-medium text-[#3B2614]">
                 Descrição completa do imóvel *
               </label>
               <textarea
@@ -736,24 +736,24 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 value={editor.description}
                 onChange={(e) => setEditor({ ...editor, description: e.target.value })}
                 placeholder="Descreva os ambientes, diferenciais construtivos, documentação e potencial..."
-                className="mt-1 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 py-2 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 py-2 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">
+              <label className="block text-xs font-medium text-[#3B2614]">
                 Características e diferenciais (um por linha)
               </label>
               <textarea
                 rows={4}
                 value={editor.featuresText}
                 onChange={(e) => setEditor({ ...editor, featuresText: e.target.value })}
-                className="mt-1 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 py-2 text-xs text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 py-2 text-xs text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#222222]">
+              <label className="block text-xs font-medium text-[#3B2614]">
                 URLs das fotografias (uma por linha)
               </label>
               <textarea
@@ -761,7 +761,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 value={editor.imageUrlsText}
                 onChange={(e) => setEditor({ ...editor, imageUrlsText: e.target.value })}
                 placeholder="https://..."
-                className="mt-1 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 py-2 text-xs text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 py-2 text-xs text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {PRESET_GALLERY.map((preset) => (
@@ -769,7 +769,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                     key={preset.url}
                     type="button"
                     onClick={() => appendPresetImage(preset.url)}
-                    className="border border-[#E6DFD3] bg-[#FAF6EF] px-2 py-1 text-[11px] text-[#4A4844] hover:border-[#C9A03B] hover:text-[#222222]"
+                    className="border border-[#E8DDCD] bg-[#FCF5EE] px-2 py-1 text-[11px] text-[#5A4A3C] hover:border-[#C3853A] hover:text-[#3B2614]"
                   >
                     + {preset.label}
                   </button>
@@ -778,13 +778,13 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 border-t border-[#E6DFD3] pt-4 text-xs text-[#222222]">
+          <div className="flex flex-wrap items-center gap-6 border-t border-[#E8DDCD] pt-4 text-xs text-[#3B2614]">
             <label className="inline-flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={editor.published}
                 onChange={(e) => setEditor({ ...editor, published: e.target.checked })}
-                className="h-4 w-4 accent-[#C9A03B]"
+                className="h-4 w-4 accent-[#C3853A]"
               />
               <span className="font-medium">Publicar no site imediatamente</span>
             </label>
@@ -793,7 +793,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 type="checkbox"
                 checked={editor.featured}
                 onChange={(e) => setEditor({ ...editor, featured: e.target.checked })}
-                className="h-4 w-4 accent-[#C9A03B]"
+                className="h-4 w-4 accent-[#C3853A]"
               />
               <span className="font-medium">Exibir em destaque na Página Inicial</span>
             </label>
@@ -803,14 +803,14 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex min-h-[44px] items-center justify-center bg-[#222222] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFFFFF] hover:bg-[#3A3835] disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center justify-center bg-[#3B2614] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFFFFF] hover:bg-[#4A3626] disabled:opacity-60"
             >
               {saving ? 'Salvando no banco...' : editor.id ? 'Salvar alterações' : 'Cadastrar imóvel'}
             </button>
             <button
               type="button"
               onClick={() => setEditor(null)}
-              className="inline-flex min-h-[44px] items-center justify-center border border-[#222222] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#222222] hover:bg-[#FAF6EF]"
+              className="inline-flex min-h-[44px] items-center justify-center border border-[#3B2614] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#3B2614] hover:bg-[#FCF5EE]"
             >
               Cancelar
             </button>
@@ -820,12 +820,12 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
 
       {/* Estado vazio com importação opcional */}
       {properties.length === 0 ? (
-        <div className="border border-[#E6DFD3] bg-[#FFFFFF] p-10 text-center space-y-4">
-          <Database className="mx-auto h-7 w-7 text-[#C9A03B]" strokeWidth={1.5} />
-          <h3 className="font-serif text-2xl font-medium text-[#222222]">
+        <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-10 text-center space-y-4">
+          <Database className="mx-auto h-7 w-7 text-[#C3853A]" strokeWidth={1.5} />
+          <h3 className="font-serif text-2xl font-medium text-[#3B2614]">
             Nenhum imóvel real cadastrado ainda
           </h3>
-          <p className="mx-auto max-w-lg text-sm leading-relaxed text-[#4A4844]">
+          <p className="mx-auto max-w-lg text-sm leading-relaxed text-[#5A4A3C]">
             Enquanto não houver imóveis publicados aqui, o site público continua exibindo os
             registros demonstrativos. Você pode cadastrar seu primeiro imóvel real agora ou importar
             os 8 modelos base como rascunho para editar.
@@ -834,26 +834,26 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
             <button
               type="button"
               onClick={() => setEditor(createEmptyEditor())}
-              className="inline-flex min-h-[44px] items-center gap-2 bg-[#222222] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#3A3835]"
+              className="inline-flex min-h-[44px] items-center gap-2 bg-[#3B2614] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#4A3626]"
             >
-              <Plus className="h-4 w-4 text-[#E5CCA0]" />
+              <Plus className="h-4 w-4 text-[#EBC79A]" />
               <span>Cadastrar primeiro imóvel</span>
             </button>
             <button
               type="button"
               onClick={handleSeedDemo}
               disabled={seeding}
-              className="inline-flex min-h-[44px] items-center gap-2 border border-[#222222] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#222222] hover:bg-[#FAF6EF] disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[#3B2614] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#3B2614] hover:bg-[#FCF5EE] disabled:opacity-60"
             >
               <span>{seeding ? 'Importando rascunhos...' : 'Importar modelos base como rascunho'}</span>
             </button>
           </div>
         </div>
       ) : (
-        <div className="border border-[#E6DFD3] bg-[#FFFFFF] overflow-x-auto">
+        <div className="border border-[#E8DDCD] bg-[#FFFFFF] overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#E6DFD3] bg-[#FAF6EF] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6E675F]">
+              <tr className="border-b border-[#E8DDCD] bg-[#FCF5EE] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A6A5A]">
                 <th className="px-4 py-3">Imóvel / Código</th>
                 <th className="px-4 py-3">Tipo &amp; Região</th>
                 <th className="px-4 py-3">Valor / Área</th>
@@ -861,17 +861,17 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 <th className="px-4 py-3 text-right">Ações</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F2ECE1] text-sm">
+            <tbody className="divide-y divide-[#F4EADC] text-sm">
               {filtered.map((item) => (
-                <tr key={item.id} className="hover:bg-[#FAF6EF]/40">
+                <tr key={item.id} className="hover:bg-[#FCF5EE]/40">
                   <td className="px-4 py-4 align-top">
-                    <p className="font-medium text-[#222222]">{item.title}</p>
-                    <p className="mt-0.5 text-xs text-[#6E675F] tabular-nums">
+                    <p className="font-medium text-[#3B2614]">{item.title}</p>
+                    <p className="mt-0.5 text-xs text-[#7A6A5A] tabular-nums">
                       Ref. {item.referenceCode} · /{item.slug}
                     </p>
                   </td>
-                  <td className="px-4 py-4 align-top text-xs text-[#4A4844]">
-                    <p className="font-medium text-[#222222]">
+                  <td className="px-4 py-4 align-top text-xs text-[#5A4A3C]">
+                    <p className="font-medium text-[#3B2614]">
                       {PURPOSE_LABELS[item.purpose]} · {CATEGORY_LABELS[item.category]}
                     </p>
                     <p className="mt-0.5">
@@ -879,11 +879,11 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                     </p>
                   </td>
                   <td className="px-4 py-4 align-top text-xs tabular-nums">
-                    <p className="font-semibold text-[#222222]">
+                    <p className="font-semibold text-[#3B2614]">
                       {formatCurrencyBRL(item.price)}
                       {item.priceLabel ? ` ${item.priceLabel}` : ''}
                     </p>
-                    <p className="mt-0.5 text-[#6E675F]">{formatArea(item.areaTotal)}</p>
+                    <p className="mt-0.5 text-[#7A6A5A]">{formatArea(item.areaTotal)}</p>
                   </td>
                   <td className="px-4 py-4 align-top text-xs">
                     <div className="flex flex-col gap-1.5 items-start">
@@ -892,13 +892,13 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                         onClick={() => handleTogglePublished(item)}
                         className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-medium transition-colors ${
                           item.published
-                            ? 'border-[#C9A03B] bg-[#FAF6EF] text-[#222222]'
-                            : 'border-[#E6DFD3] bg-[#FFFFFF] text-[#6E675F]'
+                            ? 'border-[#C3853A] bg-[#FCF5EE] text-[#3B2614]'
+                            : 'border-[#E8DDCD] bg-[#FFFFFF] text-[#7A6A5A]'
                         }`}
                       >
                         {item.published ? (
                           <>
-                            <Eye className="h-3.5 w-3.5 text-[#A6822A]" />
+                            <Eye className="h-3.5 w-3.5 text-[#8F5A22]" />
                             <span>Publicado</span>
                           </>
                         ) : (
@@ -913,12 +913,12 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                         onClick={() => handleToggleFeatured(item)}
                         className={`inline-flex items-center gap-1 text-[11px] transition-colors ${
                           item.featured
-                            ? 'font-semibold text-[#A6822A]'
-                            : 'text-[#6E675F] hover:text-[#222222]'
+                            ? 'font-semibold text-[#8F5A22]'
+                            : 'text-[#7A6A5A] hover:text-[#3B2614]'
                         }`}
                       >
                         <Star
-                          className={`h-3 w-3 ${item.featured ? 'fill-[#C9A03B] text-[#C9A03B]' : ''}`}
+                          className={`h-3 w-3 ${item.featured ? 'fill-[#C3853A] text-[#C3853A]' : ''}`}
                         />
                         <span>{item.featured ? 'Em destaque' : 'Marcar destaque'}</span>
                       </button>
@@ -937,7 +937,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="border border-[#E6DFD3] px-2.5 py-1.5 text-xs text-[#4A4844]"
+                          className="border border-[#E8DDCD] px-2.5 py-1.5 text-xs text-[#5A4A3C]"
                         >
                           Cancelar
                         </button>
@@ -951,7 +951,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                             setEditor(recordToEditor(item));
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="inline-flex items-center gap-1 border border-[#E6DFD3] px-3 py-1.5 text-xs font-medium text-[#222222] hover:border-[#222222]"
+                          className="inline-flex items-center gap-1 border border-[#E8DDCD] px-3 py-1.5 text-xs font-medium text-[#3B2614] hover:border-[#3B2614]"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                           <span>Editar</span>
@@ -960,7 +960,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                           type="button"
                           onClick={() => setConfirmDeleteId(item.id)}
                           aria-label={`Excluir ${item.title}`}
-                          className="inline-flex items-center justify-center border border-[#E6DFD3] p-1.5 text-[#6E675F] hover:border-[#8B2E2E] hover:text-[#8B2E2E]"
+                          className="inline-flex items-center justify-center border border-[#E8DDCD] p-1.5 text-[#7A6A5A] hover:border-[#8B2E2E] hover:text-[#8B2E2E]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -971,7 +971,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
               ))}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-xs text-[#6E675F]">
+                  <td colSpan={5} className="px-4 py-8 text-center text-xs text-[#7A6A5A]">
                     Nenhum imóvel encontrado para os filtros atuais.
                   </td>
                 </tr>

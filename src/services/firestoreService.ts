@@ -47,7 +47,7 @@ export function sanitizeReferenceCode(raw: string): string {
     .toUpperCase()
     .replace(/[^A-Z0-9-]/g, '')
     .slice(0, 32);
-  return cleaned.length >= 2 ? cleaned : `CLC-${Math.floor(1000 + Math.random() * 9000)}`;
+  return cleaned.length >= 2 ? cleaned : `NS-${Math.floor(1000 + Math.random() * 9000)}`;
 }
 
 function toIsoDate(value: unknown): string {
@@ -79,7 +79,7 @@ function mapDocToManagedProperty(id: string, data: Record<string, unknown>): Man
   return {
     id,
     slug: String(data.slug ?? id),
-    referenceCode: String(data.referenceCode ?? 'CLC-000'),
+    referenceCode: String(data.referenceCode ?? 'NS-000'),
     title: String(data.title ?? ''),
     purpose: (data.purpose as PropertyPurpose) || 'venda',
     category: (data.category as PropertyCategory) || 'casa',
@@ -88,7 +88,7 @@ function mapDocToManagedProperty(id: string, data: Record<string, unknown>): Man
     regionNote: String(data.regionNote ?? ''),
     locationDisclosure: String(
       data.locationDisclosure ??
-        'Endereço exato informado mediante agendamento de visita acompanhada com a CLC Imobiliária.'
+        'Endereço exato informado mediante agendamento de visita acompanhada com a Novo Solo.'
     ),
     price: typeof data.price === 'number' ? data.price : null,
     priceLabel: String(data.priceLabel ?? ''),
@@ -133,10 +133,10 @@ export function managedPropertyToListing(record: ManagedPropertyRecord): Propert
     neighborhood: record.neighborhood,
     regionNote:
       record.regionNote ||
-      `Localizado em ${record.neighborhood}, ${record.city} — SP, atendido pela equipe CLC Imobiliária.`,
+      `Localizado em ${record.neighborhood}, ${record.city} — SP, atendido pela equipe Novo Solo.`,
     locationDisclosure:
       record.locationDisclosure ||
-      'Endereço exato disponibilizado mediante agendamento de visita acompanhada com a CLC Imobiliária.',
+      'Endereço exato disponibilizado mediante agendamento de visita acompanhada com a Novo Solo.',
     price: record.price,
     priceLabel: record.priceLabel || (record.purpose === 'locacao' ? '/ mês' : undefined),
     condominiumFee: record.condominiumFee,
@@ -158,7 +158,7 @@ export function managedPropertyToListing(record: ManagedPropertyRecord): Propert
     commercialNotes:
       record.commercialNotes.length > 0
         ? record.commercialNotes
-        : ['Valores, disponibilidade e condições sujeitos à confirmação junto à CLC Imobiliária.'],
+        : ['Valores, disponibilidade e condições sujeitos à confirmação junto à Novo Solo.'],
     images: urls.map((url, idx) => ({
       url,
       alt: `${record.title} — imagem ${idx + 1}`,
@@ -437,7 +437,7 @@ export async function savePropertyAdmin(payload: PropertyFormPayload): Promise<s
     regionNote: payload.regionNote.trim().slice(0, 400),
     locationDisclosure: (
       payload.locationDisclosure.trim() ||
-      'Endereço exato informado mediante agendamento de visita acompanhada com a CLC Imobiliária.'
+      'Endereço exato informado mediante agendamento de visita acompanhada com a Novo Solo.'
     ).slice(0, 300),
     price: cleanNumber(payload.price),
     priceLabel: payload.priceLabel.trim().slice(0, 40),

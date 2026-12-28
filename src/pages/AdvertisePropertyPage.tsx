@@ -29,7 +29,7 @@ export function AdvertisePropertyPage() {
 
   const buildSummaryMessage = () => {
     const lines = [
-      'Olá, CLC Imobiliária! Gostaria de anunciar meu imóvel com vocês:',
+      'Olá, Novo Solo! Gostaria de anunciar meu imóvel com vocês:',
       `• Proprietário(a): ${ownerName.trim()}`,
       `• Telefone: ${phone.trim()}`,
     ];
@@ -102,19 +102,19 @@ export function AdvertisePropertyPage() {
   };
 
   return (
-    <div className="bg-[#FAF6EF] pb-20">
-      <section className="border-b border-[#E6DFD3] bg-[#FFFFFF] py-14 lg:py-16">
+    <div className="bg-[#FCF5EE] pb-20">
+      <section className="border-b border-[#E8DDCD] bg-[#FFFFFF] py-14 lg:py-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="max-w-3xl">
-            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
+            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
               Para proprietários
             </p>
-            <h1 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#222222] sm:text-5xl">
+            <h1 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#3B2614] sm:text-5xl">
               Seu imóvel merece encontrar as pessoas certas.
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-[#4A4844] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#5A4A3C] sm:text-base">
               Disponibilize sua casa, apartamento, terreno ou imóvel comercial para venda ou locação
-              com o atendimento responsável e personalizado da CLC Imobiliária.
+              com o atendimento responsável e personalizado da Novo Solo.
             </p>
           </div>
         </div>
@@ -124,26 +124,26 @@ export function AdvertisePropertyPage() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Formulário principal */}
           <div className="lg:col-span-8">
-            <div className="border border-[#E6DFD3] bg-[#FFFFFF] p-6 sm:p-10">
+            <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-6 sm:p-10">
               {preparedSummary ? (
                 <div className="space-y-6">
                   <div className="flex items-start gap-3">
-                    <Check className="mt-1 h-5 w-5 shrink-0 text-[#A6822A]" />
+                    <Check className="mt-1 h-5 w-5 shrink-0 text-[#8F5A22]" />
                     <div>
-                      <h2 className="font-serif text-3xl font-medium text-[#222222]">
+                      <h2 className="font-serif text-3xl font-medium text-[#3B2614]">
                         {sentViaEndpoint
                           ? 'Cadastro recebido com sucesso'
                           : 'Resumo do seu imóvel pronto para envio'}
                       </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-[#4A4844]">
+                      <p className="mt-2 text-sm leading-relaxed text-[#5A4A3C]">
                         {sentViaEndpoint
                           ? 'Recebemos as informações do seu imóvel e nossa equipe entrará em contato para os próximos passos.'
-                          : 'O envio automático por servidor depende de integração configurada em produção. Como alternativa segura e imediata, revise o resumo abaixo e escolha encaminhar pelo WhatsApp da CLC Imobiliária.'}
+                          : 'O envio automático por servidor depende de integração configurada em produção. Como alternativa segura e imediata, revise o resumo abaixo e escolha encaminhar pelo WhatsApp da Novo Solo.'}
                       </p>
                     </div>
                   </div>
 
-                  <div className="border border-[#E6DFD3] bg-[#FAF6EF] p-5 text-sm leading-relaxed text-[#222222] whitespace-pre-line">
+                  <div className="border border-[#E8DDCD] bg-[#FCF5EE] p-5 text-sm leading-relaxed text-[#3B2614] whitespace-pre-line">
                     {preparedSummary}
                   </div>
 
@@ -152,13 +152,13 @@ export function AdvertisePropertyPage() {
                       type="button"
                       onClick={() =>
                         openWhatsApp({
-                          subject: 'Anunciar imóvel — CLC Imobiliária',
+                          subject: 'Anunciar imóvel — Novo Solo',
                           message: preparedSummary,
                         })
                       }
-                      className="inline-flex min-h-[46px] items-center gap-2 bg-[#222222] px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] transition-colors hover:bg-[#3A3835]"
+                      className="inline-flex min-h-[46px] items-center gap-2 bg-[#3B2614] px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] transition-colors hover:bg-[#4A3626]"
                     >
-                      <MessageCircle className="h-4 w-4 text-[#E5CCA0]" />
+                      <MessageCircle className="h-4 w-4 text-[#EBC79A]" />
                       <span>Encaminhar dados pelo WhatsApp</span>
                     </button>
 
@@ -168,7 +168,7 @@ export function AdvertisePropertyPage() {
                         setPreparedSummary(null);
                         setSentViaEndpoint(false);
                       }}
-                      className="inline-flex min-h-[46px] items-center border border-[#222222] px-5 py-3 text-xs font-medium uppercase tracking-[0.1em] text-[#222222] transition-colors hover:bg-[#FAF6EF]"
+                      className="inline-flex min-h-[46px] items-center border border-[#3B2614] px-5 py-3 text-xs font-medium uppercase tracking-[0.1em] text-[#3B2614] transition-colors hover:bg-[#FCF5EE]"
                     >
                       Editar informações
                     </button>
@@ -177,10 +177,10 @@ export function AdvertisePropertyPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                   <div>
-                    <h2 className="font-serif text-2xl font-medium text-[#222222]">
+                    <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
                       Dados do proprietário e do imóvel
                     </h2>
-                    <p className="mt-1 text-xs text-[#6E675F]">
+                    <p className="mt-1 text-xs text-[#7A6A5A]">
                       Preencha os campos abaixo. Nenhum dado é publicado automaticamente sem revisão
                       e confirmação prévia com você.
                     </p>
@@ -188,7 +188,7 @@ export function AdvertisePropertyPage() {
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="adv-name" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="adv-name" className="block text-xs font-medium text-[#3B2614]">
                         Nome completo *
                       </label>
                       <input
@@ -198,12 +198,12 @@ export function AdvertisePropertyPage() {
                         value={ownerName}
                         onChange={(e) => setOwnerName(e.target.value)}
                         placeholder="Seu nome"
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="adv-phone" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="adv-phone" className="block text-xs font-medium text-[#3B2614]">
                         Telefone / WhatsApp *
                       </label>
                       <input
@@ -213,12 +213,12 @@ export function AdvertisePropertyPage() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="(11) 90000-0000"
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label htmlFor="adv-email" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="adv-email" className="block text-xs font-medium text-[#3B2614]">
                         E-mail (opcional)
                       </label>
                       <input
@@ -227,19 +227,19 @@ export function AdvertisePropertyPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="seuemail@exemplo.com"
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="adv-city" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="adv-city" className="block text-xs font-medium text-[#3B2614]">
                         Cidade *
                       </label>
                       <select
                         id="adv-city"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       >
                         {ALL_CITIES.map((item) => (
                           <option key={item} value={item}>
@@ -252,7 +252,7 @@ export function AdvertisePropertyPage() {
 
                     {city === 'Outra' ? (
                       <div>
-                        <label htmlFor="adv-custom-city" className="block text-xs font-medium text-[#222222]">
+                        <label htmlFor="adv-custom-city" className="block text-xs font-medium text-[#3B2614]">
                           Informe a cidade *
                         </label>
                         <input
@@ -262,12 +262,12 @@ export function AdvertisePropertyPage() {
                           value={customCity}
                           onChange={(e) => setCustomCity(e.target.value)}
                           placeholder="Nome do município"
-                          className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                          className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                         />
                       </div>
                     ) : (
                       <div>
-                        <label htmlFor="adv-neighborhood" className="block text-xs font-medium text-[#222222]">
+                        <label htmlFor="adv-neighborhood" className="block text-xs font-medium text-[#3B2614]">
                           Bairro *
                         </label>
                         <input
@@ -277,14 +277,14 @@ export function AdvertisePropertyPage() {
                           value={neighborhood}
                           onChange={(e) => setNeighborhood(e.target.value)}
                           placeholder="Ex.: Nova Caieiras, Centro..."
-                          className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                          className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                         />
                       </div>
                     )}
 
                     {city === 'Outra' && (
                       <div className="sm:col-span-2">
-                        <label htmlFor="adv-neighborhood-alt" className="block text-xs font-medium text-[#222222]">
+                        <label htmlFor="adv-neighborhood-alt" className="block text-xs font-medium text-[#3B2614]">
                           Bairro *
                         </label>
                         <input
@@ -294,20 +294,20 @@ export function AdvertisePropertyPage() {
                           value={neighborhood}
                           onChange={(e) => setNeighborhood(e.target.value)}
                           placeholder="Nome do bairro"
-                          className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                          className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                         />
                       </div>
                     )}
 
                     <div>
-                      <label htmlFor="adv-type" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="adv-type" className="block text-xs font-medium text-[#3B2614]">
                         Tipo de imóvel *
                       </label>
                       <select
                         id="adv-type"
                         value={propertyType}
                         onChange={(e) => setPropertyType(e.target.value)}
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       >
                         <option value="Casa">Casa</option>
                         <option value="Apartamento">Apartamento</option>
@@ -318,7 +318,7 @@ export function AdvertisePropertyPage() {
                     </div>
 
                     <div>
-                      <label htmlFor="adv-interest" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="adv-interest" className="block text-xs font-medium text-[#3B2614]">
                         Interesse *
                       </label>
                       <select
@@ -327,7 +327,7 @@ export function AdvertisePropertyPage() {
                         onChange={(e) =>
                           setInterest(e.target.value as 'Venda' | 'Locação' | 'Venda e Locação')
                         }
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       >
                         <option value="Venda">Venda</option>
                         <option value="Locação">Locação</option>
@@ -336,7 +336,7 @@ export function AdvertisePropertyPage() {
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label htmlFor="adv-price" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="adv-price" className="block text-xs font-medium text-[#3B2614]">
                         Valor pretendido (opcional)
                       </label>
                       <input
@@ -345,12 +345,12 @@ export function AdvertisePropertyPage() {
                         value={expectedPrice}
                         onChange={(e) => setExpectedPrice(e.target.value)}
                         placeholder="Ex.: R$ 550.000 ou R$ 2.500/mês"
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label htmlFor="adv-desc" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="adv-desc" className="block text-xs font-medium text-[#3B2614]">
                         Descrição complementar
                       </label>
                       <textarea
@@ -359,25 +359,25 @@ export function AdvertisePropertyPage() {
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
                         placeholder="Metragem aproximada, número de dormitórios, vagas, estado de conservação ou diferenciais do imóvel..."
-                        className="mt-1.5 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 py-2.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
                   </div>
 
-                  <label className="flex items-start gap-3 border-t border-[#F2ECE1] pt-5 text-xs leading-relaxed text-[#4A4844]">
+                  <label className="flex items-start gap-3 border-t border-[#F4EADC] pt-5 text-xs leading-relaxed text-[#5A4A3C]">
                     <input
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-[#C9A03B]"
+                      className="mt-0.5 h-4 w-4 accent-[#C3853A]"
                     />
                     <span>
                       Declaro estar ciente da{' '}
-                      <AppLink to="/privacidade" className="underline text-[#222222]">
+                      <AppLink to="/privacidade" className="underline text-[#3B2614]">
                         Política de Privacidade
                       </AppLink>{' '}
                       e consinto com o uso destes dados exclusivamente para contato e avaliação da
-                      divulgação do imóvel pela CLC Imobiliária.
+                      divulgação do imóvel pela Novo Solo.
                     </span>
                   </label>
 
@@ -391,7 +391,7 @@ export function AdvertisePropertyPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex min-h-[48px] items-center justify-center bg-[#222222] px-7 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFFFFF] transition-colors hover:bg-[#3A3835] disabled:opacity-60"
+                      className="inline-flex min-h-[48px] items-center justify-center bg-[#3B2614] px-7 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFFFFF] transition-colors hover:bg-[#4A3626] disabled:opacity-60"
                     >
                       {submitting ? 'Enviando informações...' : 'Enviar informações do imóvel'}
                     </button>
@@ -403,24 +403,24 @@ export function AdvertisePropertyPage() {
 
           {/* Coluna lateral informativa */}
           <aside className="lg:col-span-4 space-y-6">
-            <div className="border border-[#E6DFD3] bg-[#FFFFFF] p-7">
-              <ShieldCheck className="h-6 w-6 text-[#C9A03B]" strokeWidth={1.5} />
-              <h2 className="mt-3 font-serif text-2xl font-medium text-[#222222]">
+            <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-7">
+              <ShieldCheck className="h-6 w-6 text-[#C3853A]" strokeWidth={1.5} />
+              <h2 className="mt-3 font-serif text-2xl font-medium text-[#3B2614]">
                 Como funciona o atendimento ao proprietário
               </h2>
-              <ol className="mt-5 space-y-4 text-sm leading-relaxed text-[#4A4844]">
-                <li className="border-t border-[#F2ECE1] pt-3">
-                  <span className="font-serif text-base font-semibold text-[#A6822A]">01.</span>{' '}
+              <ol className="mt-5 space-y-4 text-sm leading-relaxed text-[#5A4A3C]">
+                <li className="border-t border-[#F4EADC] pt-3">
+                  <span className="font-serif text-base font-semibold text-[#8F5A22]">01.</span>{' '}
                   Você compartilha as informações iniciais do imóvel e seu objetivo de venda ou
                   locação.
                 </li>
-                <li className="border-t border-[#F2ECE1] pt-3">
-                  <span className="font-serif text-base font-semibold text-[#A6822A]">02.</span>{' '}
-                  A equipe CLC entra em contato para alinhar documentação, apresentação fotográfica
+                <li className="border-t border-[#F4EADC] pt-3">
+                  <span className="font-serif text-base font-semibold text-[#8F5A22]">02.</span>{' '}
+                  A equipe Novo Solo entra em contato para alinhar documentação, apresentação fotográfica
                   e divulgação autorizada.
                 </li>
-                <li className="border-t border-[#F2ECE1] pt-3">
-                  <span className="font-serif text-base font-semibold text-[#A6822A]">03.</span>{' '}
+                <li className="border-t border-[#F4EADC] pt-3">
+                  <span className="font-serif text-base font-semibold text-[#8F5A22]">03.</span>{' '}
                   Conduzimos o atendimento aos interessados e o agendamento de visitas com
                   transparência e respeito ao seu patrimônio.
                 </li>

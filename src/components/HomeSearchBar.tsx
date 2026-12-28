@@ -48,11 +48,11 @@ export function HomeSearchBar() {
     <form
       onSubmit={handleSubmit}
       aria-label="Busca rápida de imóveis"
-      className="border border-[#E6DFD3] bg-[#FFFFFF] p-5 shadow-lg sm:p-7"
+      className="border border-[#E8DDCD] bg-[#FFFFFF] p-5 shadow-lg sm:p-7"
     >
       {/* Seletor funcional de finalidade */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#F2ECE1] pb-4">
-        <div className="inline-flex border border-[#E6DFD3] bg-[#FAF6EF] p-1" role="tablist" aria-label="Finalidade da busca">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[#F4EADC] pb-4">
+        <div className="inline-flex border border-[#E8DDCD] bg-[#FCF5EE] p-1" role="tablist" aria-label="Finalidade da busca">
           <button
             type="button"
             role="tab"
@@ -60,8 +60,8 @@ export function HomeSearchBar() {
             onClick={() => handlePurposeChange('venda')}
             className={`px-5 py-2 text-xs font-medium tracking-[0.1em] uppercase transition-colors whitespace-nowrap ${
               purpose === 'venda'
-                ? 'bg-[#222222] text-[#FFFFFF]'
-                : 'text-[#4A4844] hover:text-[#222222]'
+                ? 'bg-[#3B2614] text-[#FFFFFF]'
+                : 'text-[#5A4A3C] hover:text-[#3B2614]'
             }`}
           >
             Comprar
@@ -73,15 +73,15 @@ export function HomeSearchBar() {
             onClick={() => handlePurposeChange('locacao')}
             className={`px-5 py-2 text-xs font-medium tracking-[0.1em] uppercase transition-colors whitespace-nowrap ${
               purpose === 'locacao'
-                ? 'bg-[#222222] text-[#FFFFFF]'
-                : 'text-[#4A4844] hover:text-[#222222]'
+                ? 'bg-[#3B2614] text-[#FFFFFF]'
+                : 'text-[#5A4A3C] hover:text-[#3B2614]'
             }`}
           >
             Alugar
           </button>
         </div>
 
-        <p className="text-xs text-[#4A4844]">
+        <p className="text-xs text-[#5A4A3C]">
           Bacia do Juqueri, Jundiaí e municípios próximos
         </p>
       </div>
@@ -89,14 +89,14 @@ export function HomeSearchBar() {
       {/* Campos de filtro */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-3">
-          <label htmlFor="home-city" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+          <label htmlFor="home-city" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
             Cidade
           </label>
           <select
             id="home-city"
             value={city}
             onChange={(e) => handleCityChange(e.target.value)}
-            className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] transition-colors focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+            className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] transition-colors focus:border-[#C3853A] focus:bg-[#FFFFFF]"
           >
             <option value="todas">Todas as cidades</option>
             {ALL_CITIES.map((item) => (
@@ -108,14 +108,14 @@ export function HomeSearchBar() {
         </div>
 
         <div className="lg:col-span-2">
-          <label htmlFor="home-neighborhood" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+          <label htmlFor="home-neighborhood" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
             Bairro
           </label>
           <select
             id="home-neighborhood"
             value={neighborhood}
             onChange={(e) => setNeighborhood(e.target.value)}
-            className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] transition-colors focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+            className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] transition-colors focus:border-[#C3853A] focus:bg-[#FFFFFF]"
           >
             <option value="todos">Todos os bairros</option>
             {neighborhoods.map((item) => (
@@ -127,14 +127,14 @@ export function HomeSearchBar() {
         </div>
 
         <div className="lg:col-span-2">
-          <label htmlFor="home-category" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+          <label htmlFor="home-category" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
             Tipo de imóvel
           </label>
           <select
             id="home-category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] transition-colors focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+            className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] transition-colors focus:border-[#C3853A] focus:bg-[#FFFFFF]"
           >
             <option value="todos">Todos os tipos</option>
             <option value="casa">Casas</option>
@@ -145,14 +145,14 @@ export function HomeSearchBar() {
         </div>
 
         <div className="lg:col-span-3">
-          <label htmlFor="home-price" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+          <label htmlFor="home-price" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
             Faixa de preço
           </label>
           <select
             id="home-price"
             value={priceRange}
             onChange={(e) => setPriceRange(e.target.value)}
-            className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] transition-colors focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+            className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] transition-colors focus:border-[#C3853A] focus:bg-[#FFFFFF]"
           >
             {priceOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -165,7 +165,7 @@ export function HomeSearchBar() {
         <div className="flex items-end lg:col-span-2">
           <button
             type="submit"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 bg-[#C9A03B] px-5 text-xs font-semibold tracking-[0.1em] uppercase text-[#222222] transition-colors hover:bg-[#B89030] whitespace-nowrap"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 bg-[#C3853A] px-5 text-xs font-semibold tracking-[0.1em] uppercase text-[#3B2614] transition-colors hover:bg-[#B07634] whitespace-nowrap"
           >
             <Search className="h-4 w-4" />
             <span>Buscar</span>

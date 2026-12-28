@@ -95,10 +95,10 @@ export function AdminDashboardPage() {
   if (!authReady || checkingAdmin) {
     return (
       <div className="mx-auto max-w-xl px-4 py-24 text-center">
-        <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
-          Área Administrativa CLC
+        <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
+          Área Administrativa Novo Solo
         </p>
-        <p className="mt-3 font-serif text-2xl text-[#222222]">Verificando credenciais...</p>
+        <p className="mt-3 font-serif text-2xl text-[#3B2614]">Verificando credenciais...</p>
       </div>
     );
   }
@@ -106,22 +106,22 @@ export function AdminDashboardPage() {
   // Estado 2: Visitante não autenticado (Tela de Login)
   if (!user) {
     return (
-      <div className="bg-[#FAF6EF] px-4 py-16 sm:py-24">
-        <div className="mx-auto max-w-md border border-[#E6DFD3] bg-[#FFFFFF] p-8 sm:p-10">
+      <div className="bg-[#FCF5EE] px-4 py-16 sm:py-24">
+        <div className="mx-auto max-w-md border border-[#E8DDCD] bg-[#FFFFFF] p-8 sm:p-10">
           <div className="flex justify-center">
             <ClcLogo />
           </div>
 
-          <div className="mt-7 border-t border-[#E6DFD3] pt-7 text-center">
-            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
+          <div className="mt-7 border-t border-[#E8DDCD] pt-7 text-center">
+            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
               Acesso Restrito
             </p>
-            <h1 className="mt-2 font-serif text-3xl font-medium text-[#222222]">
+            <h1 className="mt-2 font-serif text-3xl font-medium text-[#3B2614]">
               Painel Administrativo
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#4A4844]">
+            <p className="mt-3 text-sm leading-relaxed text-[#5A4A3C]">
               Entre com sua conta Google autorizada para gerenciar imóveis, campanhas, canais
-              oficiais e atendimentos da CLC Imobiliária.
+              oficiais e atendimentos da Novo Solo.
             </p>
           </div>
 
@@ -138,15 +138,15 @@ export function AdminDashboardPage() {
             <button
               type="button"
               onClick={signInWithGoogle}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2.5 bg-[#222222] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFFFFF] transition-colors hover:bg-[#3A3835]"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2.5 bg-[#3B2614] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFFFFF] transition-colors hover:bg-[#4A3626]"
             >
-              <Lock className="h-4 w-4 text-[#E5CCA0]" />
+              <Lock className="h-4 w-4 text-[#EBC79A]" />
               <span>Entrar com conta Google</span>
             </button>
 
             <AppLink
               to="/"
-              className="flex min-h-[44px] w-full items-center justify-center border border-[#E6DFD3] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#4A4844] hover:border-[#222222] hover:text-[#222222]"
+              className="flex min-h-[44px] w-full items-center justify-center border border-[#E8DDCD] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#5A4A3C] hover:border-[#3B2614] hover:text-[#3B2614]"
             >
               Voltar ao site público
             </AppLink>
@@ -159,38 +159,38 @@ export function AdminDashboardPage() {
   // Estado 3: Autenticado com Google, porém ainda não está na lista de administradores
   if (!isAdmin) {
     return (
-      <div className="bg-[#FAF6EF] px-4 py-16 sm:py-24">
-        <div className="mx-auto max-w-lg border border-[#E6DFD3] bg-[#FFFFFF] p-8 sm:p-10 space-y-6">
+      <div className="bg-[#FCF5EE] px-4 py-16 sm:py-24">
+        <div className="mx-auto max-w-lg border border-[#E8DDCD] bg-[#FFFFFF] p-8 sm:p-10 space-y-6">
           <div className="flex items-start gap-3">
-            <ShieldAlert className="mt-1 h-6 w-6 shrink-0 text-[#A6822A]" />
+            <ShieldAlert className="mt-1 h-6 w-6 shrink-0 text-[#8F5A22]" />
             <div>
-              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#A6822A]">
+              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#8F5A22]">
                 Autorização pendente
               </p>
-              <h1 className="mt-1 font-serif text-3xl font-medium text-[#222222]">
+              <h1 className="mt-1 font-serif text-3xl font-medium text-[#3B2614]">
                 Conta ainda não autorizada
               </h1>
-              <p className="mt-2 text-sm leading-relaxed text-[#4A4844]">
-                Você entrou como <strong className="text-[#222222]">{user.email}</strong>, mas esta
-                conta ainda não foi adicionada à equipe administrativa da CLC Imobiliária.
+              <p className="mt-2 text-sm leading-relaxed text-[#5A4A3C]">
+                Você entrou como <strong className="text-[#3B2614]">{user.email}</strong>, mas esta
+                conta ainda não foi adicionada à equipe administrativa da Novo Solo.
               </p>
             </div>
           </div>
 
-          <div className="border border-[#E6DFD3] bg-[#FAF6EF] p-4 space-y-2">
-            <p className="text-xs font-medium text-[#222222]">
+          <div className="border border-[#E8DDCD] bg-[#FCF5EE] p-4 space-y-2">
+            <p className="text-xs font-medium text-[#3B2614]">
               Envie este código UID para o administrador liberar seu acesso na aba Equipe:
             </p>
-            <div className="flex items-center justify-between gap-2 bg-[#FFFFFF] border border-[#E6DFD3] px-3 py-2">
-              <code className="text-xs font-mono text-[#222222] break-all">{user.uid}</code>
+            <div className="flex items-center justify-between gap-2 bg-[#FFFFFF] border border-[#E8DDCD] px-3 py-2">
+              <code className="text-xs font-mono text-[#3B2614] break-all">{user.uid}</code>
               <button
                 type="button"
                 onClick={handleCopyUid}
-                className="inline-flex shrink-0 items-center gap-1.5 border border-[#222222] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#222222] hover:bg-[#FAF6EF]"
+                className="inline-flex shrink-0 items-center gap-1.5 border border-[#3B2614] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#3B2614] hover:bg-[#FCF5EE]"
               >
                 {copiedUid ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#A6822A]" />
+                    <Check className="h-3.5 w-3.5 text-[#8F5A22]" />
                     <span>Copiado</span>
                   </>
                 ) : (
@@ -207,15 +207,15 @@ export function AdminDashboardPage() {
             <button
               type="button"
               onClick={recheckAdmin}
-              className="inline-flex min-h-[44px] items-center gap-2 bg-[#222222] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#3A3835]"
+              className="inline-flex min-h-[44px] items-center gap-2 bg-[#3B2614] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#4A3626]"
             >
-              <RefreshCw className="h-3.5 w-3.5 text-[#E5CCA0]" />
+              <RefreshCw className="h-3.5 w-3.5 text-[#EBC79A]" />
               <span>Verificar acesso novamente</span>
             </button>
             <button
               type="button"
               onClick={signOutUser}
-              className="inline-flex min-h-[44px] items-center gap-2 border border-[#222222] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#222222] hover:bg-[#FAF6EF]"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[#3B2614] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#3B2614] hover:bg-[#FCF5EE]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Trocar conta</span>
@@ -241,27 +241,27 @@ export function AdminDashboardPage() {
   ];
 
   return (
-    <div className="bg-[#FAF6EF] pb-20">
+    <div className="bg-[#FCF5EE] pb-20">
       {/* Cabeçalho do Painel Administrativo */}
-      <section className="border-b border-[#E6DFD3] bg-[#FFFFFF] py-8">
+      <section className="border-b border-[#E8DDCD] bg-[#FFFFFF] py-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
-                Painel de Gestão · CLC Imobiliária
+              <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
+                Painel de Gestão · Novo Solo
               </p>
-              <h1 className="mt-1 font-serif text-3xl font-medium text-[#222222] sm:text-4xl">
+              <h1 className="mt-1 font-serif text-3xl font-medium text-[#3B2614] sm:text-4xl">
                 Central Administrativa
               </h1>
-              <p className="mt-1 text-xs text-[#6E675F]">
-                Conectado como <span className="font-medium text-[#222222]">{user.email}</span>
+              <p className="mt-1 text-xs text-[#7A6A5A]">
+                Conectado como <span className="font-medium text-[#3B2614]">{user.email}</span>
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <AppLink
                 to="/"
-                className="inline-flex min-h-[42px] items-center gap-1.5 border border-[#E6DFD3] bg-[#FAF6EF] px-4 py-2 text-xs font-medium uppercase tracking-[0.1em] text-[#222222] hover:border-[#222222]"
+                className="inline-flex min-h-[42px] items-center gap-1.5 border border-[#E8DDCD] bg-[#FCF5EE] px-4 py-2 text-xs font-medium uppercase tracking-[0.1em] text-[#3B2614] hover:border-[#3B2614]"
               >
                 <span>Ver site público</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -269,7 +269,7 @@ export function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={signOutUser}
-                className="inline-flex min-h-[42px] items-center gap-1.5 border border-[#222222] px-4 py-2 text-xs font-medium uppercase tracking-[0.1em] text-[#222222] hover:bg-[#222222] hover:text-[#FFFFFF]"
+                className="inline-flex min-h-[42px] items-center gap-1.5 border border-[#3B2614] px-4 py-2 text-xs font-medium uppercase tracking-[0.1em] text-[#3B2614] hover:bg-[#3B2614] hover:text-[#FFFFFF]"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sair</span>
@@ -279,40 +279,40 @@ export function AdminDashboardPage() {
 
           {/* Indicadores rápidos */}
           <div className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4 tabular-nums">
-            <div className="border border-[#E6DFD3] bg-[#FAF6EF]/60 p-4">
-              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6E675F]">
+            <div className="border border-[#E8DDCD] bg-[#FCF5EE]/60 p-4">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7A6A5A]">
                 Imóveis publicados
               </p>
-              <p className="mt-1 font-serif text-3xl font-medium text-[#222222]">
+              <p className="mt-1 font-serif text-3xl font-medium text-[#3B2614]">
                 {publishedCount}
               </p>
             </div>
-            <div className="border border-[#E6DFD3] bg-[#FAF6EF]/60 p-4">
-              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6E675F]">
+            <div className="border border-[#E8DDCD] bg-[#FCF5EE]/60 p-4">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7A6A5A]">
                 Rascunhos salvos
               </p>
-              <p className="mt-1 font-serif text-3xl font-medium text-[#222222]">{draftCount}</p>
+              <p className="mt-1 font-serif text-3xl font-medium text-[#3B2614]">{draftCount}</p>
             </div>
-            <div className="border border-[#E6DFD3] bg-[#FAF6EF]/60 p-4">
-              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6E675F]">
+            <div className="border border-[#E8DDCD] bg-[#FCF5EE]/60 p-4">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7A6A5A]">
                 Campanhas ativas
               </p>
-              <p className="mt-1 font-serif text-3xl font-medium text-[#222222]">
+              <p className="mt-1 font-serif text-3xl font-medium text-[#3B2614]">
                 {activeCampaignsCount}
               </p>
             </div>
-            <div className="border border-[#E6DFD3] bg-[#FAF6EF]/60 p-4">
-              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6E675F]">
+            <div className="border border-[#E8DDCD] bg-[#FCF5EE]/60 p-4">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7A6A5A]">
                 Novos atendimentos
               </p>
-              <p className="mt-1 font-serif text-3xl font-medium text-[#A6822A]">{newLeadsCount}</p>
+              <p className="mt-1 font-serif text-3xl font-medium text-[#8F5A22]">{newLeadsCount}</p>
             </div>
           </div>
 
           {/* Navegação por abas */}
           <nav
             aria-label="Seções do painel administrativo"
-            className="mt-7 -mb-8 flex gap-6 overflow-x-auto border-t border-[#F2ECE1] pt-3"
+            className="mt-7 -mb-8 flex gap-6 overflow-x-auto border-t border-[#F4EADC] pt-3"
           >
             {tabs.map((tab) => {
               const Icon = tab.icon;
@@ -324,14 +324,14 @@ export function AdminDashboardPage() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-2 border-b-2 pb-4 text-xs font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'border-[#C9A03B] text-[#222222]'
-                      : 'border-transparent text-[#6E675F] hover:text-[#222222]'
+                      ? 'border-[#C3853A] text-[#3B2614]'
+                      : 'border-transparent text-[#7A6A5A] hover:text-[#3B2614]'
                   }`}
                 >
-                  <Icon className="h-4 w-4 text-[#A6822A]" />
+                  <Icon className="h-4 w-4 text-[#8F5A22]" />
                   <span>{tab.label}</span>
                   {tab.count !== undefined && (
-                    <span className="tabular-nums text-[11px] font-normal text-[#6E675F]">
+                    <span className="tabular-nums text-[11px] font-normal text-[#7A6A5A]">
                       ({tab.count})
                     </span>
                   )}

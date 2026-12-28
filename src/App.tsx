@@ -24,25 +24,25 @@ import { PropertyDetailPage } from './pages/PropertyDetailPage';
 function NotFoundView() {
   return (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
+      <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
         Página não encontrada
       </p>
-      <h1 className="mt-3 font-serif text-4xl font-medium text-[#222222]">
+      <h1 className="mt-3 font-serif text-4xl font-medium text-[#3B2614]">
         O endereço acessado não foi localizado
       </h1>
-      <p className="mt-4 text-sm leading-relaxed text-[#4A4844]">
+      <p className="mt-4 text-sm leading-relaxed text-[#5A4A3C]">
         Volte para a página inicial ou explore nosso catálogo de imóveis na região.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <AppLink
           to="/"
-          className="inline-flex min-h-[44px] items-center bg-[#222222] px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#3A3835]"
+          className="inline-flex min-h-[44px] items-center bg-[#3B2614] px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#4A3626]"
         >
           Ir para o início
         </AppLink>
         <AppLink
           to="/imoveis"
-          className="inline-flex min-h-[44px] items-center border border-[#222222] px-6 py-3 text-xs font-medium uppercase tracking-[0.1em] text-[#222222] hover:bg-[#FFFFFF]"
+          className="inline-flex min-h-[44px] items-center border border-[#3B2614] px-6 py-3 text-xs font-medium uppercase tracking-[0.1em] text-[#3B2614] hover:bg-[#FFFFFF]"
         >
           Ver imóveis
         </AppLink>
@@ -58,34 +58,34 @@ function PageContent() {
 
   useEffect(() => {
     const titles: Record<string, string> = {
-      '/': 'CLC Imobiliária — Novos endereços. Novos caminhos.',
-      '/comprar': 'Comprar Imóveis — CLC Imobiliária',
-      '/alugar': 'Alugar Imóveis — CLC Imobiliária',
-      '/terrenos': 'Terrenos e Loteamentos — CLC Imobiliária',
-      '/lancamentos': 'Lançamentos e Parcerias — CLC Imobiliária',
-      '/minha-casa-minha-vida': 'Minha Casa, Minha Vida — Guia, Simulador e FAQ | CLC Imobiliária',
-      '/favoritos': 'Favoritos e Comparador de Imóveis — CLC Imobiliária',
-      '/imoveis': 'Catálogo de Imóveis — CLC Imobiliária',
-      '/anuncie': 'Anuncie seu Imóvel — CLC Imobiliária',
-      '/sobre': 'Sobre Nós — CLC Imobiliária',
-      '/contato': 'Contato — CLC Imobiliária',
-      '/privacidade': 'Política de Privacidade — CLC Imobiliária',
-      '/termos': 'Termos de Uso — CLC Imobiliária',
-      '/acesso-restrito': 'Painel Administrativo — CLC Imobiliária',
-      '/admin': 'Painel Administrativo — CLC Imobiliária',
+      '/': 'Novo Solo — Semeando novos lares, novas histórias.',
+      '/comprar': 'Comprar Imóveis — Novo Solo',
+      '/alugar': 'Alugar Imóveis — Novo Solo',
+      '/terrenos': 'Terrenos e Loteamentos — Novo Solo',
+      '/lancamentos': 'Lançamentos e Parcerias — Novo Solo',
+      '/minha-casa-minha-vida': 'Minha Casa, Minha Vida — Guia, Simulador e FAQ | Novo Solo',
+      '/favoritos': 'Favoritos e Comparador de Imóveis — Novo Solo',
+      '/imoveis': 'Catálogo de Imóveis — Novo Solo',
+      '/anuncie': 'Anuncie seu Imóvel — Novo Solo',
+      '/sobre': 'Sobre Nós — Novo Solo',
+      '/contato': 'Contato — Novo Solo',
+      '/privacidade': 'Política de Privacidade — Novo Solo',
+      '/termos': 'Termos de Uso — Novo Solo',
+      '/acesso-restrito': 'Painel Administrativo — Novo Solo',
+      '/admin': 'Painel Administrativo — Novo Solo',
     };
     if (normalized.startsWith('/imovel/')) {
-      document.title = 'Detalhes do Imóvel — CLC Imobiliária';
+      document.title = 'Detalhes do Imóvel — Novo Solo';
     } else if (normalized.startsWith('/lancamentos/')) {
-      document.title = 'Empreendimento — CLC Imobiliária';
+      document.title = 'Empreendimento — Novo Solo';
     } else if (normalized.startsWith('/regiao/')) {
       const slug = decodeURIComponent(normalized.replace('/regiao/', ''));
       const city = REGIONAL_CITIES.find((c) => c.slug === slug);
       document.title = city
-        ? `Imóveis em ${city.name} (${city.state}) — CLC Imobiliária`
-        : 'Região de Atuação — CLC Imobiliária';
+        ? `Imóveis em ${city.name} (${city.state}) — Novo Solo`
+        : 'Região de Atuação — Novo Solo';
     } else {
-      document.title = titles[normalized] ?? 'CLC Imobiliária — Novos endereços. Novos caminhos.';
+      document.title = titles[normalized] ?? 'Novo Solo — Semeando novos lares, novas histórias.';
     }
   }, [normalized]);
 
@@ -155,7 +155,7 @@ export default function App() {
           <RouterProvider>
             <FavoritesProvider>
               <WhatsAppProvider>
-                <div className="flex min-h-screen flex-col bg-[#FAF6EF] text-[#222222]">
+                <div className="flex min-h-screen flex-col bg-[#FCF5EE] text-[#3B2614]">
                   <Header />
                   <main className="flex-1">
                     <PageContent />

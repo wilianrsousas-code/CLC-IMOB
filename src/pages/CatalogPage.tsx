@@ -46,7 +46,7 @@ const MODE_COPY: Record<
     eyebrow: 'Locação · Praticidade e segurança',
     title: 'Seu próximo lar pode estar mais perto do que você imagina.',
     subtitle:
-      'Pesquise casas, apartamentos e espaços comerciais para locação com atendimento próximo e transparente. Condições e detalhes de contratação são confirmados diretamente pela equipe CLC.',
+      'Pesquise casas, apartamentos e espaços comerciais para locação com atendimento próximo e transparente. Condições e detalhes de contratação são confirmados diretamente pela equipe Novo Solo.',
     emptyNote:
       'Nenhum imóvel para locação corresponde exatamente aos filtros escolhidos. Fale conosco pelo WhatsApp para consultar novas entradas na região.',
   },
@@ -56,10 +56,10 @@ const MODE_COPY: Record<
     subtitle:
       'Terrenos residenciais, áreas comerciais e oportunidades em loteamentos selecionadas na Bacia do Juqueri e Jundiaí.',
     emptyNote:
-      'Nenhum terreno corresponde aos critérios informados. Ajuste a metragem ou a cidade, ou solicite uma curadoria sob medida com a CLC.',
+      'Nenhum terreno corresponde aos critérios informados. Ajuste a metragem ou a cidade, ou solicite uma curadoria sob medida com a Novo Solo.',
   },
   todos: {
-    eyebrow: 'Catálogo CLC Imobiliária',
+    eyebrow: 'Catálogo Novo Solo',
     title: 'Todos os imóveis disponíveis na plataforma',
     subtitle:
       'Filtre por finalidade, município, bairro, categoria ou faixa de preço para localizar oportunidades sob medida.',
@@ -207,25 +207,25 @@ export function CatalogPage({ mode }: CatalogPageProps) {
   const showBedroomsFilter = !isLandMode && category !== 'comercial';
 
   return (
-    <div className="bg-[#FAF6EF] pb-20">
+    <div className="bg-[#FCF5EE] pb-20">
       {/* Cabeçalho editorial da seção */}
-      <section className="border-b border-[#E6DFD3] bg-[#FFFFFF] py-12 lg:py-16">
+      <section className="border-b border-[#E8DDCD] bg-[#FFFFFF] py-12 lg:py-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="max-w-3xl">
-            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
+            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
               {copy.eyebrow}
             </p>
-            <h1 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#222222] sm:text-5xl">
+            <h1 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#3B2614] sm:text-5xl">
               {copy.title}
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-[#4A4844] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#5A4A3C] sm:text-base">
               {copy.subtitle}
             </p>
           </div>
 
           {!loading && properties.length > 0 && properties.every((p) => p.isDemo) && (
-            <div className="mt-6 border border-[#E6DFD3] bg-[#FAF6EF] px-4 py-3 text-xs leading-relaxed text-[#4A4844]">
-              <strong className="font-semibold text-[#222222]">Catálogo demonstrativo:</strong>{' '}
+            <div className="mt-6 border border-[#E8DDCD] bg-[#FCF5EE] px-4 py-3 text-xs leading-relaxed text-[#5A4A3C]">
+              <strong className="font-semibold text-[#3B2614]">Catálogo demonstrativo:</strong>{' '}
               Exibindo registros de demonstração iniciais. Assim que imóveis reais forem publicados
               pelo Painel Administrativo, eles aparecerão automaticamente nesta vitrine.
             </div>
@@ -240,13 +240,13 @@ export function CatalogPage({ mode }: CatalogPageProps) {
           <button
             type="button"
             onClick={() => setShowFiltersMobile((prev) => !prev)}
-            className="inline-flex min-h-[44px] items-center gap-2 border border-[#222222] bg-[#FFFFFF] px-4 py-2 text-xs font-medium tracking-[0.1em] uppercase text-[#222222]"
+            className="inline-flex min-h-[44px] items-center gap-2 border border-[#3B2614] bg-[#FFFFFF] px-4 py-2 text-xs font-medium tracking-[0.1em] uppercase text-[#3B2614]"
           >
-            <SlidersHorizontal className="h-4 w-4 text-[#A6822A]" />
+            <SlidersHorizontal className="h-4 w-4 text-[#8F5A22]" />
             <span>{showFiltersMobile ? 'Ocultar filtros' : 'Filtrar imóveis'}</span>
           </button>
 
-          <p className="text-xs text-[#4A4844] tabular-nums">
+          <p className="text-xs text-[#5A4A3C] tabular-nums">
             {properties.length} {properties.length === 1 ? 'resultado' : 'resultados'}
           </p>
         </div>
@@ -255,13 +255,13 @@ export function CatalogPage({ mode }: CatalogPageProps) {
         <div
           className={`${
             showFiltersMobile ? 'block' : 'hidden'
-          } mb-8 border border-[#E6DFD3] bg-[#FFFFFF] p-6 lg:block`}
+          } mb-8 border border-[#E8DDCD] bg-[#FFFFFF] p-6 lg:block`}
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
             {/* Finalidade (exibido na visão geral) */}
             {mode === 'todos' && (
               <div>
-                <label htmlFor="filter-purpose" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+                <label htmlFor="filter-purpose" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
                   Finalidade
                 </label>
                 <select
@@ -271,7 +271,7 @@ export function CatalogPage({ mode }: CatalogPageProps) {
                     setPurpose(e.target.value as PropertyPurpose | 'todos');
                     setPriceRange('todos');
                   }}
-                  className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                  className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                 >
                   <option value="todos">Todas</option>
                   <option value="venda">Compra / Venda</option>
@@ -284,14 +284,14 @@ export function CatalogPage({ mode }: CatalogPageProps) {
             {/* Tipo de imóvel (exceto página exclusiva de terrenos) */}
             {mode !== 'terrenos' && (
               <div>
-                <label htmlFor="filter-category" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+                <label htmlFor="filter-category" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
                   Tipo de imóvel
                 </label>
                 <select
                   id="filter-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as PropertyCategory | 'todos')}
-                  className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                  className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                 >
                   <option value="todos">Todos os tipos</option>
                   <option value="casa">Casas</option>
@@ -305,14 +305,14 @@ export function CatalogPage({ mode }: CatalogPageProps) {
             {/* Finalidade específica de terreno */}
             {isLandMode && (
               <div>
-                <label htmlFor="filter-land-purpose" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+                <label htmlFor="filter-land-purpose" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
                   Perfil do terreno
                 </label>
                 <select
                   id="filter-land-purpose"
                   value={landPurpose}
                   onChange={(e) => setLandPurpose(e.target.value as LandPurpose | 'todos')}
-                  className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                  className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                 >
                   <option value="todos">Todos os perfis</option>
                   <option value="residencial">Residencial</option>
@@ -324,14 +324,14 @@ export function CatalogPage({ mode }: CatalogPageProps) {
 
             {/* Cidade */}
             <div>
-              <label htmlFor="filter-city" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+              <label htmlFor="filter-city" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
                 Cidade
               </label>
               <select
                 id="filter-city"
                 value={city}
                 onChange={(e) => handleCityChange(e.target.value)}
-                className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               >
                 <option value="todas">Todas as cidades</option>
                 {ALL_CITIES.map((item) => (
@@ -344,14 +344,14 @@ export function CatalogPage({ mode }: CatalogPageProps) {
 
             {/* Bairro */}
             <div>
-              <label htmlFor="filter-neighborhood" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+              <label htmlFor="filter-neighborhood" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
                 Bairro
               </label>
               <select
                 id="filter-neighborhood"
                 value={neighborhood}
                 onChange={(e) => setNeighborhood(e.target.value)}
-                className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               >
                 <option value="todos">Todos os bairros</option>
                 {neighborhoods.map((item) => (
@@ -364,14 +364,14 @@ export function CatalogPage({ mode }: CatalogPageProps) {
 
             {/* Faixa de preço */}
             <div>
-              <label htmlFor="filter-price" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+              <label htmlFor="filter-price" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
                 Faixa de preço
               </label>
               <select
                 id="filter-price"
                 value={priceRange}
                 onChange={(e) => setPriceRange(e.target.value)}
-                className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               >
                 {priceOptions.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -383,14 +383,14 @@ export function CatalogPage({ mode }: CatalogPageProps) {
 
             {/* Metragem mínima */}
             <div>
-              <label htmlFor="filter-area" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+              <label htmlFor="filter-area" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
                 Metragem mínima
               </label>
               <select
                 id="filter-area"
                 value={minArea}
                 onChange={(e) => setMinArea(e.target.value)}
-                className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               >
                 <option value="0">Qualquer área</option>
                 <option value="60">A partir de 60 m²</option>
@@ -404,14 +404,14 @@ export function CatalogPage({ mode }: CatalogPageProps) {
             {/* Dormitórios (adaptado por categoria) */}
             {showBedroomsFilter && (
               <div>
-                <label htmlFor="filter-bedrooms" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A4844]">
+                <label htmlFor="filter-bedrooms" className="block text-[11px] font-medium tracking-[0.12em] uppercase text-[#5A4A3C]">
                   Dormitórios
                 </label>
                 <select
                   id="filter-bedrooms"
                   value={minBedrooms}
                   onChange={(e) => setMinBedrooms(e.target.value)}
-                  className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                  className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                 >
                   <option value="0">Qualquer quantidade</option>
                   <option value="1">1+ dormitório</option>
@@ -423,7 +423,7 @@ export function CatalogPage({ mode }: CatalogPageProps) {
           </div>
 
           {/* Linha secundária: busca por palavra/código + limpar filtros */}
-          <div className="mt-5 flex flex-col gap-4 border-t border-[#F2ECE1] pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-5 flex flex-col gap-4 border-t border-[#F4EADC] pt-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex-1 max-w-md">
               <label htmlFor="filter-query" className="sr-only">
                 Buscar por código de referência, bairro ou palavra-chave
@@ -433,15 +433,15 @@ export function CatalogPage({ mode }: CatalogPageProps) {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar por código (ex.: CLC-101), bairro ou característica..."
-                className="h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/50 px-3.5 text-sm text-[#222222] placeholder:text-[#6E675F] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                placeholder="Buscar por código (ex.: NS-101), bairro ou característica..."
+                className="h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3.5 text-sm text-[#3B2614] placeholder:text-[#7A6A5A] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.08em] uppercase text-[#4A4844] transition-colors hover:text-[#222222] whitespace-nowrap self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.08em] uppercase text-[#5A4A3C] transition-colors hover:text-[#3B2614] whitespace-nowrap self-start sm:self-auto"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Limpar filtros</span>
@@ -452,17 +452,17 @@ export function CatalogPage({ mode }: CatalogPageProps) {
         {/* Barra de contagem, acesso a favoritos/comparador e ordenação */}
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <p className="text-sm text-[#4A4844] tabular-nums">
-              <strong className="font-semibold text-[#222222]">{properties.length}</strong>{' '}
+            <p className="text-sm text-[#5A4A3C] tabular-nums">
+              <strong className="font-semibold text-[#3B2614]">{properties.length}</strong>{' '}
               {properties.length === 1 ? 'imóvel encontrado' : 'imóveis encontrados'}
               {city !== 'todas' ? ` em ${city}` : ''}
             </p>
 
             <AppLink
               to="/favoritos"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#222222] underline decoration-[#C9A03B] underline-offset-4 hover:text-[#A6822A] tabular-nums whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3B2614] underline decoration-[#C3853A] underline-offset-4 hover:text-[#8F5A22] tabular-nums whitespace-nowrap"
             >
-              <Heart className="h-3.5 w-3.5 text-[#C9A03B]" />
+              <Heart className="h-3.5 w-3.5 text-[#C3853A]" />
               <span>
                 Favoritos ({favoriteIds.length}) · Comparar ({compareIds.length}/3)
               </span>
@@ -470,14 +470,14 @@ export function CatalogPage({ mode }: CatalogPageProps) {
           </div>
 
           <div className="flex items-center gap-3">
-            <label htmlFor="catalog-sort" className="text-xs font-medium text-[#4A4844] whitespace-nowrap">
+            <label htmlFor="catalog-sort" className="text-xs font-medium text-[#5A4A3C] whitespace-nowrap">
               Ordenar por
             </label>
             <select
               id="catalog-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="h-10 border border-[#E6DFD3] bg-[#FFFFFF] px-3 text-xs font-medium text-[#222222] focus:border-[#C9A03B]"
+              className="h-10 border border-[#E8DDCD] bg-[#FFFFFF] px-3 text-xs font-medium text-[#3B2614] focus:border-[#C3853A]"
             >
               <option value="relevancia">Relevância</option>
               <option value="menor-valor">Menor valor</option>
@@ -494,7 +494,7 @@ export function CatalogPage({ mode }: CatalogPageProps) {
             {[1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="h-[460px] animate-pulse border border-[#E6DFD3] bg-[#FFFFFF]"
+                className="h-[460px] animate-pulse border border-[#E8DDCD] bg-[#FFFFFF]"
               />
             ))}
           </div>
@@ -505,18 +505,18 @@ export function CatalogPage({ mode }: CatalogPageProps) {
             ))}
           </div>
         ) : (
-          <div className="border border-[#E6DFD3] bg-[#FFFFFF] px-6 py-14 text-center">
-            <h2 className="font-serif text-2xl font-medium text-[#222222]">
+          <div className="border border-[#E8DDCD] bg-[#FFFFFF] px-6 py-14 text-center">
+            <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
               Nenhum imóvel com essa combinação
             </h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#4A4844]">
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#5A4A3C]">
               {copy.emptyNote}
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#222222] px-5 py-2.5 text-xs font-medium tracking-[0.1em] uppercase text-[#222222] transition-colors hover:bg-[#FAF6EF]"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#3B2614] px-5 py-2.5 text-xs font-medium tracking-[0.1em] uppercase text-[#3B2614] transition-colors hover:bg-[#FCF5EE]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Limpar filtros</span>
@@ -526,7 +526,7 @@ export function CatalogPage({ mode }: CatalogPageProps) {
                 onClick={() =>
                   openWhatsApp({
                     subject: 'Busca personalizada de imóvel',
-                    message: `Olá, CLC Imobiliária! Estou procurando um imóvel (${
+                    message: `Olá, Novo Solo! Estou procurando um imóvel (${
                       mode === 'terrenos'
                         ? 'Terreno'
                         : mode === 'alugar'
@@ -535,9 +535,9 @@ export function CatalogPage({ mode }: CatalogPageProps) {
                     }${city !== 'todas' ? ` em ${city}` : ''}) e gostaria de atendimento personalizado.`,
                   })
                 }
-                className="inline-flex min-h-[44px] items-center gap-2 bg-[#222222] px-5 py-2.5 text-xs font-medium tracking-[0.1em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#3A3835]"
+                className="inline-flex min-h-[44px] items-center gap-2 bg-[#3B2614] px-5 py-2.5 text-xs font-medium tracking-[0.1em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#4A3626]"
               >
-                <MessageCircle className="h-4 w-4 text-[#E5CCA0]" />
+                <MessageCircle className="h-4 w-4 text-[#EBC79A]" />
                 <span>Solicitar busca pelo WhatsApp</span>
               </button>
             </div>
