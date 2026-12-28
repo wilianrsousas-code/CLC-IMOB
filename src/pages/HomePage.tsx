@@ -112,7 +112,7 @@ export function HomePage() {
   return (
     <div>
       {/* 1. HERO ARQUITETÔNICO + BUSCA INTEGRADA */}
-      <section className="relative bg-[#222222]">
+      <section className="relative bg-[#3B2614]">
         <div className="relative min-h-[600px] lg:min-h-[680px] flex flex-col justify-between">
           <div className="absolute inset-0 overflow-hidden">
             <SafeImage
@@ -122,26 +122,26 @@ export function HomePage() {
               className="h-full w-full object-cover object-center"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-r from-[#1A1917]/85 via-[#1A1917]/58 to-[#1A1917]/30"
+              className="absolute inset-0 bg-gradient-to-r from-[#26180C]/85 via-[#26180C]/58 to-[#26180C]/30"
               aria-hidden="true"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-t from-[#1A1917]/75 via-transparent to-[#1A1917]/25"
+              className="absolute inset-0 bg-gradient-to-t from-[#26180C]/75 via-transparent to-[#26180C]/25"
               aria-hidden="true"
             />
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-16 pb-10 sm:px-6 lg:px-10 lg:pt-24 lg:pb-14">
             <div className="max-w-3xl">
-              <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#E5CCA0]">
+              <p className="text-xs font-medium tracking-[0.22em] uppercase text-[#EBC79A]">
                 Franco da Rocha · Caieiras · Francisco Morato · Jundiaí
               </p>
               <h1 className="mt-4 font-serif text-[clamp(2.5rem,4.6vw,4.35rem)] leading-[1.06] font-medium tracking-tight text-[#FFFFFF]">
-                Novos endereços.
+                Semeando novos lares,
                 <br />
-                Novos caminhos.
+                novas histórias.
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed font-normal text-[#FAF6EF]/90 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed font-normal text-[#FCF5EE]/90 sm:text-lg">
                 Encontre o imóvel ideal para viver, investir ou começar uma nova etapa da sua
                 história.
               </p>
@@ -150,20 +150,20 @@ export function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                 <AppLink
                   to="/comprar"
-                  className="inline-flex min-h-[46px] items-center gap-2 bg-[#C9A03B] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#222222] transition-colors hover:bg-[#D8B252] whitespace-nowrap"
+                  className="inline-flex min-h-[46px] items-center gap-2 bg-[#C3853A] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#3B2614] transition-colors hover:bg-[#E0A050] whitespace-nowrap"
                 >
                   <span>Quero comprar</span>
                   <ArrowRight className="h-4 w-4" />
                 </AppLink>
                 <AppLink
                   to="/alugar"
-                  className="inline-flex min-h-[46px] items-center gap-2 border border-[#FAF6EF]/65 bg-[#222222]/35 px-6 py-3 text-xs font-medium tracking-[0.12em] uppercase text-[#FFFFFF] backdrop-blur-[2px] transition-colors hover:border-[#FFFFFF] hover:bg-[#222222]/65 whitespace-nowrap"
+                  className="inline-flex min-h-[46px] items-center gap-2 border border-[#FCF5EE]/65 bg-[#3B2614]/35 px-6 py-3 text-xs font-medium tracking-[0.12em] uppercase text-[#FFFFFF] backdrop-blur-[2px] transition-colors hover:border-[#FFFFFF] hover:bg-[#3B2614]/65 whitespace-nowrap"
                 >
                   <span>Quero alugar</span>
                 </AppLink>
                 <AppLink
                   to="/terrenos"
-                  className="inline-flex min-h-[46px] items-center gap-2 border border-[#E5CCA0]/55 bg-[#222222]/35 px-6 py-3 text-xs font-medium tracking-[0.12em] uppercase text-[#E5CCA0] backdrop-blur-[2px] transition-colors hover:border-[#E5CCA0] hover:text-[#FFFFFF] whitespace-nowrap"
+                  className="inline-flex min-h-[46px] items-center gap-2 border border-[#EBC79A]/55 bg-[#3B2614]/35 px-6 py-3 text-xs font-medium tracking-[0.12em] uppercase text-[#EBC79A] backdrop-blur-[2px] transition-colors hover:border-[#EBC79A] hover:text-[#FFFFFF] whitespace-nowrap"
                 >
                   <span>Encontrar terrenos</span>
                 </AppLink>
@@ -180,7 +180,7 @@ export function HomePage() {
 
       {/* 1B. CAMPANHAS ATIVAS (GERENCIADAS NO PAINEL ADMINISTRATIVO) */}
       {campaigns.length > 0 && (
-        <section className="border-b border-[#E6DFD3] bg-[#FFFFFF] py-12">
+        <section className="border-b border-[#E8DDCD] bg-[#FFFFFF] py-12">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
             <div
               className={`grid grid-cols-1 gap-6 ${
@@ -195,12 +195,12 @@ export function HomePage() {
                 return (
                   <div
                     key={camp.id}
-                    className="flex flex-col justify-between gap-6 border border-[#E6DFD3] bg-[#FAF6EF] p-7 sm:flex-row sm:items-center sm:p-8"
+                    className="flex flex-col justify-between gap-6 border border-[#E8DDCD] bg-[#FCF5EE] p-7 sm:flex-row sm:items-center sm:p-8"
                   >
                     <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#6E675F]">
-                        <span className="font-semibold tracking-[0.16em] uppercase text-[#A6822A]">
-                          {camp.eyebrow || 'Campanha CLC Imobiliária'}
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#7A6A5A]">
+                        <span className="font-semibold tracking-[0.16em] uppercase text-[#8F5A22]">
+                          {camp.eyebrow || 'Campanha Novo Solo'}
                         </span>
                         {camp.highlightCity && (
                           <>
@@ -215,10 +215,10 @@ export function HomePage() {
                           </>
                         )}
                       </div>
-                      <h2 className="font-serif text-2xl leading-tight font-medium text-[#222222] sm:text-3xl">
+                      <h2 className="font-serif text-2xl leading-tight font-medium text-[#3B2614] sm:text-3xl">
                         {camp.title}
                       </h2>
-                      <p className="max-w-2xl text-sm leading-relaxed text-[#4A4844]">
+                      <p className="max-w-2xl text-sm leading-relaxed text-[#5A4A3C]">
                         {camp.description}
                       </p>
                     </div>
@@ -230,31 +230,31 @@ export function HomePage() {
                           onClick={() =>
                             openWhatsApp({
                               subject: camp.title,
-                              message: `Olá, CLC Imobiliária! Vi a campanha "${camp.title}" no site e gostaria de mais informações.`,
+                              message: `Olá, Novo Solo! Vi a campanha "${camp.title}" no site e gostaria de mais informações.`,
                             })
                           }
-                          className="inline-flex min-h-[44px] items-center gap-2 bg-[#222222] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#3A3835] whitespace-nowrap"
+                          className="inline-flex min-h-[44px] items-center gap-2 bg-[#3B2614] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#4A3626] whitespace-nowrap"
                         >
                           <span>{camp.ctaLabel}</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-[#E5CCA0]" />
+                          <ArrowRight className="h-3.5 w-3.5 text-[#EBC79A]" />
                         </button>
                       ) : isExternal ? (
                         <a
                           href={camp.ctaTarget}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] items-center gap-2 bg-[#222222] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#3A3835] whitespace-nowrap"
+                          className="inline-flex min-h-[44px] items-center gap-2 bg-[#3B2614] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#4A3626] whitespace-nowrap"
                         >
                           <span>{camp.ctaLabel}</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-[#E5CCA0]" />
+                          <ArrowRight className="h-3.5 w-3.5 text-[#EBC79A]" />
                         </a>
                       ) : (
                         <AppLink
                           to={camp.ctaTarget.startsWith('/') ? camp.ctaTarget : '/imoveis'}
-                          className="inline-flex min-h-[44px] items-center gap-2 bg-[#222222] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#3A3835] whitespace-nowrap"
+                          className="inline-flex min-h-[44px] items-center gap-2 bg-[#3B2614] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#4A3626] whitespace-nowrap"
                         >
                           <span>{camp.ctaLabel}</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-[#E5CCA0]" />
+                          <ArrowRight className="h-3.5 w-3.5 text-[#EBC79A]" />
                         </AppLink>
                       )}
                     </div>
@@ -267,18 +267,18 @@ export function HomePage() {
       )}
 
       {/* 2. CATEGORIAS IMOBILIÁRIAS */}
-      <section className="bg-[#FAF6EF] py-20 lg:py-24">
+      <section className="bg-[#FCF5EE] py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col gap-4 border-b border-[#E6DFD3] pb-8 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-4 border-b border-[#E8DDCD] pb-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
+              <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
                 Portfólio completo
               </p>
-              <h2 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#222222] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#3B2614] sm:text-4xl">
                 Cada etapa da vida pede um espaço diferente
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#4A4844]">
+            <p className="max-w-md text-sm leading-relaxed text-[#5A4A3C]">
               Atuamos em todas as frentes do mercado imobiliário regional: moradia pronta, locação,
               terrenos para construir, imóveis comerciais e empreendimentos parceiros.
             </p>
@@ -289,9 +289,9 @@ export function HomePage() {
               <AppLink
                 key={cat.title}
                 to={cat.to}
-                className="group relative flex flex-col overflow-hidden border border-[#E6DFD3] bg-[#FFFFFF] transition-colors duration-200 hover:border-[#C9A03B]"
+                className="group relative flex flex-col overflow-hidden border border-[#E8DDCD] bg-[#FFFFFF] transition-colors duration-200 hover:border-[#C3853A]"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#F2ECE1]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#F4EADC]">
                   <SafeImage
                     src={cat.image}
                     alt={cat.alt}
@@ -299,18 +299,18 @@ export function HomePage() {
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                   <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#222222]/55 via-[#222222]/10 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3B2614]/55 via-[#3B2614]/10 to-transparent"
                     aria-hidden="true"
                   />
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <h3 className="font-serif text-2xl font-medium text-[#222222] transition-colors group-hover:text-[#A6822A]">
+                    <h3 className="font-serif text-2xl font-medium text-[#3B2614] transition-colors group-hover:text-[#8F5A22]">
                       {cat.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#4A4844]">{cat.subtitle}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#5A4A3C]">{cat.subtitle}</p>
                   </div>
-                  <div className="mt-5 flex items-center gap-2 text-xs font-semibold tracking-[0.1em] uppercase text-[#222222] group-hover:text-[#A6822A]">
+                  <div className="mt-5 flex items-center gap-2 text-xs font-semibold tracking-[0.1em] uppercase text-[#3B2614] group-hover:text-[#8F5A22]">
                     <span>Explorar categoria</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </div>
@@ -322,18 +322,18 @@ export function HomePage() {
       </section>
 
       {/* 3. OPORTUNIDADES EM DESTAQUE (CATÁLOGO DEMONSTRATIVO) */}
-      <section className="border-y border-[#E6DFD3] bg-[#FFFFFF] py-20 lg:py-24">
+      <section className="border-y border-[#E8DDCD] bg-[#FFFFFF] py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
+              <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
                 Catálogo de imóveis
               </p>
-              <h2 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#222222] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#3B2614] sm:text-4xl">
                 Seleção de oportunidades na região
               </h2>
               {isShowingDemoCatalog && (
-                <p className="mt-2 text-xs leading-relaxed text-[#6E675F]">
+                <p className="mt-2 text-xs leading-relaxed text-[#7A6A5A]">
                   Exibindo registros demonstrativos iniciais. Assim que os primeiros imóveis reais
                   forem publicados no Painel Administrativo, eles assumirão automaticamente o
                   catálogo oficial.
@@ -343,7 +343,7 @@ export function HomePage() {
 
             <AppLink
               to="/imoveis"
-              className="inline-flex items-center gap-2 border-b border-[#222222] pb-1 text-xs font-semibold tracking-[0.12em] uppercase text-[#222222] transition-colors hover:border-[#C9A03B] hover:text-[#A6822A] whitespace-nowrap self-start md:self-auto"
+              className="inline-flex items-center gap-2 border-b border-[#3B2614] pb-1 text-xs font-semibold tracking-[0.12em] uppercase text-[#3B2614] transition-colors hover:border-[#C3853A] hover:text-[#8F5A22] whitespace-nowrap self-start md:self-auto"
             >
               <span>Ver catálogo completo</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -355,7 +355,7 @@ export function HomePage() {
               {[1, 2, 3].map((item) => (
                 <div
                   key={item}
-                  className="h-[440px] animate-pulse border border-[#E6DFD3] bg-[#FAF6EF]"
+                  className="h-[440px] animate-pulse border border-[#E8DDCD] bg-[#FCF5EE]"
                 />
               ))}
             </div>
@@ -370,17 +370,17 @@ export function HomePage() {
       </section>
 
       {/* 3B. DESTAQUE EDITORIAL: MINHA CASA, MINHA VIDA FAÇA FÁCIL & SIMULADOR */}
-      <section className="bg-[#222222] py-16 text-[#FAF6EF] lg:py-20">
+      <section className="bg-[#3B2614] py-16 text-[#FCF5EE] lg:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-4">
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#E5CCA0]">
+              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#EBC79A]">
                 Minha Casa, Minha Vida · Guia Faça Fácil
               </p>
               <h2 className="font-serif text-3xl leading-tight font-medium text-[#FFFFFF] sm:text-4xl">
                 Descubra se a parcela cabe na sua renda antes de dar o primeiro passo
               </h2>
-              <p className="max-w-2xl text-sm leading-relaxed text-[#FAF6EF]/80 sm:text-base">
+              <p className="max-w-2xl text-sm leading-relaxed text-[#FCF5EE]/80 sm:text-base">
                 Preparamos um guia visual completo com as faixas do programa, simulador educativo
                 de comprometimento de 30%, comparativo entre Tabela Price e SAC, checklist de
                 documentos e respostas claras para as principais dúvidas.
@@ -389,7 +389,7 @@ export function HomePage() {
               <div className="flex flex-wrap items-center gap-3 pt-3">
                 <AppLink
                   to="/minha-casa-minha-vida"
-                  className="inline-flex min-h-[46px] items-center gap-2 bg-[#C9A03B] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#222222] transition-colors hover:bg-[#D8B252] whitespace-nowrap"
+                  className="inline-flex min-h-[46px] items-center gap-2 bg-[#C3853A] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#3B2614] transition-colors hover:bg-[#E0A050] whitespace-nowrap"
                 >
                   <span>Abrir simulador e guia MCMV</span>
                   <ArrowRight className="h-4 w-4" />
@@ -398,27 +398,27 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="border border-[#FAF6EF]/15 bg-[#FFFFFF]/5 p-5">
-                <p className="font-serif text-2xl font-medium text-[#E5CCA0]">Limite de 30%</p>
-                <p className="mt-2 text-xs leading-relaxed text-[#FAF6EF]/75">
+              <div className="border border-[#FCF5EE]/15 bg-[#FFFFFF]/5 p-5">
+                <p className="font-serif text-2xl font-medium text-[#EBC79A]">Limite de 30%</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#FCF5EE]/75">
                   Medidor ao vivo de comprometimento de renda com sugestões práticas de ajuste.
                 </p>
               </div>
-              <div className="border border-[#FAF6EF]/15 bg-[#FFFFFF]/5 p-5">
-                <p className="font-serif text-2xl font-medium text-[#E5CCA0]">Price vs. SAC</p>
-                <p className="mt-2 text-xs leading-relaxed text-[#FAF6EF]/75">
+              <div className="border border-[#FCF5EE]/15 bg-[#FFFFFF]/5 p-5">
+                <p className="font-serif text-2xl font-medium text-[#EBC79A]">Price vs. SAC</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#FCF5EE]/75">
                   Compare a primeira parcela, a evolução do prazo e o impacto do uso do FGTS.
                 </p>
               </div>
-              <div className="border border-[#FAF6EF]/15 bg-[#FFFFFF]/5 p-5">
-                <p className="font-serif text-2xl font-medium text-[#E5CCA0]">Faça Fácil</p>
-                <p className="mt-2 text-xs leading-relaxed text-[#FAF6EF]/75">
+              <div className="border border-[#FCF5EE]/15 bg-[#FFFFFF]/5 p-5">
+                <p className="font-serif text-2xl font-medium text-[#EBC79A]">Faça Fácil</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#FCF5EE]/75">
                   Passo a passo ilustrado e checklist interativo de documentos para organizar tudo.
                 </p>
               </div>
-              <div className="border border-[#FAF6EF]/15 bg-[#FFFFFF]/5 p-5">
-                <p className="font-serif text-2xl font-medium text-[#E5CCA0]">100% Transparente</p>
-                <p className="mt-2 text-xs leading-relaxed text-[#FAF6EF]/75">
+              <div className="border border-[#FCF5EE]/15 bg-[#FFFFFF]/5 p-5">
+                <p className="font-serif text-2xl font-medium text-[#EBC79A]">100% Transparente</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#FCF5EE]/75">
                   Orientação ética em conformidade com as normas do mercado e análise bancária oficial.
                 </p>
               </div>
@@ -428,21 +428,21 @@ export function HomePage() {
       </section>
 
       {/* 4. PRESENÇA REGIONAL */}
-      <section className="bg-[#FAF6EF] py-20 lg:py-24">
+      <section className="bg-[#FCF5EE] py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
+              <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
                 Atuação regional · Bacia do Juqueri e interior paulista
               </p>
-              <h2 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#222222] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#3B2614] sm:text-4xl">
                 Conhecemos a região. Entendemos as suas necessidades.
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-sm leading-relaxed text-[#4A4844]">
+              <p className="text-sm leading-relaxed text-[#5A4A3C]">
                 Escolher um imóvel também é escolher a cidade, o bairro e a rotina. Acompanhe as
-                localidades em que a CLC Imobiliária atua e filtre as oportunidades disponíveis em
+                localidades em que a Novo Solo atua e filtre as oportunidades disponíveis em
                 cada município.
               </p>
             </div>
@@ -455,29 +455,29 @@ export function HomePage() {
                 <AppLink
                   key={city.slug}
                   to={`/regiao/${city.slug}`}
-                  className="group flex flex-col justify-between border border-[#E6DFD3] bg-[#FFFFFF] p-7 transition-colors duration-200 hover:border-[#C9A03B]"
+                  className="group flex flex-col justify-between border border-[#E8DDCD] bg-[#FFFFFF] p-7 transition-colors duration-200 hover:border-[#C3853A]"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs text-[#4A4844]">
-                      <span className="inline-flex items-center gap-1.5 text-[#A6822A]">
+                    <div className="flex items-center justify-between text-xs text-[#5A4A3C]">
+                      <span className="inline-flex items-center gap-1.5 text-[#8F5A22]">
                         <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{city.state}</span>
                       </span>
-                      <span className="tabular-nums text-[#6E675F]">
+                      <span className="tabular-nums text-[#7A6A5A]">
                         {count} {count === 1 ? 'registro' : 'registros'}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-serif text-2xl font-medium text-[#222222] transition-colors group-hover:text-[#A6822A]">
+                    <h3 className="mt-4 font-serif text-2xl font-medium text-[#3B2614] transition-colors group-hover:text-[#8F5A22]">
                       {city.name}
                     </h3>
-                    <p className="mt-1 text-xs font-medium text-[#6E675F]">{city.microregion}</p>
-                    <p className="mt-4 text-sm leading-relaxed text-[#4A4844]">
+                    <p className="mt-1 text-xs font-medium text-[#7A6A5A]">{city.microregion}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-[#5A4A3C]">
                       {city.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center gap-2 border-t border-[#F2ECE1] pt-4 text-xs font-semibold tracking-[0.1em] uppercase text-[#222222] group-hover:text-[#A6822A]">
+                  <div className="mt-6 flex items-center gap-2 border-t border-[#F4EADC] pt-4 text-xs font-semibold tracking-[0.1em] uppercase text-[#3B2614] group-hover:text-[#8F5A22]">
                     <span>Ver imóveis em {city.name}</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </div>
@@ -489,19 +489,19 @@ export function HomePage() {
       </section>
 
       {/* 5. PILARES INSTITUCIONAIS + CONVITE A PROPRIETÁRIOS */}
-      <section className="border-t border-[#E6DFD3] bg-[#FFFFFF] py-20 lg:py-24">
+      <section className="border-t border-[#E8DDCD] bg-[#FFFFFF] py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-stretch">
             {/* Pilares institucionais */}
             <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
-                <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
-                  Essência CLC Imobiliária
+                <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
+                  Essência Novo Solo
                 </p>
-                <h2 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#222222] sm:text-4xl">
+                <h2 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#3B2614] sm:text-4xl">
                   Uma nova geração de atendimento imobiliário na região
                 </h2>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#4A4844]">
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#5A4A3C]">
                   Segurança sem burocracia excessiva, sofisticação sem distanciamento e um olhar
                   humano para cada decisão patrimonial.
                 </p>
@@ -509,48 +509,48 @@ export function HomePage() {
 
               <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 {PILLARS.map((pillar) => (
-                  <div key={pillar.number} className="border-t border-[#E6DFD3] pt-5">
-                    <span className="font-serif text-lg font-medium text-[#C9A03B] tabular-nums">
+                  <div key={pillar.number} className="border-t border-[#E8DDCD] pt-5">
+                    <span className="font-serif text-lg font-medium text-[#C3853A] tabular-nums">
                       {pillar.number}.
                     </span>
-                    <h3 className="mt-1 font-serif text-2xl font-medium text-[#222222]">
+                    <h3 className="mt-1 font-serif text-2xl font-medium text-[#3B2614]">
                       {pillar.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#4A4844]">{pillar.text}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#5A4A3C]">{pillar.text}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Chamada editorial para proprietários */}
-            <div className="lg:col-span-5 flex flex-col justify-between border border-[#E6DFD3] bg-[#FAF6EF] p-8 sm:p-10">
+            <div className="lg:col-span-5 flex flex-col justify-between border border-[#E8DDCD] bg-[#FCF5EE] p-8 sm:p-10">
               <div>
-                <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
+                <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
                   Para proprietários
                 </p>
-                <h3 className="mt-3 font-serif text-3xl leading-tight font-medium text-[#222222]">
+                <h3 className="mt-3 font-serif text-3xl leading-tight font-medium text-[#3B2614]">
                   Seu imóvel merece encontrar as pessoas certas.
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-[#4A4844]">
+                <p className="mt-4 text-sm leading-relaxed text-[#5A4A3C]">
                   Tem uma casa, apartamento, terreno ou espaço comercial para vender ou disponibilizar
                   para locação? Cadastre as informações iniciais do seu imóvel e conte com o
-                  acompanhamento da CLC Imobiliária.
+                  acompanhamento da Novo Solo.
                 </p>
               </div>
 
-              <div className="mt-8 space-y-4 border-t border-[#E6DFD3] pt-6">
+              <div className="mt-8 space-y-4 border-t border-[#E8DDCD] pt-6">
                 <AppLink
                   to="/anuncie"
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#222222] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#3A3835]"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#3B2614] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#4A3626]"
                 >
                   <span>Anunciar meu imóvel</span>
-                  <ArrowRight className="h-4 w-4 text-[#E5CCA0]" />
+                  <ArrowRight className="h-4 w-4 text-[#EBC79A]" />
                 </AppLink>
                 <AppLink
                   to="/sobre"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#222222] px-6 py-2.5 text-xs font-medium tracking-[0.1em] uppercase text-[#222222] transition-colors hover:bg-[#FFFFFF]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#3B2614] px-6 py-2.5 text-xs font-medium tracking-[0.1em] uppercase text-[#3B2614] transition-colors hover:bg-[#FFFFFF]"
                 >
-                  <span>Conheça a CLC Imobiliária</span>
+                  <span>Conheça a Novo Solo</span>
                 </AppLink>
               </div>
             </div>

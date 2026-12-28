@@ -1,5 +1,5 @@
 /**
- * Configurações institucionais e comerciais da CLC Imobiliária.
+ * Configurações institucionais e comerciais da Novo Solo.
  * Nenhum número de telefone, CRECI, endereço ou rede social é inventado:
  * todos os canais externos são controlados por variáveis de ambiente (VITE_*)
  * e permanecem ocultos até serem oficialmente preenchidos.
@@ -20,8 +20,8 @@ export interface SocialLinkConfig {
 
 export const siteConfig = {
   brand: {
-    name: 'CLC Imobiliária',
-    slogan: 'Novos endereços. Novos caminhos.',
+    name: 'Novo Solo',
+    slogan: 'Semeando novos lares, novas histórias.',
     logoUrl: readEnv('VITE_CLC_LOGO_URL'),
   },
   contact: {

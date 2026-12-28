@@ -3,7 +3,7 @@ import { PropertyListing } from '../types/property';
 /**
  * CONJUNTO DE DADOS DEMONSTRATIVOS (FICTÍCIOS)
  * Separado da camada de interface para futura substituição por Firebase Firestore
- * ou integração com CRM imobiliário oficial da CLC Imobiliária.
+ * ou integração com CRM imobiliário oficial da Novo Solo.
  */
 
 export const MEDIA_ASSETS = {
@@ -19,7 +19,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   {
     id: 'demo-clc-101',
     slug: 'residencia-contemporanea-nova-caieiras-clc-101',
-    referenceCode: 'CLC-101',
+    referenceCode: 'NS-101',
     title: 'Residência contemporânea com área gourmet e varanda envidraçada',
     purpose: 'venda',
     category: 'casa',
@@ -75,7 +75,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   {
     id: 'demo-clc-102',
     slug: 'apartamento-varanda-iluminada-jardim-botanico-jundiai-clc-102',
-    referenceCode: 'CLC-102',
+    referenceCode: 'NS-102',
     title: 'Apartamento amplo com varanda integrada e vista arborizada',
     purpose: 'venda',
     category: 'apartamento',
@@ -126,7 +126,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   {
     id: 'demo-clc-103',
     slug: 'terreno-residencial-vista-verde-franco-da-rocha-clc-103',
-    referenceCode: 'CLC-103',
+    referenceCode: 'NS-103',
     title: 'Terreno residencial em declive suave com vista para área verde',
     purpose: 'venda',
     category: 'terreno',
@@ -153,7 +153,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
     ],
     commercialNotes: [
       'Registro demonstrativo para a seção de terrenos.',
-      'Consulte a CLC para verificar matrícula, zoneamento e opções reais na região.',
+      'Consulte a Novo Solo para verificar matrícula, zoneamento e opções reais na região.',
     ],
     images: [
       {
@@ -169,7 +169,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   {
     id: 'demo-clc-104',
     slug: 'casa-locacao-jardim-benintendi-franco-da-rocha-clc-104',
-    referenceCode: 'CLC-104',
+    referenceCode: 'NS-104',
     title: 'Casa residencial bem distribuída em bairro tranquilo para locação',
     purpose: 'locacao',
     category: 'casa',
@@ -199,7 +199,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
     ],
     commercialNotes: [
       'Registro demonstrativo de locação.',
-      'Condições locatícias e requisitos de contratação são informados diretamente pela equipe CLC durante o atendimento.',
+      'Condições locatícias e requisitos de contratação são informados diretamente pela equipe Novo Solo durante o atendimento.',
     ],
     images: [
       {
@@ -220,7 +220,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   {
     id: 'demo-clc-105',
     slug: 'conjunto-comercial-centro-caieiras-clc-105',
-    referenceCode: 'CLC-105',
+    referenceCode: 'NS-105',
     title: 'Conjunto comercial com fachada envidraçada em ponto estratégico',
     purpose: 'locacao',
     category: 'comercial',
@@ -266,7 +266,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   {
     id: 'demo-clc-106',
     slug: 'apartamento-locacao-eloy-chaves-jundiai-clc-106',
-    referenceCode: 'CLC-106',
+    referenceCode: 'NS-106',
     title: 'Apartamento funcional de 2 dormitórios com varanda no Eloy Chaves',
     purpose: 'locacao',
     category: 'apartamento',
@@ -296,7 +296,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
     ],
     commercialNotes: [
       'Registro demonstrativo para busca de locação.',
-      'Condições de locação e valores atualizados são confirmados pela CLC Imobiliária.',
+      'Condições de locação e valores atualizados são confirmados pela Novo Solo.',
     ],
     images: [
       {
@@ -312,7 +312,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   {
     id: 'demo-clc-107',
     slug: 'terreno-loteamento-belem-capela-francisco-morato-clc-107',
-    referenceCode: 'CLC-107',
+    referenceCode: 'NS-107',
     title: 'Lote em loteamento planejado pronto para projeto residencial',
     purpose: 'venda',
     category: 'terreno',
@@ -338,7 +338,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
     ],
     commercialNotes: [
       'Registro demonstrativo para catálogo de terrenos.',
-      'Documentação e formas de negociação verificadas diretamente com a CLC.',
+      'Documentação e formas de negociação verificadas diretamente com a Novo Solo.',
     ],
     images: [
       {
@@ -354,7 +354,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   {
     id: 'demo-clc-108',
     slug: 'terreno-comercial-medeiros-jundiai-clc-108',
-    referenceCode: 'CLC-108',
+    referenceCode: 'NS-108',
     title: 'Área comercial de esquina em eixo de expansão no Medeiros',
     purpose: 'venda',
     category: 'terreno',
@@ -401,7 +401,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   {
     id: 'demo-clc-109',
     slug: 'sobrado-familia-laranjeiras-caieiras-clc-109',
-    referenceCode: 'CLC-109',
+    referenceCode: 'NS-109',
     title: 'Sobrado moderno com quintal amplo e escritório privativo',
     purpose: 'venda',
     category: 'casa',
@@ -429,7 +429,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
     ],
     commercialNotes: [
       'Registro demonstrativo.',
-      'Visitas e propostas conduzidas diretamente pela CLC Imobiliária.',
+      'Visitas e propostas conduzidas diretamente pela Novo Solo.',
     ],
     images: [
       {
@@ -450,7 +450,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   {
     id: 'demo-clc-110',
     slug: 'sala-comercial-centro-francisco-morato-clc-110',
-    referenceCode: 'CLC-110',
+    referenceCode: 'NS-110',
     title: 'Imóvel comercial térreo em avenida de grande circulação',
     purpose: 'venda',
     category: 'comercial',
@@ -494,7 +494,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
   {
     id: 'demo-clc-111',
     slug: 'residencial-horizonte-serra-lancamento-caieiras-clc-111',
-    referenceCode: 'CLC-111',
+    referenceCode: 'NS-111',
     title: 'Apartamento na planta com varanda e lazer arborizado — Modelo Lançamento',
     purpose: 'lancamento',
     category: 'apartamento',
@@ -512,7 +512,7 @@ export const DEMO_PROPERTIES: PropertyListing[] = [
     summary:
       'Unidade demonstrativa de lançamento com plantas de 2 dormitórios, varanda e áreas comuns integradas ao paisagismo.',
     description:
-      'Exemplo de divulgação de empreendimento parceiro na plataforma CLC Imobiliária. Plantas pensadas para máximo aproveitamento de espaço, iluminação natural e convivência em condomínio cercado por áreas verdes.',
+      'Exemplo de divulgação de empreendimento parceiro na plataforma Novo Solo. Plantas pensadas para máximo aproveitamento de espaço, iluminação natural e convivência em condomínio cercado por áreas verdes.',
     features: [
       'Plantas de 2 dormitórios com opção de suíte',
       'Varanda integrada à sala',

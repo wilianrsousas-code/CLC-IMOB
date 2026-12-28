@@ -25,7 +25,7 @@ export function ContactPage() {
 
   const buildMessage = () => {
     const lines = [
-      'Olá, CLC Imobiliária! Segue minha mensagem de contato pelo site:',
+      'Olá, Novo Solo! Segue minha mensagem de contato pelo site:',
       `• Nome: ${name.trim()}`,
       `• Telefone: ${phone.trim()}`,
     ];
@@ -86,17 +86,17 @@ export function ContactPage() {
   };
 
   return (
-    <div className="bg-[#FAF6EF] pb-20">
-      <section className="border-b border-[#E6DFD3] bg-[#FFFFFF] py-14 lg:py-16">
+    <div className="bg-[#FCF5EE] pb-20">
+      <section className="border-b border-[#E8DDCD] bg-[#FFFFFF] py-14 lg:py-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="max-w-3xl">
-            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
-              Contato CLC Imobiliária
+            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
+              Contato Novo Solo
             </p>
-            <h1 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#222222] sm:text-5xl">
+            <h1 className="mt-2 font-serif text-3xl leading-tight font-medium text-[#3B2614] sm:text-5xl">
               Vamos conversar sobre o seu próximo passo
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-[#4A4844] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#5A4A3C] sm:text-base">
               Seja para comprar, alugar, buscar um terreno, anunciar um imóvel ou conversar sobre
               parcerias comerciais na região, estamos prontos para ouvir você.
             </p>
@@ -108,26 +108,26 @@ export function ContactPage() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Formulário */}
           <div className="lg:col-span-7">
-            <div className="border border-[#E6DFD3] bg-[#FFFFFF] p-6 sm:p-9">
+            <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-6 sm:p-9">
               {preparedMessage ? (
                 <div className="space-y-5">
                   <div className="flex items-start gap-3">
-                    <Check className="mt-1 h-5 w-5 shrink-0 text-[#A6822A]" />
+                    <Check className="mt-1 h-5 w-5 shrink-0 text-[#8F5A22]" />
                     <div>
-                      <h2 className="font-serif text-3xl font-medium text-[#222222]">
+                      <h2 className="font-serif text-3xl font-medium text-[#3B2614]">
                         {sentDirect
                           ? 'Mensagem enviada com sucesso'
                           : 'Mensagem pronta para encaminhamento'}
                       </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-[#4A4844]">
+                      <p className="mt-2 text-sm leading-relaxed text-[#5A4A3C]">
                         {sentDirect
                           ? 'Obrigado pelo contato! Retornaremos o mais breve possível.'
-                          : 'Confira os dados abaixo e clique no botão para enviar conscientemente sua mensagem via WhatsApp para a CLC Imobiliária.'}
+                          : 'Confira os dados abaixo e clique no botão para enviar conscientemente sua mensagem via WhatsApp para a Novo Solo.'}
                       </p>
                     </div>
                   </div>
 
-                  <div className="border border-[#E6DFD3] bg-[#FAF6EF] p-5 text-sm leading-relaxed text-[#222222] whitespace-pre-line">
+                  <div className="border border-[#E8DDCD] bg-[#FCF5EE] p-5 text-sm leading-relaxed text-[#3B2614] whitespace-pre-line">
                     {preparedMessage}
                   </div>
 
@@ -140,9 +140,9 @@ export function ContactPage() {
                           message: preparedMessage,
                         })
                       }
-                      className="inline-flex min-h-[46px] items-center gap-2 bg-[#222222] px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#3A3835]"
+                      className="inline-flex min-h-[46px] items-center gap-2 bg-[#3B2614] px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#4A3626]"
                     >
-                      <MessageCircle className="h-4 w-4 text-[#E5CCA0]" />
+                      <MessageCircle className="h-4 w-4 text-[#EBC79A]" />
                       <span>Enviar pelo WhatsApp</span>
                     </button>
                     <button
@@ -151,7 +151,7 @@ export function ContactPage() {
                         setPreparedMessage(null);
                         setSentDirect(false);
                       }}
-                      className="inline-flex min-h-[46px] items-center border border-[#222222] px-5 py-3 text-xs font-medium uppercase tracking-[0.1em] text-[#222222] hover:bg-[#FAF6EF]"
+                      className="inline-flex min-h-[46px] items-center border border-[#3B2614] px-5 py-3 text-xs font-medium uppercase tracking-[0.1em] text-[#3B2614] hover:bg-[#FCF5EE]"
                     >
                       Alterar mensagem
                     </button>
@@ -159,13 +159,13 @@ export function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                  <h2 className="font-serif text-2xl font-medium text-[#222222]">
+                  <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
                     Envie uma mensagem
                   </h2>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="c-name" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="c-name" className="block text-xs font-medium text-[#3B2614]">
                         Nome *
                       </label>
                       <input
@@ -175,11 +175,11 @@ export function ContactPage() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Seu nome completo"
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
                     <div>
-                      <label htmlFor="c-phone" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="c-phone" className="block text-xs font-medium text-[#3B2614]">
                         Telefone / WhatsApp *
                       </label>
                       <input
@@ -189,11 +189,11 @@ export function ContactPage() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="(11) 90000-0000"
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <label htmlFor="c-email" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="c-email" className="block text-xs font-medium text-[#3B2614]">
                         E-mail (opcional)
                       </label>
                       <input
@@ -202,18 +202,18 @@ export function ContactPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="seuemail@exemplo.com"
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
                     <div>
-                      <label htmlFor="c-subject" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="c-subject" className="block text-xs font-medium text-[#3B2614]">
                         Assunto
                       </label>
                       <select
                         id="c-subject"
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       >
                         <option value="Comprar imóvel">Comprar imóvel</option>
                         <option value="Alugar imóvel">Alugar imóvel</option>
@@ -225,14 +225,14 @@ export function ContactPage() {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="c-city" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="c-city" className="block text-xs font-medium text-[#3B2614]">
                         Região de interesse
                       </label>
                       <select
                         id="c-city"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        className="mt-1.5 h-11 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       >
                         {ALL_CITIES.map((item) => (
                           <option key={item} value={item}>
@@ -243,7 +243,7 @@ export function ContactPage() {
                       </select>
                     </div>
                     <div className="sm:col-span-2">
-                      <label htmlFor="c-msg" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="c-msg" className="block text-xs font-medium text-[#3B2614]">
                         Mensagem *
                       </label>
                       <textarea
@@ -253,24 +253,24 @@ export function ContactPage() {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Conte brevemente o que você procura ou como podemos ajudar..."
-                        className="mt-1.5 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3.5 py-2.5 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1.5 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 py-2.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
                   </div>
 
-                  <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#4A4844]">
+                  <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#5A4A3C]">
                     <input
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-[#C9A03B]"
+                      className="mt-0.5 h-4 w-4 accent-[#C3853A]"
                     />
                     <span>
                       Estou ciente da{' '}
-                      <AppLink to="/privacidade" className="underline text-[#222222]">
+                      <AppLink to="/privacidade" className="underline text-[#3B2614]">
                         Política de Privacidade
                       </AppLink>{' '}
-                      e autorizo o retorno da CLC Imobiliária.
+                      e autorizo o retorno da Novo Solo.
                     </span>
                   </label>
 
@@ -283,7 +283,7 @@ export function ContactPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex min-h-[48px] items-center justify-center bg-[#222222] px-7 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFFFFF] transition-colors hover:bg-[#3A3835] disabled:opacity-60"
+                    className="inline-flex min-h-[48px] items-center justify-center bg-[#3B2614] px-7 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFFFFF] transition-colors hover:bg-[#4A3626] disabled:opacity-60"
                   >
                     {submitting ? 'Registrando contato...' : 'Enviar mensagem'}
                   </button>
@@ -294,14 +294,14 @@ export function ContactPage() {
 
           {/* Canais diretos e cobertura regional */}
           <aside className="lg:col-span-5 space-y-6">
-            <div className="border border-[#E6DFD3] bg-[#FFFFFF] p-7">
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A6822A]">
+            <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-7">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8F5A22]">
                 Canal direto
               </p>
-              <h2 className="mt-2 font-serif text-2xl font-medium text-[#222222]">
+              <h2 className="mt-2 font-serif text-2xl font-medium text-[#3B2614]">
                 Atendimento via WhatsApp
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#4A4844]">
+              <p className="mt-2 text-sm leading-relaxed text-[#5A4A3C]">
                 Prefere conversar diretamente? Inicie o atendimento pelo WhatsApp para tirar
                 dúvidas, agendar visitas ou receber sugestões sob medida.
               </p>
@@ -309,26 +309,26 @@ export function ContactPage() {
                 type="button"
                 onClick={() =>
                   openWhatsApp({
-                    subject: 'Atendimento CLC Imobiliária',
+                    subject: 'Atendimento Novo Solo',
                     message:
-                      'Olá, equipe CLC Imobiliária! Gostaria de iniciar um atendimento pelo WhatsApp.',
+                      'Olá, equipe Novo Solo! Gostaria de iniciar um atendimento pelo WhatsApp.',
                   })
                 }
-                className="mt-5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#C9A03B] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#222222] transition-colors hover:bg-[#B89030]"
+                className="mt-5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#C3853A] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#3B2614] transition-colors hover:bg-[#B07634]"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Abrir atendimento WhatsApp</span>
               </button>
             </div>
 
-            <div className="border border-[#E6DFD3] bg-[#FFFFFF] p-7 space-y-4">
-              <h2 className="font-serif text-2xl font-medium text-[#222222]">
+            <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-7 space-y-4">
+              <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
                 Informações comerciais e atuação
               </h2>
 
-              <ul className="space-y-3 text-sm text-[#4A4844]">
+              <ul className="space-y-3 text-sm text-[#5A4A3C]">
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A03B]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C3853A]" />
                   <span>
                     Atuação em Franco da Rocha, Caieiras, Francisco Morato, Jundiaí e região da
                     Bacia do Juqueri — SP.
@@ -337,17 +337,17 @@ export function ContactPage() {
 
                 {settings.phoneDisplay && (
                   <li className="flex items-start gap-2.5">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A03B]" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#C3853A]" />
                     <span>{settings.phoneDisplay}</span>
                   </li>
                 )}
 
                 {settings.contactEmail && (
                   <li className="flex items-start gap-2.5">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A03B]" />
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C3853A]" />
                     <a
                       href={`mailto:${settings.contactEmail}`}
-                      className="underline decoration-[#C9A03B] underline-offset-4 text-[#222222]"
+                      className="underline decoration-[#C3853A] underline-offset-4 text-[#3B2614]"
                     >
                       {settings.contactEmail}
                     </a>
@@ -356,21 +356,21 @@ export function ContactPage() {
 
                 {settings.officeAddress && (
                   <li className="flex items-start gap-2.5">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A03B]" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C3853A]" />
                     <span>{settings.officeAddress}</span>
                   </li>
                 )}
 
                 {settings.officeHours && (
                   <li className="flex items-start gap-2.5">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A03B]" />
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#C3853A]" />
                     <span>{settings.officeHours}</span>
                   </li>
                 )}
               </ul>
 
               {!settings.phoneDisplay && !settings.contactEmail && !settings.officeAddress && (
-                <p className="border-t border-[#F2ECE1] pt-3 text-xs leading-relaxed text-[#6E675F]">
+                <p className="border-t border-[#F4EADC] pt-3 text-xs leading-relaxed text-[#7A6A5A]">
                   Telefone comercial, e-mail institucional, endereço de atendimento e registro
                   CRECI são exibidos automaticamente assim que preenchidos no Painel
                   Administrativo.

@@ -42,26 +42,26 @@ export class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#FAF6EF] px-4 py-16 text-[#222222]">
-          <div className="w-full max-w-lg border border-[#E6DFD3] bg-[#FFFFFF] p-8 sm:p-10">
-            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
-              CLC Imobiliária
+        <div className="flex min-h-screen items-center justify-center bg-[#FCF5EE] px-4 py-16 text-[#3B2614]">
+          <div className="w-full max-w-lg border border-[#E8DDCD] bg-[#FFFFFF] p-8 sm:p-10">
+            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
+              Novo Solo
             </p>
-            <h1 className="mt-2 font-serif text-3xl font-medium text-[#222222]">
+            <h1 className="mt-2 font-serif text-3xl font-medium text-[#3B2614]">
               Não foi possível concluir a ação
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#4A4844]">{friendly}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#5A4A3C]">{friendly}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="inline-flex min-h-[44px] items-center bg-[#222222] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#3A3835]"
+                className="inline-flex min-h-[44px] items-center bg-[#3B2614] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#4A3626]"
               >
                 Recarregar página
               </button>
               <a
                 href="/"
-                className="inline-flex min-h-[44px] items-center border border-[#222222] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#222222] hover:bg-[#FAF6EF]"
+                className="inline-flex min-h-[44px] items-center border border-[#3B2614] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#3B2614] hover:bg-[#FCF5EE]"
               >
                 Voltar ao início
               </a>

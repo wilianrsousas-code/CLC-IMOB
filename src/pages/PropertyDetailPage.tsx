@@ -83,7 +83,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
   if (loading) {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
-        <div className="h-[460px] animate-pulse border border-[#E6DFD3] bg-[#FFFFFF]" />
+        <div className="h-[460px] animate-pulse border border-[#E8DDCD] bg-[#FFFFFF]" />
       </div>
     );
   }
@@ -91,20 +91,20 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
   if (!property) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
-        <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
+        <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
           Imóvel não localizado
         </p>
-        <h1 className="mt-3 font-serif text-4xl font-medium text-[#222222]">
+        <h1 className="mt-3 font-serif text-4xl font-medium text-[#3B2614]">
           Este imóvel não está disponível no momento
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-[#4A4844]">
+        <p className="mt-4 text-sm leading-relaxed text-[#5A4A3C]">
           O anúncio pode ter sido atualizado ou removido do catálogo. Explore outras oportunidades
           na nossa página de imóveis.
         </p>
         <div className="mt-8">
           <AppLink
             to="/imoveis"
-            className="inline-flex min-h-[44px] items-center gap-2 bg-[#222222] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] hover:bg-[#3A3835]"
+            className="inline-flex min-h-[44px] items-center gap-2 bg-[#3B2614] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] hover:bg-[#4A3626]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Voltar ao catálogo</span>
@@ -141,7 +141,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
     openWhatsApp({
       subject: `Compartilhar — ${property.referenceCode}`,
       referenceCode: property.referenceCode,
-      message: `Confira este imóvel na CLC Imobiliária:\n${property.title}\n${property.neighborhood}, ${property.city} — SP\nCódigo: ${property.referenceCode}\nLink: ${window.location.href}`,
+      message: `Confira este imóvel na Novo Solo:\n${property.title}\n${property.neighborhood}, ${property.city} — SP\nCódigo: ${property.referenceCode}\nLink: ${window.location.href}`,
     });
   };
 
@@ -157,13 +157,13 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
           ? `Solicitar visita — ${property.referenceCode}`
           : `Atendimento — ${property.referenceCode}`,
       referenceCode: property.referenceCode,
-      message: `Olá, CLC Imobiliária! ${actionText} "${property.title}" (${property.neighborhood}, ${property.city}) — Código de referência: ${property.referenceCode}.`,
+      message: `Olá, Novo Solo! ${actionText} "${property.title}" (${property.neighborhood}, ${property.city}) — Código de referência: ${property.referenceCode}.`,
     });
   };
 
   const buildLeadMessage = () => {
     const lines = [
-      `Olá, CLC Imobiliária!`,
+      `Olá, Novo Solo!`,
       requestType === 'visita'
         ? `Gostaria de solicitar uma visita ao imóvel:`
         : `Tenho interesse em mais informações sobre o imóvel:`,
@@ -233,11 +233,11 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
   };
 
   return (
-    <div className="bg-[#FAF6EF] pb-20">
+    <div className="bg-[#FCF5EE] pb-20">
       {/* Navegação de retorno e compartilhamento */}
-      <div className="border-b border-[#E6DFD3] bg-[#FFFFFF]">
+      <div className="border-b border-[#E8DDCD] bg-[#FFFFFF]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-10">
-          <div className="flex items-center gap-3 text-xs text-[#4A4844]">
+          <div className="flex items-center gap-3 text-xs text-[#5A4A3C]">
             <AppLink
               to={
                 property.category === 'terreno'
@@ -246,7 +246,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                   ? '/alugar'
                   : '/comprar'
               }
-              className="inline-flex items-center gap-1.5 font-medium text-[#222222] transition-colors hover:text-[#A6822A]"
+              className="inline-flex items-center gap-1.5 font-medium text-[#3B2614] transition-colors hover:text-[#8F5A22]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Voltar ao catálogo</span>
@@ -254,7 +254,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
             <span aria-hidden="true">/</span>
             <span>{property.city}</span>
             <span aria-hidden="true">/</span>
-            <span className="font-medium text-[#222222] tabular-nums">
+            <span className="font-medium text-[#3B2614] tabular-nums">
               Ref. {property.referenceCode}
             </span>
           </div>
@@ -266,13 +266,13 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
               aria-pressed={isFavorite(property.id)}
               className={`inline-flex h-9 items-center gap-1.5 border px-3 text-xs font-medium transition-colors whitespace-nowrap ${
                 isFavorite(property.id)
-                  ? 'border-[#C9A03B] bg-[#FAF6EF] text-[#222222]'
-                  : 'border-[#E6DFD3] text-[#222222] hover:border-[#222222]'
+                  ? 'border-[#C3853A] bg-[#FCF5EE] text-[#3B2614]'
+                  : 'border-[#E8DDCD] text-[#3B2614] hover:border-[#3B2614]'
               }`}
             >
               <Heart
                 className={`h-3.5 w-3.5 ${
-                  isFavorite(property.id) ? 'fill-[#C9A03B] text-[#C9A03B]' : ''
+                  isFavorite(property.id) ? 'fill-[#C3853A] text-[#C3853A]' : ''
                 }`}
               />
               <span>{isFavorite(property.id) ? 'Salvo' : 'Favoritar'}</span>
@@ -283,8 +283,8 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
               aria-pressed={isCompared(property.id)}
               className={`inline-flex h-9 items-center gap-1.5 border px-3 text-xs font-medium transition-colors whitespace-nowrap ${
                 isCompared(property.id)
-                  ? 'border-[#222222] bg-[#222222] text-[#E5CCA0]'
-                  : 'border-[#E6DFD3] text-[#222222] hover:border-[#222222]'
+                  ? 'border-[#3B2614] bg-[#3B2614] text-[#EBC79A]'
+                  : 'border-[#E8DDCD] text-[#3B2614] hover:border-[#3B2614]'
               }`}
             >
               <Scale className="h-3.5 w-3.5" />
@@ -293,10 +293,10 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
             <button
               type="button"
               onClick={handleCopyShareLink}
-              className="inline-flex h-9 items-center gap-1.5 border border-[#E6DFD3] px-3 text-xs font-medium text-[#222222] transition-colors hover:border-[#222222] whitespace-nowrap"
+              className="inline-flex h-9 items-center gap-1.5 border border-[#E8DDCD] px-3 text-xs font-medium text-[#3B2614] transition-colors hover:border-[#3B2614] whitespace-nowrap"
             >
               {linkCopied ? (
-                <Check className="h-3.5 w-3.5 text-[#A6822A]" />
+                <Check className="h-3.5 w-3.5 text-[#8F5A22]" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
@@ -305,7 +305,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
             <button
               type="button"
               onClick={handleShareWhatsApp}
-              className="inline-flex h-9 items-center gap-1.5 border border-[#E6DFD3] px-3 text-xs font-medium text-[#222222] transition-colors hover:border-[#222222] whitespace-nowrap"
+              className="inline-flex h-9 items-center gap-1.5 border border-[#E8DDCD] px-3 text-xs font-medium text-[#3B2614] transition-colors hover:border-[#3B2614] whitespace-nowrap"
             >
               <Share2 className="h-3.5 w-3.5" />
               <span>Compartilhar</span>
@@ -317,10 +317,10 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
       {/* Conteúdo principal */}
       <div className="mx-auto max-w-[1440px] px-4 pt-8 sm:px-6 lg:px-10">
         {property.isDemo && (
-          <div className="mb-6 border border-[#E6DFD3] bg-[#FFFFFF] px-4 py-3 text-xs text-[#4A4844]">
-            <strong className="font-semibold text-[#222222]">Registro demonstrativo:</strong>{' '}
+          <div className="mb-6 border border-[#E8DDCD] bg-[#FFFFFF] px-4 py-3 text-xs text-[#5A4A3C]">
+            <strong className="font-semibold text-[#3B2614]">Registro demonstrativo:</strong>{' '}
             As fotografias, medidas e valores exibidos abaixo compõem o conjunto de demonstração
-            da plataforma CLC Imobiliária.
+            da plataforma Novo Solo.
           </div>
         )}
 
@@ -329,7 +329,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
           <div className="lg:col-span-8 space-y-10">
             {/* Galeria de fotografias */}
             <div>
-              <div className="relative aspect-[16/10] overflow-hidden border border-[#E6DFD3] bg-[#F2ECE1]">
+              <div className="relative aspect-[16/10] overflow-hidden border border-[#E8DDCD] bg-[#F4EADC]">
                 <SafeImage
                   src={activeImage?.url ?? ''}
                   alt={activeImage?.alt ?? property.title}
@@ -344,7 +344,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                       type="button"
                       onClick={handlePrevImage}
                       aria-label="Foto anterior"
-                      className="absolute top-1/2 left-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-[#222222]/75 text-[#FFFFFF] transition-colors hover:bg-[#222222]"
+                      className="absolute top-1/2 left-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-[#3B2614]/75 text-[#FFFFFF] transition-colors hover:bg-[#3B2614]"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -352,20 +352,20 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                       type="button"
                       onClick={handleNextImage}
                       aria-label="Próxima foto"
-                      className="absolute top-1/2 right-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-[#222222]/75 text-[#FFFFFF] transition-colors hover:bg-[#222222]"
+                      className="absolute top-1/2 right-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-[#3B2614]/75 text-[#FFFFFF] transition-colors hover:bg-[#3B2614]"
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
                   </>
                 )}
 
-                <div className="absolute right-4 bottom-3 bg-[#222222]/80 px-3 py-1 text-xs text-[#FAF6EF] tabular-nums">
+                <div className="absolute right-4 bottom-3 bg-[#3B2614]/80 px-3 py-1 text-xs text-[#FCF5EE] tabular-nums">
                   {activeImgIndex + 1} / {images.length}
                 </div>
               </div>
 
               {activeImage?.caption && (
-                <p className="mt-2.5 text-xs text-[#6E675F]">{activeImage.caption}</p>
+                <p className="mt-2.5 text-xs text-[#7A6A5A]">{activeImage.caption}</p>
               )}
 
               {images.length > 1 && (
@@ -378,8 +378,8 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                       aria-label={`Selecionar foto ${idx + 1}`}
                       className={`aspect-[4/3] overflow-hidden border transition-all ${
                         idx === activeImgIndex
-                          ? 'border-[#C9A03B] ring-1 ring-[#C9A03B]'
-                          : 'border-[#E6DFD3] opacity-75 hover:opacity-100'
+                          ? 'border-[#C3853A] ring-1 ring-[#C3853A]'
+                          : 'border-[#E8DDCD] opacity-75 hover:opacity-100'
                       }`}
                     >
                       <SafeImage
@@ -394,9 +394,9 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
             </div>
 
             {/* Cabeçalho do imóvel e métricas principais */}
-            <div className="border border-[#E6DFD3] bg-[#FFFFFF] p-6 sm:p-8">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#4A4844]">
-                <span className="font-semibold tracking-[0.12em] uppercase text-[#A6822A]">
+            <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-6 sm:p-8">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5A4A3C]">
+                <span className="font-semibold tracking-[0.12em] uppercase text-[#8F5A22]">
                   {PURPOSE_LABELS[property.purpose]}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -411,35 +411,35 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                 <span className="tabular-nums">Código {property.referenceCode}</span>
               </div>
 
-              <h1 className="mt-3 font-serif text-3xl leading-tight font-medium text-[#222222] sm:text-4xl">
+              <h1 className="mt-3 font-serif text-3xl leading-tight font-medium text-[#3B2614] sm:text-4xl">
                 {property.title}
               </h1>
 
-              <p className="mt-2.5 flex items-center gap-1.5 text-sm text-[#4A4844]">
-                <MapPin className="h-4 w-4 text-[#C9A03B]" aria-hidden="true" />
+              <p className="mt-2.5 flex items-center gap-1.5 text-sm text-[#5A4A3C]">
+                <MapPin className="h-4 w-4 text-[#C3853A]" aria-hidden="true" />
                 <span>
                   {property.neighborhood}, {property.city} — SP
                 </span>
               </p>
 
               {/* Faixa de especificações técnicas */}
-              <dl className="mt-7 grid grid-cols-2 gap-4 border-y border-[#F2ECE1] py-6 sm:grid-cols-4 tabular-nums">
+              <dl className="mt-7 grid grid-cols-2 gap-4 border-y border-[#F4EADC] py-6 sm:grid-cols-4 tabular-nums">
                 <div>
-                  <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6E675F]">
-                    <Maximize2 className="h-3.5 w-3.5 text-[#C9A03B]" />
+                  <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
+                    <Maximize2 className="h-3.5 w-3.5 text-[#C3853A]" />
                     <span>Área total</span>
                   </dt>
-                  <dd className="mt-1.5 text-base font-semibold text-[#222222]">
+                  <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
                     {formatArea(property.areaTotal)}
                   </dd>
                 </div>
 
                 {property.areaBuilt && property.areaBuilt !== property.areaTotal && (
                   <div>
-                    <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#6E675F]">
+                    <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
                       Área construída
                     </dt>
-                    <dd className="mt-1.5 text-base font-semibold text-[#222222]">
+                    <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
                       {formatArea(property.areaBuilt)}
                     </dd>
                   </div>
@@ -449,21 +449,21 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                   <>
                     {property.frontageMeters && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6E675F]">
-                          <Compass className="h-3.5 w-3.5 text-[#C9A03B]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
+                          <Compass className="h-3.5 w-3.5 text-[#C3853A]" />
                           <span>Testada</span>
                         </dt>
-                        <dd className="mt-1.5 text-base font-semibold text-[#222222]">
+                        <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
                           {property.frontageMeters} metros
                         </dd>
                       </div>
                     )}
                     {property.landPurpose && (
                       <div>
-                        <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#6E675F]">
+                        <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
                           Finalidade
                         </dt>
-                        <dd className="mt-1.5 text-base font-semibold text-[#222222]">
+                        <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
                           {LAND_PURPOSE_LABELS[property.landPurpose]}
                         </dd>
                       </div>
@@ -473,32 +473,32 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                   <>
                     {property.commercialRooms !== undefined && (
                       <div>
-                        <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#6E675F]">
+                        <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
                           Ambientes
                         </dt>
-                        <dd className="mt-1.5 text-base font-semibold text-[#222222]">
+                        <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
                           {property.commercialRooms}
                         </dd>
                       </div>
                     )}
                     {property.bathrooms !== undefined && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6E675F]">
-                          <Bath className="h-3.5 w-3.5 text-[#C9A03B]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
+                          <Bath className="h-3.5 w-3.5 text-[#C3853A]" />
                           <span>Banheiros</span>
                         </dt>
-                        <dd className="mt-1.5 text-base font-semibold text-[#222222]">
+                        <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
                           {property.bathrooms}
                         </dd>
                       </div>
                     )}
                     {property.parkingSpaces !== undefined && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6E675F]">
-                          <Car className="h-3.5 w-3.5 text-[#C9A03B]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
+                          <Car className="h-3.5 w-3.5 text-[#C3853A]" />
                           <span>Vagas</span>
                         </dt>
-                        <dd className="mt-1.5 text-base font-semibold text-[#222222]">
+                        <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
                           {property.parkingSpaces}
                         </dd>
                       </div>
@@ -508,11 +508,11 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                   <>
                     {property.bedrooms !== undefined && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6E675F]">
-                          <BedDouble className="h-3.5 w-3.5 text-[#C9A03B]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
+                          <BedDouble className="h-3.5 w-3.5 text-[#C3853A]" />
                           <span>Dormitórios</span>
                         </dt>
-                        <dd className="mt-1.5 text-base font-semibold text-[#222222]">
+                        <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
                           {property.bedrooms}
                           {property.suites ? ` (${property.suites} suíte)` : ''}
                         </dd>
@@ -520,22 +520,22 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                     )}
                     {property.bathrooms !== undefined && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6E675F]">
-                          <Bath className="h-3.5 w-3.5 text-[#C9A03B]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
+                          <Bath className="h-3.5 w-3.5 text-[#C3853A]" />
                           <span>Banheiros</span>
                         </dt>
-                        <dd className="mt-1.5 text-base font-semibold text-[#222222]">
+                        <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
                           {property.bathrooms}
                         </dd>
                       </div>
                     )}
                     {property.parkingSpaces !== undefined && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6E675F]">
-                          <Car className="h-3.5 w-3.5 text-[#C9A03B]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
+                          <Car className="h-3.5 w-3.5 text-[#C3853A]" />
                           <span>Vagas</span>
                         </dt>
-                        <dd className="mt-1.5 text-base font-semibold text-[#222222]">
+                        <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
                           {property.parkingSpaces}
                         </dd>
                       </div>
@@ -546,54 +546,54 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
 
               {/* Descrição detalhada */}
               <div className="mt-7">
-                <h2 className="font-serif text-2xl font-medium text-[#222222]">
+                <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
                   Descrição do imóvel
                 </h2>
-                <p className="mt-3 text-sm leading-[1.75] text-[#4A4844]">
+                <p className="mt-3 text-sm leading-[1.75] text-[#5A4A3C]">
                   {property.description}
                 </p>
 
                 {isLand && (property.topography || property.zoningNote) && (
-                  <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#F2ECE1] pt-5 sm:grid-cols-2">
+                  <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#F4EADC] pt-5 sm:grid-cols-2">
                     {property.topography && (
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#222222]">
+                        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#3B2614]">
                           Topografia
                         </p>
-                        <p className="mt-1 text-sm text-[#4A4844]">{property.topography}</p>
+                        <p className="mt-1 text-sm text-[#5A4A3C]">{property.topography}</p>
                       </div>
                     )}
                     {property.zoningNote && (
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#222222]">
+                        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#3B2614]">
                           Zoneamento / Uso
                         </p>
-                        <p className="mt-1 text-sm text-[#4A4844]">{property.zoningNote}</p>
+                        <p className="mt-1 text-sm text-[#5A4A3C]">{property.zoningNote}</p>
                       </div>
                     )}
                   </div>
                 )}
 
                 {isCommercial && property.ceilingHeight && (
-                  <div className="mt-5 border-t border-[#F2ECE1] pt-5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#222222]">
+                  <div className="mt-5 border-t border-[#F4EADC] pt-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#3B2614]">
                       Pé-direito
                     </p>
-                    <p className="mt-1 text-sm text-[#4A4844]">{property.ceilingHeight}</p>
+                    <p className="mt-1 text-sm text-[#5A4A3C]">{property.ceilingHeight}</p>
                   </div>
                 )}
               </div>
 
               {/* Características */}
-              <div className="mt-8 border-t border-[#F2ECE1] pt-7">
-                <h2 className="font-serif text-2xl font-medium text-[#222222]">
+              <div className="mt-8 border-t border-[#F4EADC] pt-7">
+                <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
                   Características e diferenciais
                 </h2>
                 <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {property.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5 text-sm text-[#4A4844]">
+                    <li key={feat} className="flex items-start gap-2.5 text-sm text-[#5A4A3C]">
                       <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#C9A03B]"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#C3853A]"
                         aria-hidden="true"
                       />
                       <span>{feat}</span>
@@ -605,54 +605,54 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
 
             {/* Localização aproximada ou autorizada + informações comerciais */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="border border-[#E6DFD3] bg-[#FFFFFF] p-6 sm:p-7">
-                <h2 className="font-serif text-2xl font-medium text-[#222222]">
+              <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-6 sm:p-7">
+                <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
                   Localização e entorno
                 </h2>
-                <p className="mt-2 text-sm font-medium text-[#222222]">
+                <p className="mt-2 text-sm font-medium text-[#3B2614]">
                   {property.neighborhood}, {property.city} — SP
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#4A4844]">
+                <p className="mt-3 text-sm leading-relaxed text-[#5A4A3C]">
                   {property.regionNote}
                 </p>
-                <p className="mt-4 border-t border-[#F2ECE1] pt-3 text-xs leading-relaxed text-[#6E675F]">
+                <p className="mt-4 border-t border-[#F4EADC] pt-3 text-xs leading-relaxed text-[#7A6A5A]">
                   {property.locationDisclosure}
                 </p>
               </div>
 
-              <div className="border border-[#E6DFD3] bg-[#FFFFFF] p-6 sm:p-7">
-                <h2 className="font-serif text-2xl font-medium text-[#222222]">
+              <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-6 sm:p-7">
+                <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
                   Informações comerciais
                 </h2>
                 <dl className="mt-4 space-y-2.5 text-sm tabular-nums">
-                  <div className="flex items-center justify-between border-b border-[#F2ECE1] pb-2">
-                    <dt className="text-[#4A4844]">Código de referência</dt>
-                    <dd className="font-semibold text-[#222222]">{property.referenceCode}</dd>
+                  <div className="flex items-center justify-between border-b border-[#F4EADC] pb-2">
+                    <dt className="text-[#5A4A3C]">Código de referência</dt>
+                    <dd className="font-semibold text-[#3B2614]">{property.referenceCode}</dd>
                   </div>
-                  <div className="flex items-center justify-between border-b border-[#F2ECE1] pb-2">
-                    <dt className="text-[#4A4844]">Finalidade</dt>
-                    <dd className="font-medium text-[#222222]">
+                  <div className="flex items-center justify-between border-b border-[#F4EADC] pb-2">
+                    <dt className="text-[#5A4A3C]">Finalidade</dt>
+                    <dd className="font-medium text-[#3B2614]">
                       {PURPOSE_LABELS[property.purpose]}
                     </dd>
                   </div>
-                  <div className="flex items-center justify-between border-b border-[#F2ECE1] pb-2">
-                    <dt className="text-[#4A4844]">Valor informado</dt>
-                    <dd className="font-semibold text-[#222222]">
+                  <div className="flex items-center justify-between border-b border-[#F4EADC] pb-2">
+                    <dt className="text-[#5A4A3C]">Valor informado</dt>
+                    <dd className="font-semibold text-[#3B2614]">
                       {formatCurrencyBRL(property.price)}
                       {property.priceLabel ? ` ${property.priceLabel}` : ''}
                     </dd>
                   </div>
                   {property.condominiumFee && (
-                    <div className="flex items-center justify-between border-b border-[#F2ECE1] pb-2">
-                      <dt className="text-[#4A4844]">Condomínio (estimativa)</dt>
-                      <dd className="font-medium text-[#222222]">
+                    <div className="flex items-center justify-between border-b border-[#F4EADC] pb-2">
+                      <dt className="text-[#5A4A3C]">Condomínio (estimativa)</dt>
+                      <dd className="font-medium text-[#3B2614]">
                         {formatCurrencyBRL(property.condominiumFee)} / mês
                       </dd>
                     </div>
                   )}
                 </dl>
 
-                <ul className="mt-4 space-y-1.5 text-xs leading-relaxed text-[#6E675F]">
+                <ul className="mt-4 space-y-1.5 text-xs leading-relaxed text-[#7A6A5A]">
                   {property.commercialNotes.map((note) => (
                     <li key={note}>{note}</li>
                   ))}
@@ -668,16 +668,16 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
           <aside className="lg:col-span-4">
             <div className="space-y-6 lg:sticky lg:top-24">
               {/* Cartão de valor e ações diretas */}
-              <div className="border border-[#E6DFD3] bg-[#FFFFFF] p-6 sm:p-7">
-                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#A6822A]">
+              <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-6 sm:p-7">
+                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8F5A22]">
                   {PURPOSE_LABELS[property.purpose]} · Ref. {property.referenceCode}
                 </p>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="font-sans text-3xl font-semibold tracking-tight text-[#222222] tabular-nums">
+                  <span className="font-sans text-3xl font-semibold tracking-tight text-[#3B2614] tabular-nums">
                     {formatCurrencyBRL(property.price)}
                   </span>
                   {property.priceLabel && (
-                    <span className="text-sm text-[#4A4844]">{property.priceLabel}</span>
+                    <span className="text-sm text-[#5A4A3C]">{property.priceLabel}</span>
                   )}
                 </div>
 
@@ -685,41 +685,41 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                   <button
                     type="button"
                     onClick={() => handleDirectWhatsApp('visita')}
-                    className="flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#222222] px-5 py-3 text-xs font-semibold tracking-[0.1em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#3A3835]"
+                    className="flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#3B2614] px-5 py-3 text-xs font-semibold tracking-[0.1em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#4A3626]"
                   >
-                    <Calendar className="h-4 w-4 text-[#E5CCA0]" />
+                    <Calendar className="h-4 w-4 text-[#EBC79A]" />
                     <span>Solicitar visita</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleDirectWhatsApp('atendimento')}
-                    className="flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#C9A03B] bg-[#FAF6EF] px-5 py-3 text-xs font-semibold tracking-[0.1em] uppercase text-[#222222] transition-colors hover:bg-[#E5CCA0]/40"
+                    className="flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#C3853A] bg-[#FCF5EE] px-5 py-3 text-xs font-semibold tracking-[0.1em] uppercase text-[#3B2614] transition-colors hover:bg-[#EBC79A]/40"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#A6822A]" />
+                    <MessageCircle className="h-4 w-4 text-[#8F5A22]" />
                     <span>Atendimento via WhatsApp</span>
                   </button>
                 </div>
               </div>
 
               {/* Formulário de interesse */}
-              <div className="border border-[#E6DFD3] bg-[#FFFFFF] p-6 sm:p-7">
-                <h2 className="font-serif text-2xl font-medium text-[#222222]">
+              <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-6 sm:p-7">
+                <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
                   Tenho interesse neste imóvel
                 </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4A4844]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#5A4A3C]">
                   Preencha seus dados para receber informações ou solicitar visita acompanhada.
                 </p>
 
                 {formSubmitted ? (
-                  <div className="mt-5 space-y-4 border border-[#E6DFD3] bg-[#FAF6EF] p-5">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[#222222]">
-                      <Check className="h-4 w-4 text-[#A6822A]" />
+                  <div className="mt-5 space-y-4 border border-[#E8DDCD] bg-[#FCF5EE] p-5">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[#3B2614]">
+                      <Check className="h-4 w-4 text-[#8F5A22]" />
                       <span>Solicitação registrada com sucesso</span>
                     </div>
-                    <p className="text-xs leading-relaxed text-[#4A4844]">
+                    <p className="text-xs leading-relaxed text-[#5A4A3C]">
                       Recebemos seu contato referente ao imóvel {property.referenceCode} no sistema
-                      da CLC Imobiliária. Se desejar agilizar ainda mais, você também pode abrir
+                      da Novo Solo. Se desejar agilizar ainda mais, você também pode abrir
                       conversa pelo WhatsApp abaixo.
                     </p>
                     <button
@@ -731,22 +731,22 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                           message: buildLeadMessage(),
                         })
                       }
-                      className="flex min-h-[44px] w-full items-center justify-center gap-2 bg-[#222222] px-4 py-2.5 text-xs font-semibold tracking-[0.1em] uppercase text-[#FFFFFF] hover:bg-[#3A3835]"
+                      className="flex min-h-[44px] w-full items-center justify-center gap-2 bg-[#3B2614] px-4 py-2.5 text-xs font-semibold tracking-[0.1em] uppercase text-[#FFFFFF] hover:bg-[#4A3626]"
                     >
-                      <MessageCircle className="h-4 w-4 text-[#E5CCA0]" />
+                      <MessageCircle className="h-4 w-4 text-[#EBC79A]" />
                       <span>Encaminhar pelo WhatsApp</span>
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleLeadSubmit} className="mt-5 space-y-4" noValidate>
-                    <div className="grid grid-cols-2 border border-[#E6DFD3] bg-[#FAF6EF] p-1">
+                    <div className="grid grid-cols-2 border border-[#E8DDCD] bg-[#FCF5EE] p-1">
                       <button
                         type="button"
                         onClick={() => setRequestType('visita')}
                         className={`py-2 text-xs font-medium transition-colors ${
                           requestType === 'visita'
-                            ? 'bg-[#222222] text-[#FFFFFF]'
-                            : 'text-[#4A4844] hover:text-[#222222]'
+                            ? 'bg-[#3B2614] text-[#FFFFFF]'
+                            : 'text-[#5A4A3C] hover:text-[#3B2614]'
                         }`}
                       >
                         Agendar visita
@@ -756,8 +756,8 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                         onClick={() => setRequestType('informacoes')}
                         className={`py-2 text-xs font-medium transition-colors ${
                           requestType === 'informacoes'
-                            ? 'bg-[#222222] text-[#FFFFFF]'
-                            : 'text-[#4A4844] hover:text-[#222222]'
+                            ? 'bg-[#3B2614] text-[#FFFFFF]'
+                            : 'text-[#5A4A3C] hover:text-[#3B2614]'
                         }`}
                       >
                         Mais informações
@@ -765,7 +765,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                     </div>
 
                     <div>
-                      <label htmlFor="lead-name" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="lead-name" className="block text-xs font-medium text-[#3B2614]">
                         Nome completo *
                       </label>
                       <input
@@ -775,12 +775,12 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Seu nome"
-                        className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="lead-phone" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="lead-phone" className="block text-xs font-medium text-[#3B2614]">
                         Telefone / WhatsApp *
                       </label>
                       <input
@@ -790,12 +790,12 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="(11) 90000-0000"
-                        className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="lead-email" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="lead-email" className="block text-xs font-medium text-[#3B2614]">
                         E-mail (opcional)
                       </label>
                       <input
@@ -804,20 +804,20 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="seuemail@exemplo.com"
-                        className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
 
                     {requestType === 'visita' && (
                       <div>
-                        <label htmlFor="lead-period" className="block text-xs font-medium text-[#222222]">
+                        <label htmlFor="lead-period" className="block text-xs font-medium text-[#3B2614]">
                           Período preferencial para visita
                         </label>
                         <select
                           id="lead-period"
                           value={preferredPeriod}
                           onChange={(e) => setPreferredPeriod(e.target.value)}
-                          className="mt-1 h-10 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                          className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                         >
                           <option value="Manhã">Manhã</option>
                           <option value="Tarde">Tarde</option>
@@ -828,7 +828,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                     )}
 
                     <div>
-                      <label htmlFor="lead-notes" className="block text-xs font-medium text-[#222222]">
+                      <label htmlFor="lead-notes" className="block text-xs font-medium text-[#3B2614]">
                         Observações (opcional)
                       </label>
                       <textarea
@@ -837,23 +837,23 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Dúvidas ou melhor horário para retorno"
-                        className="mt-1 w-full border border-[#E6DFD3] bg-[#FAF6EF]/40 px-3 py-2 text-sm text-[#222222] focus:border-[#C9A03B] focus:bg-[#FFFFFF]"
+                        className="mt-1 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 py-2 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
 
-                    <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#4A4844]">
+                    <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#5A4A3C]">
                       <input
                         type="checkbox"
                         checked={consent}
                         onChange={(e) => setConsent(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 accent-[#C9A03B]"
+                        className="mt-0.5 h-4 w-4 accent-[#C3853A]"
                       />
                       <span>
                         Estou ciente da{' '}
-                        <AppLink to="/privacidade" className="underline text-[#222222]">
+                        <AppLink to="/privacidade" className="underline text-[#3B2614]">
                           Política de Privacidade
                         </AppLink>{' '}
-                        e autorizo o contato da CLC Imobiliária sobre este imóvel.
+                        e autorizo o contato da Novo Solo sobre este imóvel.
                       </span>
                     </label>
 
@@ -866,7 +866,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="flex min-h-[46px] w-full items-center justify-center bg-[#C9A03B] px-5 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#222222] transition-colors hover:bg-[#B89030] disabled:opacity-60"
+                      className="flex min-h-[46px] w-full items-center justify-center bg-[#C3853A] px-5 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#3B2614] transition-colors hover:bg-[#B07634] disabled:opacity-60"
                     >
                       {submitting
                         ? 'Enviando...'
@@ -883,19 +883,19 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
 
         {/* Sugestões de imóveis semelhantes */}
         {similar.length > 0 && (
-          <section className="mt-20 border-t border-[#E6DFD3] pt-14">
+          <section className="mt-20 border-t border-[#E8DDCD] pt-14">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#A6822A]">
+                <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#8F5A22]">
                   Outras opções
                 </p>
-                <h2 className="mt-1 font-serif text-3xl font-medium text-[#222222]">
+                <h2 className="mt-1 font-serif text-3xl font-medium text-[#3B2614]">
                   Imóveis semelhantes na região
                 </h2>
               </div>
               <AppLink
                 to="/imoveis"
-                className="text-xs font-semibold tracking-[0.12em] uppercase text-[#222222] underline underline-offset-4 hover:text-[#A6822A]"
+                className="text-xs font-semibold tracking-[0.12em] uppercase text-[#3B2614] underline underline-offset-4 hover:text-[#8F5A22]"
               >
                 Ver todo o catálogo
               </AppLink>

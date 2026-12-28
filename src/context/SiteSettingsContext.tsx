@@ -79,7 +79,7 @@ export function SiteSettingsProvider({ children }: { children: React.ReactNode }
   const applyLocalSettings = useCallback((next: SiteSettingsRecord) => {
     setRawSettings({
       ...next,
-      whatsappNumber: sanitizeDigits(next.whatsappNumber),
+      whatsappNumber: sanitizeDigits(next.whatsappNumber || DEFAULT_SETTINGS.whatsappNumber),
     });
   }, []);
 

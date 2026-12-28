@@ -13,7 +13,7 @@ export function SafeImage({
   src,
   alt,
   className = '',
-  fallbackTitle = 'CLC Imobiliária',
+  fallbackTitle = 'Novo Solo',
   loading = 'lazy',
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
@@ -23,10 +23,10 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F2ECE1] via-[#FAF6EF] to-[#E5CCA0]/40 p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F4EADC] via-[#FCF5EE] to-[#EBC79A]/40 p-6 text-center ${className}`}
       >
-        <Building2 className="h-8 w-8 text-[#C9A03B]" strokeWidth={1.4} />
-        <span className="mt-2 font-serif text-lg text-[#222222]">{fallbackTitle}</span>
+        <Building2 className="h-8 w-8 text-[#C3853A]" strokeWidth={1.4} />
+        <span className="mt-2 font-serif text-lg text-[#3B2614]">{fallbackTitle}</span>
       </div>
     );
   }

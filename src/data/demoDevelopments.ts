@@ -22,9 +22,9 @@ export const DEMO_DEVELOPMENTS: PartnerDevelopment[] = [
     typologySummary: '2 e 3 dormitórios com varanda',
     areaRange: '56 m² a 78 m²',
     summary:
-      'Empreendimento modelo estruturado para demonstrar a apresentação de perspectivas, plantas, estágio de obra e atendimento de lançamentos na CLC.',
+      'Empreendimento modelo estruturado para demonstrar a apresentação de perspectivas, plantas, estágio de obra e atendimento de lançamentos na Novo Solo.',
     description:
-      'Projeto concebido em torre de gabarito harmonioso e paisagismo integrado. Este registro demonstra como a plataforma CLC Imobiliária apresenta empreendimentos de construtoras parceiras com clareza técnica, plantas comparáveis e canal direto para receber material oficial e agendar visita ao decorado.',
+      'Projeto concebido em torre de gabarito harmonioso e paisagismo integrado. Este registro demonstra como a plataforma Novo Solo apresenta empreendimentos de construtoras parceiras com clareza técnica, plantas comparáveis e canal direto para receber material oficial e agendar visita ao decorado.',
     features: [
       'Alameda arborizada e praça de convivência',
       'Apartamentos com iluminação natural e varanda',

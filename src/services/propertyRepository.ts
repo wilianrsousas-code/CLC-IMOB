@@ -151,7 +151,7 @@ export function filterPropertiesSync(
 
 /**
  * Repositório conectado ao Firebase Firestore:
- * - Consulta os imóveis publicados pela CLC Imobiliária no banco de dados real.
+ * - Consulta os imóveis publicados pela Novo Solo no banco de dados real.
  * - Enquanto nenhum imóvel real estiver publicado no painel administrativo,
  *   apresenta os registros demonstrativos (claramente marcados com isDemo: true)
  *   para manter a navegação e validação completas.
