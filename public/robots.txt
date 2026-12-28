@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /acesso-restrito
+
+Sitemap: https://novosolo.netlify.app/sitemap.xml

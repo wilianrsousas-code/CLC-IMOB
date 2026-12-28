@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { applyPageMeta } from '../config/seo';
+import { track } from '../services/analytics';
 import {
   ArrowLeft,
   Bath,
@@ -69,6 +71,25 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
       if (!active) return;
       setProperty(found);
       if (found) {
+        // Título e descrição próprios do imóvel (Google e compartilhamento).
+        document.title = `${found.title} — Novo Solo`;
+        applyPageMeta(window.location.pathname, document.title, found.summary);
+        // GA4: imóvel visto (relatórios de "itens mais vistos").
+        track('view_item', {
+          currency: 'BRL',
+          value: typeof found.price === 'number' ? found.price : undefined,
+          items: [
+            {
+              item_id: found.referenceCode,
+              item_name: found.title,
+              item_category: found.category,
+              item_category2: found.purpose,
+              item_category3: found.city,
+              item_category4: found.neighborhood,
+              price: typeof found.price === 'number' ? found.price : undefined,
+            },
+          ],
+        });
         const related = await propertyRepository.getSimilarProperties(found, 3);
         if (active) setSimilar(related);
       }

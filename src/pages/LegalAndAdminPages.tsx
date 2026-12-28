@@ -31,6 +31,12 @@ export function PrivacyPolicyPage() {
               telefone, e-mail opcional e preferências imobiliárias) têm como finalidade exclusiva
               viabilizar o atendimento solicitado junto à Novo Solo.
             </p>
+            <p>
+              Para entender quais páginas e imóveis são mais vistos, o site pode usar o Google
+              Analytics, que grava cookies no navegador. Ele só é ativado se o visitante clicar em
+              "Aceitar" no aviso de cookies, e nenhum dado de contato (nome, telefone, e-mail ou
+              mensagem) é enviado ao Google.
+            </p>
           </section>
 
           <section className="space-y-2">

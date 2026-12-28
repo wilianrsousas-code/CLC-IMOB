@@ -25,6 +25,7 @@ import {
   SiteSettingsRecord,
 } from '../types/admin';
 import { LandPurpose, PropertyCategory, PropertyListing, PropertyPurpose } from '../types/property';
+import { track } from './analytics';
 
 function createValidDocId(prefix: string): string {
   const rand = Math.random().toString(36).slice(2, 10);
@@ -274,6 +275,11 @@ export async function submitPublicLead(input: PublicLeadInput): Promise<string> 
 
   try {
     await setDoc(doc(db, 'leads', leadId), payload);
+    // GA4: formulário enviado (sem nome, telefone, e-mail ou mensagem).
+    track('generate_lead', {
+      origem: input.source,
+      codigo_imovel: input.propertyCode?.trim() || undefined,
+    });
     return leadId;
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, path);

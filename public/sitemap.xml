@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://novosolo.netlify.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://novosolo.netlify.app/imoveis</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novosolo.netlify.app/comprar</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novosolo.netlify.app/alugar</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://novosolo.netlify.app/terrenos</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://novosolo.netlify.app/lancamentos</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://novosolo.netlify.app/minha-casa-minha-vida</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://novosolo.netlify.app/regiao/franco-da-rocha</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://novosolo.netlify.app/regiao/caieiras</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://novosolo.netlify.app/regiao/francisco-morato</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://novosolo.netlify.app/regiao/jundiai</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://novosolo.netlify.app/anuncie</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://novosolo.netlify.app/sobre</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://novosolo.netlify.app/contato</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://novosolo.netlify.app/privacidade</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://novosolo.netlify.app/termos</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+</urlset>
