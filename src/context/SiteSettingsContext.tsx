@@ -49,7 +49,7 @@ export function SiteSettingsProvider({ children }: { children: React.ReactNode }
       if (snap.exists()) {
         const data = snap.data() as Partial<SiteSettingsRecord>;
         setRawSettings({
-          whatsappNumber: sanitizeDigits(data.whatsappNumber ?? DEFAULT_SETTINGS.whatsappNumber),
+          whatsappNumber: sanitizeDigits(data.whatsappNumber || DEFAULT_SETTINGS.whatsappNumber),
           phoneDisplay: (data.phoneDisplay ?? DEFAULT_SETTINGS.phoneDisplay).trim(),
           contactEmail: (data.contactEmail ?? DEFAULT_SETTINGS.contactEmail).trim(),
           creci: (data.creci ?? DEFAULT_SETTINGS.creci).trim(),

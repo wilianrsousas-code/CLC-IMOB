@@ -25,7 +25,9 @@ export const siteConfig = {
     logoUrl: readEnv('VITE_CLC_LOGO_URL'),
   },
   contact: {
-    whatsappNumber: sanitizeDigits(readEnv('VITE_WHATSAPP_NUMBER')),
+    // WhatsApp oficial passado pelo Will em 23/12/2026. O painel (Configurações) ou a variável
+    // VITE_WHATSAPP_NUMBER podem trocar; deixar o campo do painel vazio volta para este número.
+    whatsappNumber: sanitizeDigits(readEnv('VITE_WHATSAPP_NUMBER') || '5511947074843'),
     phoneDisplay: readEnv('VITE_PHONE_DISPLAY'),
     email: readEnv('VITE_CONTACT_EMAIL'),
     officeAddress: readEnv('VITE_OFFICE_ADDRESS'),
