@@ -252,6 +252,17 @@ export function Footer() {
                 {legalInfo.creciJuridico && <span>CRECI-J {legalInfo.creciJuridico}</span>}
               </p>
             )}
+            {/* Aviso de privacidade: descreve o que o site faz de verdade. Não é selo nem certificação. */}
+            <p className="max-w-xl text-[#FCF5EE]/80">
+              Este site não guarda os dados dos formulários. Seu contato vai direto para o WhatsApp da Novo Solo.{' '}
+              <AppLink
+                to="/privacidade"
+                className="underline underline-offset-4 transition-colors hover:text-[#FCF5EE]"
+              >
+                Saiba mais na Política de Privacidade
+              </AppLink>
+              .
+            </p>
             {(settings.creci || settings.responsibleName) && (
               <p className="text-[#FCF5EE]/70">
                 {settings.responsibleName && <span>{settings.responsibleName}</span>}
