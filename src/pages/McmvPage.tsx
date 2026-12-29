@@ -131,7 +131,7 @@ export function McmvPage() {
               Como funcionam as faixas de renda do Minha Casa, Minha Vida
             </h2>
           </div>
-          <p className="max-w-md text-xs leading-relaxed text-[#7A6A5A]">
+          <p className="max-w-md text-xs leading-relaxed text-[#6B5B4B]">
             Parâmetros referenciais para a Região Sudeste. Limites por município e condições
             vigentes são sempre confirmados na simulação oficial junto à instituição financeira.
           </p>
@@ -144,8 +144,8 @@ export function McmvPage() {
               className="flex flex-col justify-between border border-[#E8DDCD] border-t-2 border-t-[#C3853A] bg-[#FFFFFF] p-6"
             >
               <div>
-                <div className="flex items-center justify-between text-xs text-[#7A6A5A] tabular-nums">
-                  <span className="font-serif text-lg font-medium text-[#C3853A]">
+                <div className="flex items-center justify-between text-xs text-[#6B5B4B] tabular-nums">
+                  <span className="font-serif text-lg font-medium text-[#8F5A22]">
                     0{idx + 1}.
                   </span>
                   <span>
@@ -159,13 +159,13 @@ export function McmvPage() {
 
                 <dl className="mt-4 space-y-3 border-y border-[#F4EADC] py-4 text-xs tabular-nums">
                   <div>
-                    <dt className="uppercase tracking-[0.08em] text-[#7A6A5A]">Renda familiar bruta</dt>
+                    <dt className="uppercase tracking-[0.08em] text-[#6B5B4B]">Renda familiar bruta</dt>
                     <dd className="mt-1 text-sm font-semibold text-[#3B2614]">
                       {bracket.incomeRangeLabel}
                     </dd>
                   </div>
                   <div>
-                    <dt className="uppercase tracking-[0.08em] text-[#7A6A5A]">
+                    <dt className="uppercase tracking-[0.08em] text-[#6B5B4B]">
                       Teto referencial do imóvel
                     </dt>
                     <dd className="mt-1 text-sm font-semibold text-[#3B2614]">
@@ -173,7 +173,7 @@ export function McmvPage() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="uppercase tracking-[0.08em] text-[#7A6A5A]">
+                    <dt className="uppercase tracking-[0.08em] text-[#6B5B4B]">
                       Juros oficiais (Sul, Sudeste e Centro-Oeste)
                     </dt>
                     <dd className="mt-1 text-sm font-medium text-[#8F5A22]">
@@ -214,7 +214,7 @@ export function McmvPage() {
                     className="grid grid-cols-1 gap-3 border-t border-[#F4EADC] pt-6 sm:grid-cols-12"
                   >
                     <div className="sm:col-span-2">
-                      <span className="font-serif text-3xl font-medium text-[#C3853A] tabular-nums">
+                      <span className="font-serif text-3xl font-medium text-[#8F5A22] tabular-nums">
                         {step.number}.
                       </span>
                     </div>
@@ -235,7 +235,7 @@ export function McmvPage() {
               <div className="border border-[#E8DDCD] bg-[#FCF5EE] p-6 sm:p-8 lg:sticky lg:top-24">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase text-[#8F5A22]">
-                    <FileCheck2 className="h-4 w-4 text-[#C3853A]" />
+                    <FileCheck2 className="h-4 w-4 text-[#8F5A22]" />
                     <span>Checklist interativo</span>
                   </div>
                   <span className="text-xs font-semibold text-[#3B2614] tabular-nums">
@@ -284,7 +284,7 @@ export function McmvPage() {
                             >
                               {doc.label}
                             </span>
-                            <span className="mt-1 block text-[11px] leading-relaxed text-[#7A6A5A]">
+                            <span className="mt-1 block text-[11px] leading-relaxed text-[#6B5B4B]">
                               {doc.note}
                             </span>
                           </span>
@@ -398,7 +398,7 @@ export function McmvPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8 space-y-3">
               <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase text-[#8F5A22]">
-                <Scale className="h-4 w-4 text-[#C3853A]" aria-hidden="true" />
+                <Scale className="h-4 w-4 text-[#8F5A22]" aria-hidden="true" />
                 <span>Conformidade, Ética e Transparência</span>
               </div>
               <h2 className="font-serif text-2xl font-medium text-[#3B2614] sm:text-3xl">

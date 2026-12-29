@@ -434,7 +434,7 @@ export function CatalogPage({ mode }: CatalogPageProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar por código (ex.: NS-101), bairro ou característica..."
-                className="h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3.5 text-sm text-[#3B2614] placeholder:text-[#7A6A5A] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
+                className="h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3.5 text-sm text-[#3B2614] placeholder:text-[#6B5B4B] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
               />
             </div>
 
@@ -462,7 +462,7 @@ export function CatalogPage({ mode }: CatalogPageProps) {
               to="/favoritos"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3B2614] underline decoration-[#C3853A] underline-offset-4 hover:text-[#8F5A22] tabular-nums whitespace-nowrap"
             >
-              <Heart className="h-3.5 w-3.5 text-[#C3853A]" />
+              <Heart className="h-3.5 w-3.5 text-[#8F5A22]" />
               <span>
                 Favoritos ({favoriteIds.length}) · Comparar ({compareIds.length}/3)
               </span>

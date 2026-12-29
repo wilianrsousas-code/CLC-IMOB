@@ -95,7 +95,7 @@ export function AboutPage() {
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((item) => (
             <div key={item.number} className="border border-[#E8DDCD] bg-[#FFFFFF] p-7">
-              <span className="font-serif text-xl font-medium text-[#C3853A] tabular-nums">
+              <span className="font-serif text-xl font-medium text-[#8F5A22] tabular-nums">
                 {item.number}.
               </span>
               <h3 className="mt-2 font-serif text-2xl font-medium text-[#3B2614]">{item.title}</h3>
@@ -127,7 +127,7 @@ export function AboutPage() {
                   <p className="mt-2 text-xs font-medium tracking-[0.14em] uppercase text-[#8F5A22]">
                     Novo Solo
                   </p>
-                  <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#7A6A5A]">
+                  <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#6B5B4B]">
                     Espaço reservado para a fotografia institucional oficial, configurável a qualquer
                     momento pelo Painel Administrativo.
                   </p>
@@ -143,7 +143,7 @@ export function AboutPage() {
                 {settings.responsibleName || 'Apresentação profissional de Caroline'}
               </h2>
               {settings.creci && (
-                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#7A6A5A]">
+                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#6B5B4B]">
                   CRECI {settings.creci}
                 </p>
               )}

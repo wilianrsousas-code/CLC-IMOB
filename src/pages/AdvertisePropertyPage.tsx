@@ -180,7 +180,7 @@ export function AdvertisePropertyPage() {
                     <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
                       Dados do proprietário e do imóvel
                     </h2>
-                    <p className="mt-1 text-xs text-[#7A6A5A]">
+                    <p className="mt-1 text-xs text-[#6B5B4B]">
                       Preencha os campos abaixo. Nenhum dado é publicado automaticamente sem revisão
                       e confirmação prévia com você.
                     </p>
@@ -369,7 +369,7 @@ export function AdvertisePropertyPage() {
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-[#C3853A]"
+                      className="mt-0.5 h-4 w-4 accent-[#8F5A22]"
                     />
                     <span>
                       Declaro estar ciente da{' '}
@@ -404,7 +404,7 @@ export function AdvertisePropertyPage() {
           {/* Coluna lateral informativa */}
           <aside className="lg:col-span-4 space-y-6">
             <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-7">
-              <ShieldCheck className="h-6 w-6 text-[#C3853A]" strokeWidth={1.5} />
+              <ShieldCheck className="h-6 w-6 text-[#8F5A22]" strokeWidth={1.5} />
               <h2 className="mt-3 font-serif text-2xl font-medium text-[#3B2614]">
                 Como funciona o atendimento ao proprietário
               </h2>

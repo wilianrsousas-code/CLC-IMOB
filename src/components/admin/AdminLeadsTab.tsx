@@ -109,7 +109,7 @@ export function AdminLeadsTab({ leads }: AdminLeadsTabProps) {
 
       {filtered.length === 0 ? (
         <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-10 text-center space-y-3">
-          <Inbox className="mx-auto h-7 w-7 text-[#C3853A]" strokeWidth={1.5} />
+          <Inbox className="mx-auto h-7 w-7 text-[#8F5A22]" strokeWidth={1.5} />
           <h4 className="font-serif text-2xl font-medium text-[#3B2614]">
             Nenhum atendimento nesta visualização
           </h4>
@@ -129,7 +129,7 @@ export function AdminLeadsTab({ leads }: AdminLeadsTabProps) {
               <div key={lead.id} className="border border-[#E8DDCD] bg-[#FFFFFF] p-6 space-y-4">
                 <div className="flex flex-col gap-3 border-b border-[#F4EADC] pb-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#7A6A5A]">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#6B5B4B]">
                       <span className="font-semibold uppercase tracking-[0.12em] text-[#8F5A22]">
                         {SOURCE_LABELS[lead.source]}
                       </span>
@@ -184,7 +184,7 @@ export function AdminLeadsTab({ leads }: AdminLeadsTabProps) {
                         type="button"
                         onClick={() => setConfirmDeleteId(lead.id)}
                         aria-label={`Remover lead de ${lead.name}`}
-                        className="border border-[#E8DDCD] p-2 text-[#7A6A5A] hover:border-[#8B2E2E] hover:text-[#8B2E2E]"
+                        className="border border-[#E8DDCD] p-2 text-[#6B5B4B] hover:border-[#8B2E2E] hover:text-[#8B2E2E]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -194,7 +194,7 @@ export function AdminLeadsTab({ leads }: AdminLeadsTabProps) {
 
                 <div className="grid grid-cols-1 gap-3 text-xs text-[#5A4A3C] sm:grid-cols-3">
                   <div>
-                    <span className="block text-[11px] uppercase tracking-[0.1em] text-[#7A6A5A]">
+                    <span className="block text-[11px] uppercase tracking-[0.1em] text-[#6B5B4B]">
                       Telefone / WhatsApp
                     </span>
                     <span className="mt-0.5 block font-medium text-[#3B2614] tabular-nums">
@@ -203,7 +203,7 @@ export function AdminLeadsTab({ leads }: AdminLeadsTabProps) {
                   </div>
                   {lead.email && (
                     <div>
-                      <span className="block text-[11px] uppercase tracking-[0.1em] text-[#7A6A5A]">
+                      <span className="block text-[11px] uppercase tracking-[0.1em] text-[#6B5B4B]">
                         E-mail
                       </span>
                       <span className="mt-0.5 block font-medium text-[#3B2614] break-all">
@@ -213,7 +213,7 @@ export function AdminLeadsTab({ leads }: AdminLeadsTabProps) {
                   )}
                   {(lead.city || lead.neighborhood) && (
                     <div>
-                      <span className="block text-[11px] uppercase tracking-[0.1em] text-[#7A6A5A]">
+                      <span className="block text-[11px] uppercase tracking-[0.1em] text-[#6B5B4B]">
                         Localização
                       </span>
                       <span className="mt-0.5 block font-medium text-[#3B2614]">
@@ -231,7 +231,7 @@ export function AdminLeadsTab({ leads }: AdminLeadsTabProps) {
 
                 <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-12 sm:items-end">
                   <div className="sm:col-span-3">
-                    <label className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#7A6A5A]">
+                    <label className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#6B5B4B]">
                       Status do atendimento
                     </label>
                     <select
@@ -249,7 +249,7 @@ export function AdminLeadsTab({ leads }: AdminLeadsTabProps) {
                   </div>
 
                   <div className="sm:col-span-6">
-                    <label className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#7A6A5A]">
+                    <label className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#6B5B4B]">
                       Anotações internas da equipe
                     </label>
                     <input
@@ -272,7 +272,7 @@ export function AdminLeadsTab({ leads }: AdminLeadsTabProps) {
                     >
                       {savedId === lead.id ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-[#C3853A]" />
+                          <Check className="h-3.5 w-3.5 text-[#8F5A22]" />
                           <span>Salvo</span>
                         </>
                       ) : (

@@ -289,7 +289,7 @@ export function AdminCampaignsTab({ campaigns }: AdminCampaignsTabProps) {
               type="checkbox"
               checked={editor.active}
               onChange={(e) => setEditor({ ...editor, active: e.target.checked })}
-              className="h-4 w-4 accent-[#C3853A]"
+              className="h-4 w-4 accent-[#8F5A22]"
             />
             <span>Manter campanha ativa no site</span>
           </label>
@@ -315,7 +315,7 @@ export function AdminCampaignsTab({ campaigns }: AdminCampaignsTabProps) {
 
       {campaigns.length === 0 ? (
         <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-10 text-center space-y-3">
-          <Megaphone className="mx-auto h-7 w-7 text-[#C3853A]" strokeWidth={1.5} />
+          <Megaphone className="mx-auto h-7 w-7 text-[#8F5A22]" strokeWidth={1.5} />
           <h3 className="font-serif text-2xl font-medium text-[#3B2614]">
             Nenhuma campanha criada ainda
           </h3>
@@ -336,7 +336,7 @@ export function AdminCampaignsTab({ campaigns }: AdminCampaignsTabProps) {
                   <span className="font-semibold uppercase tracking-[0.14em] text-[#8F5A22]">
                     {camp.eyebrow || 'Campanha'}
                   </span>
-                  <span className="tabular-nums text-[#7A6A5A]">
+                  <span className="tabular-nums text-[#6B5B4B]">
                     Prioridade {camp.priority} · {camp.active ? 'Ativa no site' : 'Pausada'}
                   </span>
                 </div>
@@ -344,7 +344,7 @@ export function AdminCampaignsTab({ campaigns }: AdminCampaignsTabProps) {
                   {camp.title}
                 </h4>
                 <p className="mt-2 text-sm leading-relaxed text-[#5A4A3C]">{camp.description}</p>
-                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#7A6A5A]">
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#6B5B4B]">
                   <span>
                     Botão: <strong className="text-[#3B2614]">{camp.ctaLabel}</strong> ({camp.ctaTarget})
                   </span>
@@ -421,7 +421,7 @@ export function AdminCampaignsTab({ campaigns }: AdminCampaignsTabProps) {
                       type="button"
                       onClick={() => setConfirmDeleteId(camp.id)}
                       aria-label={`Excluir ${camp.title}`}
-                      className="border border-[#E8DDCD] p-1.5 text-[#7A6A5A] hover:border-[#8B2E2E] hover:text-[#8B2E2E]"
+                      className="border border-[#E8DDCD] p-1.5 text-[#6B5B4B] hover:border-[#8B2E2E] hover:text-[#8B2E2E]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

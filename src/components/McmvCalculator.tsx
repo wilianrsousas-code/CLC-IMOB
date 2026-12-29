@@ -164,10 +164,10 @@ export function McmvCalculator() {
               step={100}
               value={form.primaryIncome}
               onChange={(e) => updateField('primaryIncome', Number(e.target.value))}
-              className="h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#C3853A]"
+              className="h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#8F5A22]"
             />
 
-            <div className="flex items-center justify-between text-[11px] text-[#7A6A5A] tabular-nums">
+            <div className="flex items-center justify-between text-[11px] text-[#6B5B4B] tabular-nums">
               <span>R$ 1.500</span>
               <span>R$ 5.000</span>
               <span>R$ 9.600</span>
@@ -185,7 +185,7 @@ export function McmvCalculator() {
                 }}
                 className="inline-flex items-center gap-2 text-xs font-medium text-[#3B2614] underline decoration-[#C3853A] underline-offset-4 hover:text-[#8F5A22]"
               >
-                <Users className="h-3.5 w-3.5 text-[#C3853A]" />
+                <Users className="h-3.5 w-3.5 text-[#8F5A22]" />
                 <span>
                   {showCoBuyer
                     ? 'Remover composição de renda'
@@ -214,7 +214,7 @@ export function McmvCalculator() {
                     step={100}
                     value={form.coBuyerIncome}
                     onChange={(e) => updateField('coBuyerIncome', Number(e.target.value))}
-                    className="h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#C3853A]"
+                    className="h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#8F5A22]"
                   />
                 </div>
               )}
@@ -243,7 +243,7 @@ export function McmvCalculator() {
               step={5000}
               value={form.propertyValue}
               onChange={(e) => updateField('propertyValue', Number(e.target.value))}
-              className="h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#C3853A]"
+              className="h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#8F5A22]"
             />
 
             <div className="flex flex-wrap gap-2 pt-1">
@@ -274,7 +274,7 @@ export function McmvCalculator() {
                 Entrada (recursos próprios)
               </label>
               <div className="mt-1.5 flex items-center border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 focus-within:border-[#C3853A] focus-within:bg-[#FFFFFF]">
-                <span className="text-xs text-[#7A6A5A]">R$</span>
+                <span className="text-xs text-[#6B5B4B]">R$</span>
                 <input
                   id="mcmv-cash"
                   type="number"
@@ -298,7 +298,7 @@ export function McmvCalculator() {
                 Saldo de FGTS para entrada
               </label>
               <div className="mt-1.5 flex items-center border border-[#E8DDCD] bg-[#FCF5EE]/50 px-3 focus-within:border-[#C3853A] focus-within:bg-[#FFFFFF]">
-                <span className="text-xs text-[#7A6A5A]">R$</span>
+                <span className="text-xs text-[#6B5B4B]">R$</span>
                 <input
                   id="mcmv-fgts"
                   type="number"
@@ -337,7 +337,7 @@ export function McmvCalculator() {
                 step={12}
                 value={form.termMonths}
                 onChange={(e) => updateField('termMonths', Number(e.target.value))}
-                className="mt-3 h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#C3853A]"
+                className="mt-3 h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#8F5A22]"
               />
             </div>
 
@@ -393,7 +393,7 @@ export function McmvCalculator() {
                 type="checkbox"
                 checked={form.hasFgts3Years}
                 onChange={(e) => updateField('hasFgts3Years', e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#C3853A]"
+                className="mt-0.5 h-4 w-4 accent-[#8F5A22]"
               />
               <span>
                 Tenho pelo menos <strong className="text-[#3B2614]">3 anos de trabalho sob regime FGTS</strong>{' '}
@@ -406,7 +406,7 @@ export function McmvCalculator() {
                 type="checkbox"
                 checked={form.alreadyOwnsProperty}
                 onChange={(e) => updateField('alreadyOwnsProperty', e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#C3853A]"
+                className="mt-0.5 h-4 w-4 accent-[#8F5A22]"
               />
               <span>
                 Já possuo <strong className="text-[#3B2614]">imóvel residencial próprio</strong>{' '}
@@ -421,7 +421,7 @@ export function McmvCalculator() {
           <div className="space-y-6">
             {/* Resumo da Faixa e Enquadramento */}
             <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#7A6A5A]">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#6B5B4B]">
                 <span className="font-semibold tracking-[0.12em] uppercase text-[#8F5A22]">
                   Enquadramento estimado
                 </span>
@@ -461,17 +461,17 @@ export function McmvCalculator() {
             <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-5 space-y-4">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#7A6A5A]">
+                  <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#6B5B4B]">
                     Parcela inicial estimada ({form.system.toUpperCase()})
                   </p>
                   <p className="mt-1 font-sans text-3xl font-semibold tracking-tight text-[#3B2614] tabular-nums">
                     {formatCurrencyBRL(result.selectedFirstInstallment)}
-                    <span className="text-sm font-normal text-[#7A6A5A]"> / mês</span>
+                    <span className="text-sm font-normal text-[#6B5B4B]"> / mês</span>
                   </p>
                 </div>
 
                 <div className="text-left sm:text-right tabular-nums">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#7A6A5A]">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#6B5B4B]">
                     Comprometimento
                   </p>
                   <p className={`text-2xl font-semibold ${statusMeta.accentText}`}>
@@ -494,7 +494,7 @@ export function McmvCalculator() {
                     aria-hidden="true"
                   />
                 </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-[#7A6A5A] tabular-nums">
+                <div className="mt-2 flex items-center justify-between text-[11px] text-[#6B5B4B] tabular-nums">
                   <span>0%</span>
                   <span className="font-semibold text-[#3B2614]">
                     Limite usual: 30% ({formatCurrencyBRL(result.maxAllowedInstallment)})
@@ -521,19 +521,19 @@ export function McmvCalculator() {
             {/* Composição financeira + Comparativo Price vs SAC */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 tabular-nums">
               <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-4">
-                <p className="text-[11px] uppercase tracking-[0.08em] text-[#7A6A5A]">
+                <p className="text-[11px] uppercase tracking-[0.08em] text-[#6B5B4B]">
                   Valor financiado
                 </p>
                 <p className="mt-1 text-base font-semibold text-[#3B2614]">
                   {formatCurrencyBRL(result.financedAmount)}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#7A6A5A]">
+                <p className="mt-0.5 text-[11px] text-[#6B5B4B]">
                   {result.ltvPercent.toFixed(0)}% do imóvel
                 </p>
               </div>
 
               <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-4">
-                <p className="text-[11px] uppercase tracking-[0.08em] text-[#7A6A5A]">
+                <p className="text-[11px] uppercase tracking-[0.08em] text-[#6B5B4B]">
                   Subsídio indicativo
                 </p>
                 <p className="mt-1 text-base font-semibold text-[#8F5A22]">
@@ -541,13 +541,13 @@ export function McmvCalculator() {
                     ? formatCurrencyBRL(result.estimatedSubsidy)
                     : 'Não se aplica'}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#7A6A5A]">
+                <p className="mt-0.5 text-[11px] text-[#6B5B4B]">
                   {result.estimatedSubsidy > 0 ? 'Estimativa Faixa 1/2' : 'Condição da faixa'}
                 </p>
               </div>
 
               <div className="col-span-2 border border-[#E8DDCD] bg-[#FFFFFF] p-4 sm:col-span-1">
-                <p className="text-[11px] uppercase tracking-[0.08em] text-[#7A6A5A]">
+                <p className="text-[11px] uppercase tracking-[0.08em] text-[#6B5B4B]">
                   Price vs. SAC (1ª)
                 </p>
                 <p className="mt-1 text-xs font-medium text-[#3B2614]">
@@ -561,7 +561,7 @@ export function McmvCalculator() {
             </div>
 
             {/* Nota transparente sobre custos de documentação */}
-            <p className="text-xs leading-relaxed text-[#7A6A5A] tabular-nums">
+            <p className="text-xs leading-relaxed text-[#6B5B4B] tabular-nums">
               <strong className="text-[#3B2614]">Planejamento completo:</strong> além da entrada e
               FGTS, reserve uma estimativa para despesas de documentação (ITBI e cartório — ordem
               referencial de ~{formatCurrencyBRL(result.estimatedClosingCosts)}, podendo haver
@@ -607,14 +607,15 @@ export function McmvCalculator() {
               <span>Enviar simulação para orientação na Novo Solo</span>
             </button>
 
-            <p className="text-[11px] leading-relaxed text-[#7A6A5A]">
+            <p className="text-[11px] leading-relaxed text-[#6B5B4B]">
               <strong className="text-[#5A4A3C]">Aviso de conformidade:</strong> esta ferramenta
               apresenta cálculos educativos baseados em parâmetros referenciais do programa Minha
               Casa, Minha Vida. Não constitui proposta vinculante, oferta de crédito nem promessa de
               aprovação bancária. Taxas reais (CET), seguros obrigatórios (MIP/DFI), subsídio e
               enquadramento municipal são validados exclusivamente na análise oficial da Caixa
               Econômica Federal ou instituição financeira habilitada. Faixas de renda e tetos conforme
-              as regras do programa vigentes desde 22/04/2026; taxas de juros são apenas referência.
+              as regras vigentes desde 22/04/2026; taxas de juros conforme a tabela oficial do
+              Ministério das Cidades atualizada em 28/10/2026 (Sul, Sudeste e Centro-Oeste).
             </p>
           </div>
         </div>

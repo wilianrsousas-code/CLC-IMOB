@@ -28,7 +28,10 @@ import { LandPurpose, PropertyCategory, PropertyListing, PropertyPurpose } from 
 import { track } from './analytics';
 
 function createValidDocId(prefix: string): string {
-  const rand = Math.random().toString(36).slice(2, 10);
+  const rand =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID().replace(/-/g, '').slice(0, 16)
+      : Math.random().toString(36).slice(2, 10);
   return `${prefix}_${Date.now()}_${rand}`.replace(/[^a-zA-Z0-9_-]/g, '');
 }
 
@@ -65,7 +68,12 @@ function toIsoDate(value: unknown): string {
 function sanitizeImageUrls(urls: string[]): string[] {
   return urls
     .map((u) => u.trim())
-    .filter((u) => u.length > 0 && u.length <= 500 && !u.startsWith('data:'))
+    .filter(
+      (u) =>
+        u.length > 0 &&
+        u.length <= 500 &&
+        (/^https:\/\/./i.test(u) || (u.startsWith('/') && !u.startsWith('//')))
+    )
     .slice(0, 10);
 }
 
@@ -238,12 +246,40 @@ export async function fetchPublishedPropertiesLive(): Promise<PropertyListing[]>
   }
 }
 
+/**
+ * Campanha com "válida até" vencida sai do site sozinha.
+ * Aceita "30/06/2026" ou "2026-06-30"; texto livre que não for data não esconde nada.
+ */
+export function isCampaignExpired(validUntil: string, now: Date = new Date()): boolean {
+  const value = (validUntil || '').trim();
+  let y = 0;
+  let m = 0;
+  let d = 0;
+  const br = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  const iso = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (br) {
+    d = Number(br[1]);
+    m = Number(br[2]);
+    y = Number(br[3]);
+  } else if (iso) {
+    y = Number(iso[1]);
+    m = Number(iso[2]);
+    d = Number(iso[3]);
+  } else {
+    return false;
+  }
+  const endOfDay = new Date(y, m - 1, d, 23, 59, 59);
+  if (Number.isNaN(endOfDay.getTime()) || endOfDay.getMonth() !== m - 1) return false;
+  return endOfDay.getTime() < now.getTime();
+}
+
 export async function fetchActiveCampaignsLive(): Promise<CampaignRecord[]> {
   try {
     const q = query(collection(db, 'campaigns'), where('active', '==', true), limit(20));
     const snapshot = await getDocs(q);
     return snapshot.docs
       .map((d) => mapDocToCampaign(d.id, d.data() as Record<string, unknown>))
+      .filter((c) => !isCampaignExpired(c.validUntil))
       .sort((a, b) => b.priority - a.priority || b.updatedAt.localeCompare(a.updatedAt));
   } catch (error) {
     console.warn('Não foi possível ler campanhas ativas do Firestore.', error);

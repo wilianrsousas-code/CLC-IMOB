@@ -1,0 +1,3 @@
+Cormorant Garamond (Christian Thalmann) e Montserrat (Julieta Ulanovsky e colaboradores)
+são distribuídas sob a SIL Open Font License 1.1: https://openfontlicense.org
+Arquivos obtidos do Google Fonts e servidos pelo próprio site.

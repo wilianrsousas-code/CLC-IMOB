@@ -3,6 +3,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { siteConfig, SocialLinkConfig } from '../config/siteConfig';
 import { db } from '../firebase';
 import { SiteSettingsRecord } from '../types/admin';
+import { safeExternalUrl } from '../utils/safeUrl';
 
 export interface ResolvedSiteSettings extends SiteSettingsRecord {
   socialLinks: SocialLinkConfig[];
@@ -85,14 +86,19 @@ export function SiteSettingsProvider({ children }: { children: React.ReactNode }
 
   const settings = useMemo<ResolvedSiteSettings>(() => {
     const socialLinks: SocialLinkConfig[] = [
-      { id: 'instagram' as const, label: 'Instagram', url: rawSettings.instagramUrl },
-      { id: 'facebook' as const, label: 'Facebook', url: rawSettings.facebookUrl },
-      { id: 'linkedin' as const, label: 'LinkedIn', url: rawSettings.linkedinUrl },
-      { id: 'youtube' as const, label: 'YouTube', url: rawSettings.youtubeUrl },
-    ].filter((s) => s.url.trim().length > 0);
+      { id: 'instagram' as const, label: 'Instagram', url: safeExternalUrl(rawSettings.instagramUrl) },
+      { id: 'facebook' as const, label: 'Facebook', url: safeExternalUrl(rawSettings.facebookUrl) },
+      { id: 'linkedin' as const, label: 'LinkedIn', url: safeExternalUrl(rawSettings.linkedinUrl) },
+      { id: 'youtube' as const, label: 'YouTube', url: safeExternalUrl(rawSettings.youtubeUrl) },
+    ].filter((s) => s.url.length > 0);
 
     return {
       ...rawSettings,
+      // Imagens vindas do painel: só endereços http(s) válidos.
+      logoUrl: safeExternalUrl(rawSettings.logoUrl) || (rawSettings.logoUrl.startsWith('/') ? rawSettings.logoUrl : ''),
+      aboutLeaderPhotoUrl:
+        safeExternalUrl(rawSettings.aboutLeaderPhotoUrl) ||
+        (rawSettings.aboutLeaderPhotoUrl.startsWith('/') ? rawSettings.aboutLeaderPhotoUrl : ''),
       socialLinks,
     };
   }, [rawSettings]);

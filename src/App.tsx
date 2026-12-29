@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect } from 'react';
+import React, { lazy, Suspense, useEffect, useRef } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -12,13 +12,39 @@ import { HomePage } from './pages/HomePage';
 import { CookieConsent } from './components/CookieConsent';
 import { applyPageMeta } from './config/seo';
 import { trackPageView } from './services/analytics';
+import { safeDecode } from './utils/safeUrl';
 
 // Velocidade: só a página inicial vem no primeiro carregamento. As outras páginas são
 // baixadas quando o visitante abre cada uma.
+const CHUNK_RELOAD_KEY = 'novosolo_recarregou_versao';
+
 const named = <T extends Record<string, React.ComponentType<any>>, K extends keyof T>(
   loader: () => Promise<T>,
   key: K
-) => lazy(() => loader().then((m) => ({ default: m[key] as T[K] })));
+) =>
+  lazy(() =>
+    loader()
+      .then((m) => {
+        window.sessionStorage?.removeItem(CHUNK_RELOAD_KEY);
+        return { default: m[key] as T[K] };
+      })
+      .catch((error: unknown) => {
+        // Depois de uma publicação nova, quem estava com o site aberto pede arquivos antigos
+        // que não existem mais. Recarrega a página uma vez para pegar a versão nova.
+        let alreadyReloaded = false;
+        try {
+          alreadyReloaded = window.sessionStorage.getItem(CHUNK_RELOAD_KEY) === '1';
+          if (!alreadyReloaded) window.sessionStorage.setItem(CHUNK_RELOAD_KEY, '1');
+        } catch {
+          alreadyReloaded = true;
+        }
+        if (!alreadyReloaded) {
+          window.location.reload();
+          return new Promise<never>(() => {});
+        }
+        throw error;
+      })
+  );
 
 const AboutPage = named(() => import('./pages/AboutPage'), 'AboutPage');
 const AdminDashboardPage = named(() => import('./pages/AdminDashboardPage'), 'AdminDashboardPage');
@@ -75,6 +101,17 @@ function PageContent() {
   const { pathname, search } = useRouter();
 
   const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const firstRender = useRef(true);
+
+  // Acessibilidade: ao trocar de página sem recarregar, leva o foco para o conteúdo
+  // principal, para quem usa leitor de tela ou teclado saber que a página mudou.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    document.getElementById('conteudo')?.focus({ preventScroll: true });
+  }, [normalized]);
 
   useEffect(() => {
     const titles: Record<string, string> = {
@@ -99,15 +136,20 @@ function PageContent() {
     } else if (normalized.startsWith('/lancamentos/')) {
       document.title = 'Empreendimento — Novo Solo';
     } else if (normalized.startsWith('/regiao/')) {
-      const slug = decodeURIComponent(normalized.replace('/regiao/', ''));
+      const slug = safeDecode(normalized.replace('/regiao/', ''));
       const city = REGIONAL_CITIES.find((c) => c.slug === slug);
       document.title = city
         ? `Imóveis em ${city.name} (${city.state}) — Novo Solo`
         : 'Região de Atuação — Novo Solo';
+    } else if (titles[normalized]) {
+      document.title = titles[normalized];
     } else {
-      document.title = titles[normalized] ?? 'Novo Solo — Semeando novos lares, novas histórias.';
+      document.title = 'Página não encontrada — Novo Solo';
     }
-    applyPageMeta(normalized, document.title);
+    const known =
+      Boolean(titles[normalized]) ||
+      ['/imovel/', '/lancamentos/', '/regiao/'].some((prefix) => normalized.startsWith(prefix));
+    applyPageMeta(normalized, document.title, undefined, !known);
     trackPageView();
   }, [normalized, search]);
 
@@ -127,14 +169,14 @@ function PageContent() {
     return <CatalogPage mode="todos" />;
   }
   if (normalized.startsWith('/imovel/')) {
-    const slug = decodeURIComponent(normalized.replace('/imovel/', ''));
+    const slug = safeDecode(normalized.replace('/imovel/', ''));
     return <PropertyDetailPage slug={slug} />;
   }
   if (normalized === '/lancamentos') {
     return <DevelopmentsPage />;
   }
   if (normalized.startsWith('/lancamentos/')) {
-    const slug = decodeURIComponent(normalized.replace('/lancamentos/', ''));
+    const slug = safeDecode(normalized.replace('/lancamentos/', ''));
     return <DevelopmentsPage selectedSlug={slug} />;
   }
   if (normalized === '/minha-casa-minha-vida') {
@@ -144,7 +186,7 @@ function PageContent() {
     return <FavoritesComparePage />;
   }
   if (normalized.startsWith('/regiao/')) {
-    const slug = decodeURIComponent(normalized.replace('/regiao/', ''));
+    const slug = safeDecode(normalized.replace('/regiao/', ''));
     return <CityGuidePage citySlug={slug} />;
   }
   if (normalized === '/anuncie') {
@@ -178,8 +220,11 @@ export default function App() {
             <FavoritesProvider>
               <WhatsAppProvider>
                 <div className="flex min-h-screen flex-col bg-[#FCF5EE] text-[#3B2614]">
+                  <a href="#conteudo" className="skip-link">
+                    Pular para o conteúdo
+                  </a>
                   <Header />
-                  <main className="flex-1">
+                  <main id="conteudo" tabIndex={-1} className="flex-1 outline-none">
                     <Suspense fallback={<PageLoading />}>
                       <PageContent />
                     </Suspense>
