@@ -70,9 +70,15 @@ export function PrivacyPolicyPage() {
             <ul className="list-disc space-y-1 pl-5">
               <li>
                 <strong className="font-semibold text-[#3B2614]">Formulários do site</strong>{' '}
-                (contato, interesse em imóvel, agendamento de visita, lançamentos e anúncio de
-                imóvel): nome, telefone ou WhatsApp, e-mail (opcional), cidade e bairro de
-                interesse, assunto, mensagem e o código do imóvel, quando houver.
+                (contato, interesse em imóvel, visita, lançamentos e anúncio de imóvel): pedem só
+                o seu primeiro nome e a sua mensagem. Ao enviar, o WhatsApp abre no seu aparelho
+                com a mensagem pronta para a Novo Solo, e você decide se manda. O site não guarda
+                esses dados em nenhum banco.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#3B2614]">Conversa no WhatsApp</strong>: se
+                você enviar a mensagem, a Novo Solo recebe seu nome, seu número de WhatsApp e o que
+                você escreveu, para responder ao seu pedido.
               </li>
               <li>
                 <strong className="font-semibold text-[#3B2614]">Favoritos e comparação</strong>:
@@ -99,8 +105,9 @@ export function PrivacyPolicyPage() {
           <PolicySection title="3. Para que usamos e com qual base legal">
             <ul className="list-disc space-y-1 pl-5">
               <li>
-                Responder seu contato, enviar informações de imóveis e agendar visitas: a pedido
-                seu, para procedimentos anteriores a um contrato (LGPD, art. 7º, V).
+                Responder sua mensagem no WhatsApp, enviar informações de imóveis e agendar
+                visitas: a pedido seu, para procedimentos anteriores a um contrato (LGPD, art. 7º,
+                V).
               </li>
               <li>
                 Medição de visitas com Google Analytics: seu consentimento (art. 7º, I), que pode
@@ -122,12 +129,15 @@ export function PrivacyPolicyPage() {
           <PolicySection title="4. Com quem os dados são compartilhados">
             <p>Usamos serviços de terceiros que tratam dados em nosso nome (operadores):</p>
             <ul className="list-disc space-y-1 pl-5">
-              <li>Google Firebase: guarda as mensagens enviadas pelos formulários.</li>
+              <li>
+                Google Firebase: guarda os anúncios e as fotos dos imóveis e faz o login da equipe.
+                Não guarda dados de visitantes.
+              </li>
               <li>Netlify: hospedagem do site.</li>
               <li>Google Analytics: medição de visitas, só com seu consentimento.</li>
               <li>
-                WhatsApp (Meta): quando você escolhe falar conosco pelo WhatsApp, a conversa segue
-                as regras do próprio WhatsApp.
+                WhatsApp (Meta): é por onde os pedidos chegam. A conversa também segue as regras
+                do próprio WhatsApp.
               </li>
             </ul>
             <p>
@@ -147,9 +157,9 @@ export function PrivacyPolicyPage() {
 
           <PolicySection title="6. Por quanto tempo guardamos">
             <p>
-              Os contatos recebidos pelo site são guardados{' '}
+              O site não guarda os dados dos formulários. As conversas no WhatsApp são guardadas{' '}
               {legalInfo.leadRetention || 'pelo tempo necessário para o atendimento (prazo exato a ser publicado aqui)'}
-              . Depois disso, são apagados, salvo quando a lei exigir guarda por mais tempo.
+              . Depois disso, são apagadas, salvo quando a lei exigir guarda por mais tempo.
               Registros de acesso são guardados por pelo menos 6 meses, como pede o Marco Civil da
               Internet.
             </p>
@@ -228,8 +238,8 @@ export function PrivacyPolicyPage() {
 
           <PolicySection title="10. Segurança">
             <p>
-              O site usa conexão criptografada (HTTPS). As mensagens dos formulários ficam em banco
-              de dados com acesso restrito à equipe autorizada, protegido por login. Nenhum sistema
+              O site usa conexão criptografada (HTTPS) e não guarda os dados dos formulários. O
+              painel de anúncios só abre para a equipe autorizada, com login. Nenhum sistema
               é 100% imune, e se houver um incidente que possa trazer risco a você, comunicaremos
               você e a ANPD como pede a lei.
             </p>

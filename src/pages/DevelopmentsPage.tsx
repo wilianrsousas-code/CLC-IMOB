@@ -4,7 +4,7 @@ import { SafeImage } from '../components/SafeImage';
 import { formatCurrencyBRL } from '../config/siteConfig';
 import { AppLink } from '../context/RouterContext';
 import { useWhatsApp } from '../context/WhatsAppContext';
-import { submitPublicLead } from '../services/firestoreService';
+import { trackLead } from '../services/analytics';
 import { propertyRepository } from '../services/propertyRepository';
 import { DevelopmentFloorPlan, PartnerDevelopment } from '../types/property';
 
@@ -73,11 +73,8 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
 
   // Formulário de interesse em lançamento
   const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
-  const [consent, setConsent] = useState(false);
   const [formError, setFormError] = useState('');
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = false; // envio é instantâneo: abre o WhatsApp
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -109,43 +106,28 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
     setFormError('');
   };
 
-  const handleSubmitInterest = async (e: React.FormEvent) => {
+  const buildInterestMessage = () =>
+    currentDev
+      ? `Oi, Novo Solo! Meu nome é ${name.trim()} e tenho interesse no empreendimento "${currentDev.projectName}" (${currentDev.city}), ref. ${currentDev.referenceCode}. Pode me mandar mais informações?`
+      : `Oi, Novo Solo! Meu nome é ${name.trim()} e tenho interesse nos lançamentos.`;
+
+  const handleSubmitInterest = (e: React.FormEvent) => {
     e.preventDefault();
     setFormError('');
     if (name.trim().length < 2) {
       setFormError('Informe seu nome para solicitar o material do empreendimento.');
       return;
     }
-    if (phone.replace(/\D/g, '').length < 10) {
-      setFormError('Informe um telefone ou WhatsApp válido com DDD.');
-      return;
-    }
-    if (!consent) {
-      setFormError('Confirme a ciência da Política de Privacidade.');
-      return;
-    }
 
-    setSubmitting(true);
-    try {
-      await submitPublicLead({
-        source: 'development_interest',
-        name: name.trim(),
-        phone: phone.trim(),
-        email: email.trim() || undefined,
-        city: currentDev?.city,
-        neighborhood: currentDev?.neighborhood,
-        propertyCode: currentDev?.referenceCode,
-        subject: currentDev ? `Lançamento — ${currentDev.projectName}` : 'Interesse em lançamento',
-        message: currentDev
-          ? `Solicitação de book, plantas e condições para ${currentDev.projectName} (${currentDev.city}).`
-          : 'Interesse em lançamentos parceiros.',
-      });
-      setSubmitted(true);
-    } catch {
-      setFormError('Não foi possível registrar agora. Você pode enviar diretamente pelo WhatsApp.');
-    } finally {
-      setSubmitting(false);
-    }
+      // LGPD: nada é guardado no site. A mensagem vai direto para o WhatsApp da Novo Solo,
+      // aberta pelo próprio visitante.
+    openWhatsApp({
+      subject: currentDev ? `Lançamento — ${currentDev.projectName}` : 'Interesse em lançamento',
+      referenceCode: currentDev?.referenceCode,
+      message: buildInterestMessage(),
+    });
+    trackLead('development_interest', currentDev?.referenceCode);
+    setSubmitted(true);
   };
 
   return (
@@ -414,11 +396,12 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
                     <div className="mt-5 space-y-4 border border-[#E8DDCD] bg-[#FCF5EE] p-5">
                       <div className="flex items-center gap-2 text-sm font-semibold text-[#3B2614]">
                         <Check className="h-4 w-4 text-[#8F5A22]" />
-                        <span>Solicitação pronta para encaminhamento</span>
+                        <span>Sua solicitação foi aberta no WhatsApp</span>
                       </div>
                       <p className="text-xs leading-relaxed text-[#5A4A3C]">
-                        Encaminhe seus dados diretamente pelo WhatsApp da Novo Solo para
-                        receber o material deste empreendimento.
+                        Toque em enviar na conversa do WhatsApp para receber o material deste
+                        empreendimento. Se o WhatsApp não abriu, use o botão abaixo. O site não
+                        guarda seus dados.
                       </p>
                       <button
                         type="button"
@@ -426,9 +409,7 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
                           openWhatsApp({
                             subject: `Lançamento — ${currentDev.projectName}`,
                             referenceCode: currentDev.referenceCode,
-                            message: `Olá, Novo Solo! Tenho interesse no empreendimento "${currentDev.projectName}" (${currentDev.city}) — Ref. ${currentDev.referenceCode}.\nNome: ${name.trim()}\nTelefone: ${phone.trim()}${
-                              email.trim() ? `\nE-mail: ${email.trim()}` : ''
-                            }`,
+                            message: buildInterestMessage(),
                           })
                         }
                         className="flex min-h-[44px] w-full items-center justify-center gap-2 bg-[#3B2614] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#4A3626]"
@@ -441,61 +422,28 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
                     <form onSubmit={handleSubmitInterest} className="mt-5 space-y-4" noValidate>
                       <div>
                         <label htmlFor="dev-name" className="block text-xs font-medium text-[#3B2614]">
-                          Nome completo *
+                          Seu primeiro nome *
                         </label>
                         <input
                           id="dev-name"
+                          maxLength={40}
+                          autoComplete="given-name"
                           type="text"
                           required
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          placeholder="Seu nome"
-                          className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="dev-phone" className="block text-xs font-medium text-[#3B2614]">
-                          Telefone / WhatsApp *
-                        </label>
-                        <input
-                          id="dev-phone"
-                          type="tel"
-                          required
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          placeholder="(11) 90000-0000"
-                          className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="dev-email" className="block text-xs font-medium text-[#3B2614]">
-                          E-mail (opcional)
-                        </label>
-                        <input
-                          id="dev-email"
-                          type="email"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="seuemail@exemplo.com"
+                          placeholder="Ex.: Maria"
                           className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                         />
                       </div>
 
-                      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#5A4A3C]">
-                        <input
-                          type="checkbox"
-                          checked={consent}
-                          onChange={(e) => setConsent(e.target.checked)}
-                          className="mt-0.5 h-4 w-4 accent-[#8F5A22]"
-                        />
-                        <span>
-                          Li e estou ciente da{' '}
-                          <AppLink to="/privacidade" className="underline text-[#3B2614]">
-                            Política de Privacidade
-                          </AppLink>
-                          .
-                        </span>
-                      </label>
+                      <p className="text-xs leading-relaxed text-[#5A4A3C]">
+                      Ao enviar, o WhatsApp abre com sua mensagem pronta para a Novo Solo. O site não
+                      guarda seus dados.{' '}
+                      <AppLink to="/privacidade" className="underline text-[#3B2614]">
+                        Política de Privacidade
+                      </AppLink>
+                    </p>
 
                       {formError && (
                         <p role="alert" className="text-xs font-medium text-[#8B2E2E]">
@@ -508,7 +456,7 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
                         disabled={submitting}
                         className="flex min-h-[46px] w-full items-center justify-center bg-[#C3853A] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#3B2614] transition-colors hover:bg-[#B07634] disabled:opacity-60"
                       >
-                        {submitting ? 'Registrando...' : 'Solicitar informações'}
+                        Pedir pelo WhatsApp
                       </button>
                     </form>
                   )}

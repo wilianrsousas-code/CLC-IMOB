@@ -82,6 +82,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
             src={property.images[0]?.url ?? ''}
             alt={property.images[0]?.alt ?? property.title}
             fallbackTitle={property.title}
+            variant="thumb"
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         </AppLink>

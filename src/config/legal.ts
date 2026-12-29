@@ -27,7 +27,7 @@ export const legalInfo = {
   /** E-mail para pedidos sobre dados pessoais. */
   dataOfficerEmail: readEnv('VITE_ENCARREGADO_EMAIL') || '',
   /**
-   * Prazo de guarda dos contatos recebidos pelo site. Exemplo de texto:
+   * Prazo de guarda das conversas recebidas pelo WhatsApp. Exemplo de texto:
    * "até 24 meses após o último contato". Definir com a Caroline e o advogado.
    */
   leadRetention: readEnv('VITE_PRAZO_GUARDA_CONTATOS') || '',

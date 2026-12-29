@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { applyPageMeta } from '../config/seo';
-import { track } from '../services/analytics';
+import { track, trackLead } from '../services/analytics';
 import {
   ArrowLeft,
   Bath,
@@ -26,7 +26,6 @@ import { formatArea, formatCurrencyBRL } from '../config/siteConfig';
 import { useFavorites } from '../context/FavoritesContext';
 import { AppLink } from '../context/RouterContext';
 import { useWhatsApp } from '../context/WhatsAppContext';
-import { submitPublicLead } from '../services/firestoreService';
 import {
   CATEGORY_LABELS,
   LAND_PURPOSE_LABELS,
@@ -51,14 +50,11 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
   // Formulário de interesse / solicitação de visita
   const [requestType, setRequestType] = useState<'informacoes' | 'visita'>('visita');
   const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
   const [preferredPeriod, setPreferredPeriod] = useState('Manhã');
   const [notes, setNotes] = useState('');
-  const [consent, setConsent] = useState(false);
   const [formError, setFormError] = useState('');
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = false; // envio é instantâneo: abre o WhatsApp
 
   useEffect(() => {
     let active = true;
@@ -201,15 +197,13 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
       `• Código: ${property.referenceCode}`,
       `• Localização: ${property.neighborhood}, ${property.city}`,
       `• Nome: ${name.trim()}`,
-      `• Telefone: ${phone.trim()}`,
     ];
-    if (email.trim()) lines.push(`• E-mail: ${email.trim()}`);
     if (requestType === 'visita') lines.push(`• Período de preferência: ${preferredPeriod}`);
     if (notes.trim()) lines.push(`• Mensagem: ${notes.trim()}`);
     return lines.join('\n');
   };
 
-  const handleLeadSubmit = async (e: React.FormEvent) => {
+  const handleLeadSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormError('');
 
@@ -217,49 +211,16 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
       setFormError('Informe seu nome para continuarmos.');
       return;
     }
-    if (phone.replace(/\D/g, '').length < 10) {
-      setFormError('Informe um telefone ou WhatsApp válido com DDD.');
-      return;
-    }
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setFormError('O e-mail informado não parece válido.');
-      return;
-    }
-    if (!consent) {
-      setFormError('Confirme a ciência da Política de Privacidade para enviar sua solicitação.');
-      return;
-    }
 
-    setSubmitting(true);
-    try {
-      await submitPublicLead({
-        source: 'property_detail',
-        name: name.trim(),
-        phone: phone.trim(),
-        email: email.trim() || undefined,
-        city: property.city,
-        neighborhood: property.neighborhood,
-        propertyCode: property.referenceCode,
-        subject:
-          requestType === 'visita'
-            ? `Pedido de visita — ${property.referenceCode}`
-            : `Interesse no imóvel — ${property.referenceCode}`,
-        message: [
-          `Imóvel: ${property.title}`,
-          requestType === 'visita' ? `Período preferencial: ${preferredPeriod}` : '',
-          notes.trim(),
-        ]
-          .filter(Boolean)
-          .join(' | '),
-      });
-      setFormSubmitted(true);
-    } catch {
-      setFormError(
-        'Não foi possível registrar sua solicitação agora. Você pode encaminhar os dados pelo WhatsApp acima.'
-      );
-    } finally {
-      setSubmitting(false);
-    }
+      // LGPD: nada é guardado no site. A mensagem vai direto para o WhatsApp da Novo Solo,
+      // aberta pelo próprio visitante.
+    openWhatsApp({
+      subject: `Solicitação — ${property.referenceCode}`,
+      referenceCode: property.referenceCode,
+      message: buildLeadMessage(),
+    });
+    trackLead('property_detail', property.referenceCode);
+    setFormSubmitted(true);
   };
 
   return (
@@ -420,6 +381,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                       <SafeImage
                         src={img.url}
                         alt={img.alt}
+                        variant="thumb"
                         className="h-full w-full object-cover"
                       />
                     </button>
@@ -750,12 +712,12 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                   <div className="mt-5 space-y-4 border border-[#E8DDCD] bg-[#FCF5EE] p-5">
                     <div className="flex items-center gap-2 text-sm font-semibold text-[#3B2614]">
                       <Check className="h-4 w-4 text-[#8F5A22]" />
-                      <span>Solicitação registrada com sucesso</span>
+                      <span>Sua solicitação foi aberta no WhatsApp</span>
                     </div>
                     <p className="text-xs leading-relaxed text-[#5A4A3C]">
-                      Recebemos seu contato referente ao imóvel {property.referenceCode} no sistema
-                      da Novo Solo. Se desejar agilizar ainda mais, você também pode abrir
-                      conversa pelo WhatsApp abaixo.
+                      Toque em enviar na conversa do WhatsApp para o pedido sobre o imóvel{' '}
+                      {property.referenceCode} chegar à Novo Solo. Se o WhatsApp não abriu, use o
+                      botão abaixo. O site não guarda seus dados.
                     </p>
                     <button
                       type="button"
@@ -801,47 +763,22 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
 
                     <div>
                       <label htmlFor="lead-name" className="block text-xs font-medium text-[#3B2614]">
-                        Nome completo *
+                        Seu primeiro nome *
                       </label>
                       <input
                         id="lead-name"
+                        maxLength={40}
+                        autoComplete="given-name"
                         type="text"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Seu nome"
+                        placeholder="Ex.: Maria"
                         className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
 
-                    <div>
-                      <label htmlFor="lead-phone" className="block text-xs font-medium text-[#3B2614]">
-                        Telefone / WhatsApp *
-                      </label>
-                      <input
-                        id="lead-phone"
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="(11) 90000-0000"
-                        className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
-                      />
-                    </div>
 
-                    <div>
-                      <label htmlFor="lead-email" className="block text-xs font-medium text-[#3B2614]">
-                        E-mail (opcional)
-                      </label>
-                      <input
-                        id="lead-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="seuemail@exemplo.com"
-                        className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
-                      />
-                    </div>
 
                     {requestType === 'visita' && (
                       <div>
@@ -876,21 +813,13 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                       />
                     </div>
 
-                    <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#5A4A3C]">
-                      <input
-                        type="checkbox"
-                        checked={consent}
-                        onChange={(e) => setConsent(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 accent-[#8F5A22]"
-                      />
-                      <span>
-                        Estou ciente da{' '}
-                        <AppLink to="/privacidade" className="underline text-[#3B2614]">
-                          Política de Privacidade
-                        </AppLink>{' '}
-                        e autorizo o contato da Novo Solo sobre este imóvel.
-                      </span>
-                    </label>
+                    <p className="text-xs leading-relaxed text-[#5A4A3C]">
+                      Ao enviar, o WhatsApp abre com sua mensagem pronta para a Novo Solo. O site não
+                      guarda seus dados.{' '}
+                      <AppLink to="/privacidade" className="underline text-[#3B2614]">
+                        Política de Privacidade
+                      </AppLink>
+                    </p>
 
                     {formError && (
                       <p role="alert" className="text-xs font-medium text-[#8B2E2E]">
@@ -903,11 +832,9 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                       disabled={submitting}
                       className="flex min-h-[46px] w-full items-center justify-center bg-[#C3853A] px-5 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#3B2614] transition-colors hover:bg-[#B07634] disabled:opacity-60"
                     >
-                      {submitting
-                        ? 'Enviando...'
-                        : requestType === 'visita'
-                        ? 'Enviar pedido de visita'
-                        : 'Enviar interesse'}
+                      {requestType === 'visita'
+                        ? 'Pedir visita pelo WhatsApp'
+                        : 'Enviar interesse pelo WhatsApp'}
                     </button>
                   </form>
                 )}

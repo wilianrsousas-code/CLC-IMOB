@@ -7,6 +7,8 @@ export interface AdminUserRecord {
   role: 'admin';
   addedBy: string;
   createdAt: string;
+  /** true = acesso liberado pelo e-mail Google (sem código UID). */
+  byEmail?: boolean;
 }
 
 export interface ManagedPropertyRecord {
