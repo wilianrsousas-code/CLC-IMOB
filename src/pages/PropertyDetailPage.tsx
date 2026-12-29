@@ -339,9 +339,9 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
       <div className="mx-auto max-w-[1440px] px-4 pt-8 sm:px-6 lg:px-10">
         {property.isDemo && (
           <div className="mb-6 border border-[#E8DDCD] bg-[#FFFFFF] px-4 py-3 text-xs text-[#5A4A3C]">
-            <strong className="font-semibold text-[#3B2614]">Registro demonstrativo:</strong>{' '}
-            As fotografias, medidas e valores exibidos abaixo compõem o conjunto de demonstração
-            da plataforma Novo Solo.
+            <strong className="font-semibold text-[#3B2614]">Imóvel ilustrativo:</strong>{' '}
+            este anúncio é um exemplo de como os imóveis aparecem no site. As fotos, medidas e
+            valores não correspondem a um imóvel disponível.
           </div>
         )}
 
@@ -380,6 +380,11 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                   </>
                 )}
 
+                {property.isDemo && (
+                  <span className="pointer-events-none absolute top-4 left-4 bg-[#FCF5EE]/95 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#3B2614]">
+                    Imóvel ilustrativo
+                  </span>
+                )}
                 <div className="absolute right-4 bottom-3 bg-[#3B2614]/80 px-3 py-1 text-xs text-[#FCF5EE] tabular-nums">
                   {activeImgIndex + 1} / {images.length}
                 </div>
