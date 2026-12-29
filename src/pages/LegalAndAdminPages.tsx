@@ -91,6 +91,11 @@ export function PrivacyPolicyPage() {
                 Google Analytics. Nome, telefone, e-mail e mensagem nunca são enviados ao Google.
               </li>
               <li>
+                <strong className="font-semibold text-[#3B2614]">Equipe da Novo Solo</strong>: quem
+                trabalha no painel de anúncios entra com a conta Google. Guardamos o nome e o e-mail
+                dessa pessoa só para liberar o acesso. Visitantes do site não fazem login.
+              </li>
+              <li>
                 <strong className="font-semibold text-[#3B2614]">Registros técnicos</strong>: a
                 hospedagem registra dados como endereço IP, data e hora de acesso, para segurança
                 do site.
@@ -112,6 +117,9 @@ export function PrivacyPolicyPage() {
               <li>
                 Medição de visitas com Google Analytics: seu consentimento (art. 7º, I), que pode
                 ser retirado a qualquer momento.
+              </li>
+              <li>
+                Controle de acesso da equipe ao painel: legítimo interesse (art. 7º, IX).
               </li>
               <li>
                 Segurança do site e prevenção de fraudes: legítimo interesse (art. 7º, IX) e
@@ -160,8 +168,9 @@ export function PrivacyPolicyPage() {
               O site não guarda os dados dos formulários. As conversas no WhatsApp são guardadas{' '}
               {legalInfo.leadRetention || 'pelo tempo necessário para o atendimento (prazo exato a ser publicado aqui)'}
               . Depois disso, são apagadas, salvo quando a lei exigir guarda por mais tempo.
-              Registros de acesso são guardados por pelo menos 6 meses, como pede o Marco Civil da
-              Internet.
+              Registros técnicos de acesso ficam com a hospedagem pelo prazo que ela define e, quando
+              a lei exigir, pelo prazo do Marco Civil da Internet (6 meses). As fotos e os anúncios
+              ficam no banco enquanto o imóvel estiver cadastrado.
             </p>
           </PolicySection>
 
@@ -307,7 +316,18 @@ export function TermsOfUsePage() {
 
           <section className="space-y-2">
             <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
-              2. Imóveis ilustrativos
+              2. Como funciona o contato
+            </h2>
+            <p>
+              O site apresenta imóveis e serviços de intermediação imobiliária da Novo Solo. Ele não
+              faz vendas, reservas nem pagamentos online. Os formulários abrem uma conversa no
+              WhatsApp da Novo Solo, e a negociação acontece diretamente com a corretora.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
+              3. Imóveis ilustrativos
             </h2>
             <p>
               Imóveis e empreendimentos marcados com o selo "Imóvel ilustrativo" são apenas
@@ -319,7 +339,7 @@ export function TermsOfUsePage() {
 
           <section className="space-y-2">
             <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
-              3. Simuladores
+              4. Simuladores
             </h2>
             <p>
               Os simuladores de financiamento e do Minha Casa, Minha Vida dão uma estimativa
@@ -330,7 +350,7 @@ export function TermsOfUsePage() {
 
           <section className="space-y-2">
             <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
-              4. Dados pessoais
+              5. Dados pessoais
             </h2>
             <p>
               O uso dos seus dados segue a{' '}
@@ -343,11 +363,33 @@ export function TermsOfUsePage() {
 
           <section className="space-y-2">
             <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
-              5. Propriedade intelectual
+              6. Área restrita
             </h2>
             <p>
-              A identidade visual, o logotipo da Novo Solo e os textos institucionais
-              pertencem à marca e não podem ser reproduzidos comercialmente sem autorização.
+              O painel de anúncios é de uso exclusivo da equipe autorizada pela Novo Solo, com login
+              pela conta Google. Tentar acessar o painel sem autorização ou interferir no
+              funcionamento do site não é permitido.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
+              7. Propriedade intelectual
+            </h2>
+            <p>
+              A identidade visual, o logotipo da Novo Solo, os textos institucionais e as fotos dos
+              imóveis pertencem à Novo Solo ou aos seus parceiros e não podem ser reproduzidos
+              comercialmente sem autorização.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
+              8. Atualizações
+            </h2>
+            <p>
+              Estes termos podem ser atualizados quando o site mudar. Última atualização:{' '}
+              {legalInfo.policyUpdatedAt}.
             </p>
           </section>
 
