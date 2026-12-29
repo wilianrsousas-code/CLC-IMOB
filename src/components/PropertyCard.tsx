@@ -86,6 +86,11 @@ export function PropertyCard({ property }: PropertyCardProps) {
           />
         </AppLink>
 
+        {property.isDemo && (
+          <span className="pointer-events-none absolute top-3 left-3 z-10 bg-[#FCF5EE]/95 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] uppercase text-[#3B2614]">
+            Imóvel ilustrativo
+          </span>
+        )}
         <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5">
           <button
             type="button"
@@ -151,7 +156,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
           {property.isDemo && (
             <>
               <span aria-hidden="true">·</span>
-              <span className="text-[#8C7B65]">Demonstrativo</span>
+              <span className="text-[#7A6A5A]">Imóvel ilustrativo</span>
             </>
           )}
         </div>
