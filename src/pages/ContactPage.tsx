@@ -4,22 +4,19 @@ import { AppLink } from '../context/RouterContext';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { useWhatsApp } from '../context/WhatsAppContext';
 import { ALL_CITIES } from '../data/regions';
-import { submitPublicLead } from '../services/firestoreService';
+import { trackLead } from '../services/analytics';
 
 export function ContactPage() {
   const { openWhatsApp } = useWhatsApp();
   const { settings } = useSiteSettings();
 
   const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('Comprar imóvel');
   const [city, setCity] = useState('Caieiras');
   const [message, setMessage] = useState('');
-  const [consent, setConsent] = useState(false);
 
   const [error, setError] = useState('');
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = false; // envio é instantâneo: abre o WhatsApp
   const [preparedMessage, setPreparedMessage] = useState<string | null>(null);
   const [sentDirect, setSentDirect] = useState(false);
 
@@ -27,16 +24,14 @@ export function ContactPage() {
     const lines = [
       'Olá, Novo Solo! Segue minha mensagem de contato pelo site:',
       `• Nome: ${name.trim()}`,
-      `• Telefone: ${phone.trim()}`,
     ];
-    if (email.trim()) lines.push(`• E-mail: ${email.trim()}`);
     lines.push(`• Assunto: ${subject}`);
     lines.push(`• Cidade de interesse: ${city}`);
     lines.push(`• Mensagem: ${message.trim()}`);
     return lines.join('\n');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -44,45 +39,18 @@ export function ContactPage() {
       setError('Informe seu nome.');
       return;
     }
-    if (phone.replace(/\D/g, '').length < 10) {
-      setError('Informe um telefone ou WhatsApp válido com DDD.');
-      return;
-    }
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Informe um endereço de e-mail válido.');
-      return;
-    }
     if (message.trim().length < 8) {
       setError('Escreva uma breve mensagem para que possamos ajudar melhor.');
       return;
     }
-    if (!consent) {
-      setError('Confirme a ciência da Política de Privacidade para continuar.');
-      return;
-    }
 
     const composed = buildMessage();
-    setSubmitting(true);
-    try {
-      await submitPublicLead({
-        source: 'contact_page',
-        name: name.trim(),
-        phone: phone.trim(),
-        email: email.trim() || undefined,
-        city,
-        subject,
-        message: message.trim(),
-      });
-      setSentDirect(true);
-      setPreparedMessage(composed);
-    } catch {
-      setError(
-        'Não foi possível registrar a mensagem automaticamente agora. Você pode encaminhá-la pelo WhatsApp abaixo.'
-      );
-      setPreparedMessage(composed);
-    } finally {
-      setSubmitting(false);
-    }
+      // LGPD: nada é guardado no site. A mensagem vai direto para o WhatsApp da Novo Solo,
+      // aberta pelo próprio visitante.
+    openWhatsApp({ subject: `Contato — ${subject}`, message: composed });
+    trackLead('contact_page');
+    setSentDirect(false);
+    setPreparedMessage(composed);
   };
 
   return (
@@ -117,12 +85,12 @@ export function ContactPage() {
                       <h2 className="font-serif text-3xl font-medium text-[#3B2614]">
                         {sentDirect
                           ? 'Mensagem enviada com sucesso'
-                          : 'Mensagem pronta para encaminhamento'}
+                          : 'Sua mensagem foi aberta no WhatsApp'}
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-[#5A4A3C]">
                         {sentDirect
                           ? 'Obrigado pelo contato! Retornaremos o mais breve possível.'
-                          : 'Confira os dados abaixo e clique no botão para enviar conscientemente sua mensagem via WhatsApp para a Novo Solo.'}
+                          : 'Toque em enviar na conversa do WhatsApp para a mensagem chegar à Novo Solo. Se o WhatsApp não abriu, use o botão abaixo. O site não guarda seus dados.'}
                       </p>
                     </div>
                   </div>
@@ -166,42 +134,17 @@ export function ContactPage() {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label htmlFor="c-name" className="block text-xs font-medium text-[#3B2614]">
-                        Nome *
+                        Seu primeiro nome *
                       </label>
                       <input
                         id="c-name"
+                        maxLength={40}
+                        autoComplete="given-name"
                         type="text"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Seu nome completo"
-                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="c-phone" className="block text-xs font-medium text-[#3B2614]">
-                        Telefone / WhatsApp *
-                      </label>
-                      <input
-                        id="c-phone"
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="(11) 90000-0000"
-                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
-                      />
-                    </div>
-                    <div className="sm:col-span-2">
-                      <label htmlFor="c-email" className="block text-xs font-medium text-[#3B2614]">
-                        E-mail (opcional)
-                      </label>
-                      <input
-                        id="c-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="seuemail@exemplo.com"
+                        placeholder="Ex.: Maria"
                         className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
@@ -258,21 +201,13 @@ export function ContactPage() {
                     </div>
                   </div>
 
-                  <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[#5A4A3C]">
-                    <input
-                      type="checkbox"
-                      checked={consent}
-                      onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-[#8F5A22]"
-                    />
-                    <span>
-                      Estou ciente da{' '}
+                  <p className="text-xs leading-relaxed text-[#5A4A3C]">
+                      Ao enviar, o WhatsApp abre com sua mensagem pronta para a Novo Solo. O site não
+                      guarda seus dados.{' '}
                       <AppLink to="/privacidade" className="underline text-[#3B2614]">
                         Política de Privacidade
-                      </AppLink>{' '}
-                      e autorizo o retorno da Novo Solo.
-                    </span>
-                  </label>
+                      </AppLink>
+                    </p>
 
                   {error && (
                     <p role="alert" className="text-xs font-medium text-[#8B2E2E]">
@@ -285,7 +220,7 @@ export function ContactPage() {
                     disabled={submitting}
                     className="inline-flex min-h-[48px] items-center justify-center bg-[#3B2614] px-7 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFFFFF] transition-colors hover:bg-[#4A3626] disabled:opacity-60"
                   >
-                    {submitting ? 'Registrando contato...' : 'Enviar mensagem'}
+                    Enviar pelo WhatsApp
                   </button>
                 </form>
               )}

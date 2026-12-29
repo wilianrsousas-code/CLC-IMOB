@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Check, Shield, Trash2, UserPlus } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { BOOTSTRAPPED_ADMIN_EMAIL } from '../../firebase';
-import { addAdminUser, removeAdminUser } from '../../services/firestoreService';
+import { addAdminEmail, removeAdminEmail, removeAdminUser } from '../../services/firestoreService';
 import { AdminUserRecord } from '../../types/admin';
 
 interface AdminTeamTabProps {
@@ -13,7 +13,6 @@ export function AdminTeamTab({ admins }: AdminTeamTabProps) {
   const { user } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [uid, setUid] = useState('');
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [confirmRemoveUid, setConfirmRemoveUid] = useState<string | null>(null);
@@ -30,35 +29,31 @@ export function AdminTeamTab({ admins }: AdminTeamTabProps) {
       setFeedback({ type: 'err', text: 'Informe um endereço de e-mail Google válido.' });
       return;
     }
-    if (uid.trim().length < 6) {
-      setFeedback({ type: 'err', text: 'Cole o UID exibido na tela de acesso da pessoa.' });
-      return;
-    }
 
     setSaving(true);
     try {
-      await addAdminUser({ uid: uid.trim(), email: email.trim(), name: name.trim() });
+      await addAdminEmail({ email: email.trim(), name: name.trim() });
       setName('');
       setEmail('');
-      setUid('');
       setFeedback({
         type: 'ok',
-        text: 'Acesso administrativo autorizado! A pessoa já pode clicar em "Verificar acesso novamente" para entrar no painel.',
+        text: 'Acesso liberado! Agora é só a pessoa abrir /acesso-restrito e entrar com esta conta Google.',
       });
     } catch {
       setFeedback({
         type: 'err',
-        text: 'Não foi possível autorizar este UID. Confira se não há espaços ou caracteres inválidos.',
+        text: 'Não foi possível liberar este e-mail. Confira se está escrito certo, sem espaços.',
       });
     } finally {
       setSaving(false);
     }
   };
 
-  const handleRemove = async (targetUid: string) => {
+  const handleRemove = async (admin: AdminUserRecord) => {
     setFeedback(null);
     try {
-      await removeAdminUser(targetUid);
+      if (admin.byEmail) await removeAdminEmail(admin.email);
+      else await removeAdminUser(admin.uid);
       setConfirmRemoveUid(null);
       setFeedback({ type: 'ok', text: 'Acesso administrativo removido.' });
     } catch {
@@ -78,17 +73,17 @@ export function AdminTeamTab({ admins }: AdminTeamTabProps) {
             Autorizar administradora ou equipe
           </h3>
           <p className="mt-2 text-xs leading-relaxed text-[#5A4A3C]">
-            Para liberar o acesso da Caroline (ou de outra corretora), peça para ela abrir{' '}
-            <strong className="text-[#3B2614]">/acesso-restrito</strong>, entrar com a conta Google
-            dela e clicar em <strong className="text-[#3B2614]">Copiar meu UID</strong>. Depois,
-            cole os dados abaixo.
+            Digite o nome e o e-mail Google (Gmail) da pessoa. Depois, ela só precisa abrir{' '}
+            <strong className="text-[#3B2614]">/acesso-restrito</strong> e entrar com essa mesma
+            conta Google. Não precisa copiar nenhum código.
           </p>
         </div>
 
         <form onSubmit={handleAdd} className="space-y-4" noValidate>
           <div>
-            <label className="block text-xs font-medium text-[#3B2614]">Nome *</label>
+            <label htmlFor="team-name" className="block text-xs font-medium text-[#3B2614]">Nome *</label>
             <input
+              id="team-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -98,24 +93,15 @@ export function AdminTeamTab({ admins }: AdminTeamTabProps) {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#3B2614]">E-mail Google *</label>
+            <label htmlFor="team-email" className="block text-xs font-medium text-[#3B2614]">E-mail Google *</label>
             <input
+              id="team-email"
               type="email"
+              autoComplete="off"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="caroline@gmail.com"
               className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-[#3B2614]">UID da conta Google *</label>
-            <input
-              type="text"
-              value={uid}
-              onChange={(e) => setUid(e.target.value)}
-              placeholder="Cole o código UID aqui"
-              className="mt-1 h-10 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 font-mono text-xs text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
             />
           </div>
 
@@ -169,24 +155,31 @@ export function AdminTeamTab({ admins }: AdminTeamTabProps) {
             </span>
           </div>
 
-          {admins.map((admin) => (
+          {admins.map((admin) => {
+            const key = admin.byEmail ? `email:${admin.email}` : `uid:${admin.uid}`;
+            const isSelf = admin.byEmail
+              ? admin.email.toLowerCase() === (user?.email ?? '').toLowerCase()
+              : admin.uid === user?.uid;
+            return (
             <div
-              key={admin.uid}
+              key={key}
               className="flex flex-wrap items-center justify-between gap-4 border border-[#E8DDCD] p-4"
             >
               <div>
                 <p className="text-sm font-medium text-[#3B2614]">{admin.name}</p>
                 <p className="text-xs text-[#5A4A3C]">{admin.email}</p>
-                <p className="mt-0.5 font-mono text-[11px] text-[#6B5B4B]">UID: {admin.uid}</p>
+                <p className="mt-0.5 text-[11px] text-[#6B5B4B]">
+                  {admin.byEmail ? 'Entra com o Google por este e-mail' : `Liberado por código (UID ${admin.uid})`}
+                </p>
               </div>
 
-              {admin.uid !== user?.uid && (
+              {!isSelf && (
                 <div>
-                  {confirmRemoveUid === admin.uid ? (
+                  {confirmRemoveUid === key ? (
                     <div className="inline-flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => handleRemove(admin.uid)}
+                        onClick={() => handleRemove(admin)}
                         className="bg-[#8B2E2E] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF]"
                       >
                         Remover
@@ -202,7 +195,7 @@ export function AdminTeamTab({ admins }: AdminTeamTabProps) {
                   ) : (
                     <button
                       type="button"
-                      onClick={() => setConfirmRemoveUid(admin.uid)}
+                      onClick={() => setConfirmRemoveUid(key)}
                       className="inline-flex items-center gap-1 border border-[#E8DDCD] px-3 py-1.5 text-xs text-[#6B5B4B] hover:border-[#8B2E2E] hover:text-[#8B2E2E]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -212,7 +205,8 @@ export function AdminTeamTab({ admins }: AdminTeamTabProps) {
                 </div>
               )}
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

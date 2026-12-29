@@ -3,14 +3,12 @@ import { Check, MessageCircle, ShieldCheck } from 'lucide-react';
 import { AppLink } from '../context/RouterContext';
 import { useWhatsApp } from '../context/WhatsAppContext';
 import { ALL_CITIES } from '../data/regions';
-import { submitPublicLead } from '../services/firestoreService';
+import { trackLead } from '../services/analytics';
 
 export function AdvertisePropertyPage() {
   const { openWhatsApp } = useWhatsApp();
 
   const [ownerName, setOwnerName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
   const [city, setCity] = useState('Caieiras');
   const [customCity, setCustomCity] = useState('');
   const [neighborhood, setNeighborhood] = useState('');
@@ -18,10 +16,9 @@ export function AdvertisePropertyPage() {
   const [interest, setInterest] = useState<'Venda' | 'Locação' | 'Venda e Locação'>('Venda');
   const [expectedPrice, setExpectedPrice] = useState('');
   const [description, setDescription] = useState('');
-  const [consent, setConsent] = useState(false);
 
   const [error, setError] = useState('');
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = false; // envio é instantâneo: abre o WhatsApp
   const [preparedSummary, setPreparedSummary] = useState<string | null>(null);
   const [sentViaEndpoint, setSentViaEndpoint] = useState(false);
 
@@ -31,9 +28,7 @@ export function AdvertisePropertyPage() {
     const lines = [
       'Olá, Novo Solo! Gostaria de anunciar meu imóvel com vocês:',
       `• Proprietário(a): ${ownerName.trim()}`,
-      `• Telefone: ${phone.trim()}`,
     ];
-    if (email.trim()) lines.push(`• E-mail: ${email.trim()}`);
     lines.push(`• Localização: ${neighborhood.trim()}, ${resolvedCity}`);
     lines.push(`• Tipo de imóvel: ${propertyType}`);
     lines.push(`• Interesse: ${interest}`);
@@ -42,20 +37,12 @@ export function AdvertisePropertyPage() {
     return lines.join('\n');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
     if (ownerName.trim().length < 2) {
-      setError('Informe seu nome completo.');
-      return;
-    }
-    if (phone.replace(/\D/g, '').length < 10) {
-      setError('Informe um telefone ou WhatsApp válido com DDD.');
-      return;
-    }
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('O e-mail informado não parece válido.');
+      setError('Informe seu primeiro nome.');
       return;
     }
     if (!resolvedCity) {
@@ -66,39 +53,14 @@ export function AdvertisePropertyPage() {
       setError('Informe o bairro onde o imóvel está localizado.');
       return;
     }
-    if (!consent) {
-      setError('Para prosseguir, confirme a ciência da Política de Privacidade.');
-      return;
-    }
 
     const summary = buildSummaryMessage();
-    setSubmitting(true);
-    try {
-      await submitPublicLead({
-        source: 'advertise_property',
-        name: ownerName.trim(),
-        phone: phone.trim(),
-        email: email.trim() || undefined,
-        city: resolvedCity,
-        neighborhood: neighborhood.trim(),
-        subject: `Anunciar ${propertyType} (${interest})`,
-        message: [
-          expectedPrice.trim() ? `Valor pretendido: ${expectedPrice.trim()}` : '',
-          description.trim(),
-        ]
-          .filter(Boolean)
-          .join(' — '),
-      });
-      setSentViaEndpoint(true);
-      setPreparedSummary(summary);
-    } catch {
-      setError(
-        'Não foi possível salvar automaticamente agora. Você pode encaminhar os dados diretamente pelo WhatsApp abaixo.'
-      );
-      setPreparedSummary(summary);
-    } finally {
-      setSubmitting(false);
-    }
+      // LGPD: nada é guardado no site. A mensagem vai direto para o WhatsApp da Novo Solo,
+      // aberta pelo próprio visitante.
+    openWhatsApp({ subject: `Anunciar imóvel — ${propertyType}`, message: summary });
+    trackLead('advertise_property');
+    setSentViaEndpoint(false);
+    setPreparedSummary(summary);
   };
 
   return (
@@ -133,12 +95,12 @@ export function AdvertisePropertyPage() {
                       <h2 className="font-serif text-3xl font-medium text-[#3B2614]">
                         {sentViaEndpoint
                           ? 'Cadastro recebido com sucesso'
-                          : 'Resumo do seu imóvel pronto para envio'}
+                          : 'O resumo do seu imóvel foi aberto no WhatsApp'}
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-[#5A4A3C]">
                         {sentViaEndpoint
                           ? 'Recebemos as informações do seu imóvel e nossa equipe entrará em contato para os próximos passos.'
-                          : 'O envio automático por servidor depende de integração configurada em produção. Como alternativa segura e imediata, revise o resumo abaixo e escolha encaminhar pelo WhatsApp da Novo Solo.'}
+                          : 'Toque em enviar na conversa do WhatsApp para o resumo chegar à Novo Solo. Se o WhatsApp não abriu, use o botão abaixo. O site não guarda seus dados.'}
                       </p>
                     </div>
                   </div>
@@ -189,47 +151,22 @@ export function AdvertisePropertyPage() {
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="adv-name" className="block text-xs font-medium text-[#3B2614]">
-                        Nome completo *
+                        Seu primeiro nome *
                       </label>
                       <input
                         id="adv-name"
+                        maxLength={40}
+                        autoComplete="given-name"
                         type="text"
                         required
                         value={ownerName}
                         onChange={(e) => setOwnerName(e.target.value)}
-                        placeholder="Seu nome"
+                        placeholder="Ex.: Maria"
                         className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
                       />
                     </div>
 
-                    <div>
-                      <label htmlFor="adv-phone" className="block text-xs font-medium text-[#3B2614]">
-                        Telefone / WhatsApp *
-                      </label>
-                      <input
-                        id="adv-phone"
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="(11) 90000-0000"
-                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
-                      />
-                    </div>
 
-                    <div className="sm:col-span-2">
-                      <label htmlFor="adv-email" className="block text-xs font-medium text-[#3B2614]">
-                        E-mail (opcional)
-                      </label>
-                      <input
-                        id="adv-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="seuemail@exemplo.com"
-                        className="mt-1.5 h-11 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3.5 text-sm text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
-                      />
-                    </div>
 
                     <div>
                       <label htmlFor="adv-city" className="block text-xs font-medium text-[#3B2614]">
@@ -364,22 +301,13 @@ export function AdvertisePropertyPage() {
                     </div>
                   </div>
 
-                  <label className="flex items-start gap-3 border-t border-[#F4EADC] pt-5 text-xs leading-relaxed text-[#5A4A3C]">
-                    <input
-                      type="checkbox"
-                      checked={consent}
-                      onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-[#8F5A22]"
-                    />
-                    <span>
-                      Declaro estar ciente da{' '}
+                  <p className="text-xs leading-relaxed text-[#5A4A3C]">
+                      Ao enviar, o WhatsApp abre com sua mensagem pronta para a Novo Solo. O site não
+                      guarda seus dados.{' '}
                       <AppLink to="/privacidade" className="underline text-[#3B2614]">
                         Política de Privacidade
-                      </AppLink>{' '}
-                      e consinto com o uso destes dados exclusivamente para contato e avaliação da
-                      divulgação do imóvel pela Novo Solo.
-                    </span>
-                  </label>
+                      </AppLink>
+                    </p>
 
                   {error && (
                     <p role="alert" className="text-xs font-medium text-[#8B2E2E]">
@@ -393,7 +321,7 @@ export function AdvertisePropertyPage() {
                       disabled={submitting}
                       className="inline-flex min-h-[48px] items-center justify-center bg-[#3B2614] px-7 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFFFFF] transition-colors hover:bg-[#4A3626] disabled:opacity-60"
                     >
-                      {submitting ? 'Enviando informações...' : 'Enviar informações do imóvel'}
+                      Enviar pelo WhatsApp
                     </button>
                   </div>
                 </form>

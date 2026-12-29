@@ -66,19 +66,20 @@ service cloud.firestore {
         && (val.size() <= 19 || (val[19] is string && val[19].size() <= 500));
     }
 
-    // Fotos: só endereços https ou arquivos do próprio site ("/..."). Bloqueia "javascript:" e "data:".
+    // Fotos: endereços https, arquivos do próprio site ("/...") ou fotos guardadas no banco ("fs:<id>").
+    // Bloqueia "javascript:" e "data:".
     function isValidImageList(val) {
       return isValidStringList(val, 10)
-        && (val.size() <= 0 || val[0].matches('^(https://.+|/[^/].*)$'))
-        && (val.size() <= 1 || val[1].matches('^(https://.+|/[^/].*)$'))
-        && (val.size() <= 2 || val[2].matches('^(https://.+|/[^/].*)$'))
-        && (val.size() <= 3 || val[3].matches('^(https://.+|/[^/].*)$'))
-        && (val.size() <= 4 || val[4].matches('^(https://.+|/[^/].*)$'))
-        && (val.size() <= 5 || val[5].matches('^(https://.+|/[^/].*)$'))
-        && (val.size() <= 6 || val[6].matches('^(https://.+|/[^/].*)$'))
-        && (val.size() <= 7 || val[7].matches('^(https://.+|/[^/].*)$'))
-        && (val.size() <= 8 || val[8].matches('^(https://.+|/[^/].*)$'))
-        && (val.size() <= 9 || val[9].matches('^(https://.+|/[^/].*)$'));
+        && (val.size() <= 0 || val[0].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
+        && (val.size() <= 1 || val[1].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
+        && (val.size() <= 2 || val[2].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
+        && (val.size() <= 3 || val[3].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
+        && (val.size() <= 4 || val[4].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
+        && (val.size() <= 5 || val[5].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
+        && (val.size() <= 6 || val[6].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
+        && (val.size() <= 7 || val[7].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
+        && (val.size() <= 8 || val[8].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
+        && (val.size() <= 9 || val[9].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'));
     }
 
     function isBootstrappedAdmin() {
@@ -86,9 +87,32 @@ service cloud.firestore {
         && request.auth.token.email == 'wilianrsousas@gmail.com';
     }
 
+    // E-mail Google da conta logada, em minúsculas ("" se não houver).
+    function signedEmail() {
+      return request.auth.token.email is string ? request.auth.token.email.lower() : '';
+    }
+
+    // Administrador: o e-mail principal, uma conta liberada por código (UID) na coleção
+    // "admins", ou uma conta liberada pelo e-mail Google na coleção "adminEmails".
     function isAdmin() {
       return isBootstrappedAdmin()
-        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)))
+        || (isVerifiedUser() && signedEmail() != ''
+            && exists(/databases/$(database)/documents/adminEmails/$(signedEmail())));
+    }
+
+    function isValidEmailId(id) {
+      return id is string && id.size() <= 160 && id.matches('^[a-z0-9._%+-]+@[a-z0-9.-]+[.][a-z]{2,}$');
+    }
+
+    function isValidAdminEmail(data, docId) {
+      return data.keys().hasAll(['email', 'name', 'role', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['email', 'name', 'role', 'addedBy', 'createdAt'])
+        && data.email == docId
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.role == 'admin'
+        && isValidId(data.addedBy)
+        && data.createdAt is timestamp;
     }
 
     // -------------------------------------------------------------------------
@@ -241,6 +265,53 @@ service cloud.firestore {
         && data.updatedAt == request.time;
     }
 
+    // Foto guardada no banco: texto de imagem JPEG (data URL) com até 900 mil caracteres,
+    // porque um documento do Firestore tem limite de 1 MB.
+    function isValidPhoto(data) {
+      return data.keys().hasAll(['data', 'kind', 'createdBy', 'createdAt'])
+        && data.keys().hasOnly(['data', 'kind', 'createdBy', 'createdAt'])
+        && data.data is string
+        && data.data.size() <= 900000
+        && data.data.matches('^data:image/jpeg;base64,.*')
+        && data.kind in ['full', 'thumb']
+        && isValidId(data.createdBy);
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /propertyPhotos/{photoId}
+    // Fotos dos imóveis. Qualquer visitante pode ver uma foto (o anúncio é público), mas
+    // ninguém pode listar a coleção inteira. Só administradores enviam ou apagam.
+    // -------------------------------------------------------------------------
+    match /propertyPhotos/{photoId} {
+      allow get: if isValidId(photoId);
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(photoId)
+        && isValidPhoto(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(photoId) && isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: /adminEmails/{email}
+    // Equipe liberada pelo e-mail Google. O documento tem o próprio e-mail como nome.
+    // -------------------------------------------------------------------------
+    match /adminEmails/{email} {
+      allow get: if isValidEmailId(email) && (isAdmin() || (isVerifiedUser() && signedEmail() == email));
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidEmailId(email)
+        && isValidAdminEmail(incoming(), email)
+        && incoming().addedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if false;
+      allow delete: if isValidEmailId(email) && isAdmin() && email != signedEmail();
+    }
+
     // -------------------------------------------------------------------------
     // Collection: /admins/{userId}
     // -------------------------------------------------------------------------
@@ -350,7 +421,9 @@ service cloud.firestore {
     match /leads/{leadId} {
       allow get: if isValidId(leadId) && isAdmin();
       allow list: if isAdmin();
-      allow create: if isValidId(leadId) && isValidLeadCreate(incoming());
+      // LGPD (29/12/2026): o site não guarda mais contatos. Os formulários abrem o WhatsApp
+      // da Novo Solo. Ninguém cria contatos novos aqui; os antigos podem ser lidos e apagados.
+      allow create: if false;
       allow update: if isVerifiedUser()
         && isValidId(leadId)
         && isValidLeadAdminUpdate(incoming())

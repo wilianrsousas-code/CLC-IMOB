@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { isStoredPhoto, loadStoredPhoto, PhotoVariant } from '../services/photoStore';
 import { Building2 } from 'lucide-react';
 
 interface SafeImageProps {
@@ -7,6 +8,8 @@ interface SafeImageProps {
   className?: string;
   fallbackTitle?: string;
   loading?: 'lazy' | 'eager';
+  /** Fotos guardadas no banco: 'thumb' para cartões, 'full' para a página do imóvel. */
+  variant?: PhotoVariant;
 }
 
 export function SafeImage({
@@ -15,12 +18,33 @@ export function SafeImage({
   className = '',
   fallbackTitle = 'Novo Solo',
   loading = 'lazy',
+  variant = 'full',
 }: SafeImageProps) {
+  // Foto guardada no banco ("fs:..."): busca o conteúdo antes de mostrar.
+  const stored = isStoredPhoto(src);
+  const [resolved, setResolved] = useState<{ ref: string; url: string } | null>(null);
+  useEffect(() => {
+    if (!stored) return;
+    let active = true;
+    loadStoredPhoto(src, variant).then((url) => {
+      if (active) setResolved({ ref: src, url });
+    });
+    return () => {
+      active = false;
+    };
+  }, [src, stored, variant]);
+  const realSrc = stored ? (resolved?.ref === src ? resolved.url : '') : src;
+  const loadingStored = stored && resolved?.ref !== src;
+
   // Guarda qual endereço falhou: ao trocar de foto (galeria), a nova volta a ser tentada.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const failed = failedSrc !== null && failedSrc === src;
 
-  if (failed || !src) {
+  if (loadingStored) {
+    return <div role="img" aria-label={alt} className={`animate-pulse bg-[#F4EADC] ${className}`} />;
+  }
+
+  if (failed || !realSrc) {
     return (
       <div
         role="img"
@@ -35,7 +59,7 @@ export function SafeImage({
 
   return (
     <img
-      src={src}
+      src={realSrc}
       alt={alt}
       loading={loading}
       decoding="async"

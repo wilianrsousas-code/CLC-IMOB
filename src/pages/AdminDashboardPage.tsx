@@ -179,7 +179,8 @@ export function AdminDashboardPage() {
 
           <div className="border border-[#E8DDCD] bg-[#FCF5EE] p-4 space-y-2">
             <p className="text-xs font-medium text-[#3B2614]">
-              Envie este código UID para o administrador liberar seu acesso na aba Equipe:
+              Peça para o administrador cadastrar o seu e-mail ({user.email}) na aba Equipe. Depois,
+              é só clicar em "Verificar acesso novamente". Se ele pedir um código, é este:
             </p>
             <div className="flex items-center justify-between gap-2 bg-[#FFFFFF] border border-[#E8DDCD] px-3 py-2">
               <code className="text-xs font-mono text-[#3B2614] break-all">{user.uid}</code>

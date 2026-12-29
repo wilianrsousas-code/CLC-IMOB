@@ -173,6 +173,7 @@ export function FavoritesComparePage() {
                           <SafeImage
                             src={prop.images[0]?.url ?? ''}
                             alt={prop.images[0]?.alt ?? prop.title}
+                            variant="thumb"
                             className="h-full w-full object-cover"
                           />
                         </AppLink>

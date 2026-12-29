@@ -21,11 +21,9 @@ import {
   LeadRecord,
   LeadStatus,
   ManagedPropertyRecord,
-  PublicLeadInput,
   SiteSettingsRecord,
 } from '../types/admin';
 import { LandPurpose, PropertyCategory, PropertyListing, PropertyPurpose } from '../types/property';
-import { track } from './analytics';
 
 function createValidDocId(prefix: string): string {
   const rand =
@@ -72,7 +70,9 @@ function sanitizeImageUrls(urls: string[]): string[] {
       (u) =>
         u.length > 0 &&
         u.length <= 500 &&
-        (/^https:\/\/./i.test(u) || (u.startsWith('/') && !u.startsWith('//')))
+        (/^https:\/\/./i.test(u) ||
+          /^fs:[A-Za-z0-9_-]{1,120}$/.test(u) ||
+          (u.startsWith('/') && !u.startsWith('//')))
     )
     .slice(0, 10);
 }
@@ -288,39 +288,11 @@ export async function fetchActiveCampaignsLive(): Promise<CampaignRecord[]> {
 }
 
 // ============================================================================
-// PUBLIC LEAD SUBMISSION (PII write-only for visitors)
+// CONTATOS DO SITE (LGPD)
+// Desde 29/12/2026 os formulários não gravam nada no banco: a mensagem vai direto para o
+// WhatsApp da Novo Solo, aberta pelo próprio visitante. A coleção "leads" fica só com
+// contatos antigos, que podem ser apagados pelo painel.
 // ============================================================================
-
-export async function submitPublicLead(input: PublicLeadInput): Promise<string> {
-  const leadId = createValidDocId('lead');
-  const path = `leads/${leadId}`;
-  const payload: Record<string, unknown> = {
-    source: input.source,
-    name: input.name.trim().slice(0, 120),
-    phone: input.phone.trim().slice(0, 40),
-    subject: input.subject.trim().slice(0, 140),
-    status: 'novo',
-    createdAt: serverTimestamp(),
-  };
-
-  if (input.email?.trim()) payload.email = input.email.trim().slice(0, 160);
-  if (input.city?.trim()) payload.city = input.city.trim().slice(0, 80);
-  if (input.neighborhood?.trim()) payload.neighborhood = input.neighborhood.trim().slice(0, 80);
-  if (input.propertyCode?.trim()) payload.propertyCode = input.propertyCode.trim().slice(0, 32);
-  if (input.message?.trim()) payload.message = input.message.trim().slice(0, 2000);
-
-  try {
-    await setDoc(doc(db, 'leads', leadId), payload);
-    // GA4: formulário enviado (sem nome, telefone, e-mail ou mensagem).
-    track('generate_lead', {
-      origem: input.source,
-      codigo_imovel: input.propertyCode?.trim() || undefined,
-    });
-    return leadId;
-  } catch (error) {
-    handleFirestoreError(error, OperationType.CREATE, path);
-  }
-}
 
 // ============================================================================
 // ADMIN REALTIME SUBSCRIPTIONS (gated on authReady && isAdmin)
@@ -390,30 +362,60 @@ export function subscribeAdminsList(
   onData: (items: AdminUserRecord[]) => void,
   onError?: (err: Error) => void
 ): Unsubscribe {
-  const q = query(collection(db, 'admins'), limit(50));
-  return onSnapshot(
-    q,
+  // Duas listas: contas antigas liberadas por código UID ("admins") e contas liberadas
+  // pelo e-mail Google ("adminEmails"). O painel mostra as duas juntas.
+  let byUid: AdminUserRecord[] = [];
+  let byEmail: AdminUserRecord[] = [];
+  const emit = () =>
+    onData([...byEmail, ...byUid].sort((x, y) => y.createdAt.localeCompare(x.createdAt)));
+  const fail = (error: Error, path: string) => {
+    if (onError) onError(error);
+    else handleFirestoreError(error, OperationType.LIST, path);
+  };
+
+  const unsubUid = onSnapshot(
+    query(collection(db, 'admins'), limit(50)),
     (snapshot) => {
-      const items = snapshot.docs
-        .map((d) => {
-          const data = d.data() as Record<string, unknown>;
-          return {
-            uid: String(data.uid ?? d.id),
-            email: String(data.email ?? ''),
-            name: String(data.name ?? ''),
-            role: 'admin' as const,
-            addedBy: String(data.addedBy ?? ''),
-            createdAt: toIsoDate(data.createdAt),
-          };
-        })
-        .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-      onData(items);
+      byUid = snapshot.docs.map((d) => {
+        const data = d.data() as Record<string, unknown>;
+        return {
+          uid: String(data.uid ?? d.id),
+          email: String(data.email ?? ''),
+          name: String(data.name ?? ''),
+          role: 'admin' as const,
+          addedBy: String(data.addedBy ?? ''),
+          createdAt: toIsoDate(data.createdAt),
+        };
+      });
+      emit();
     },
-    (error) => {
-      if (onError) onError(error);
-      else handleFirestoreError(error, OperationType.LIST, 'admins');
-    }
+    (error) => fail(error, 'admins')
   );
+
+  const unsubEmail = onSnapshot(
+    query(collection(db, 'adminEmails'), limit(50)),
+    (snapshot) => {
+      byEmail = snapshot.docs.map((d) => {
+        const data = d.data() as Record<string, unknown>;
+        return {
+          uid: '',
+          email: String(data.email ?? d.id),
+          name: String(data.name ?? ''),
+          role: 'admin' as const,
+          addedBy: String(data.addedBy ?? ''),
+          createdAt: toIsoDate(data.createdAt),
+          byEmail: true,
+        };
+      });
+      emit();
+    },
+    (error) => fail(error, 'adminEmails')
+  );
+
+  return () => {
+    unsubUid();
+    unsubEmail();
+  };
 }
 
 // ============================================================================
@@ -781,6 +783,38 @@ export async function addAdminUser(input: {
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, path);
+  }
+}
+
+/** Libera o painel para uma conta Google só pelo e-mail (a pessoa só precisa entrar com o Google). */
+export async function addAdminEmail(input: { email: string; name: string }): Promise<void> {
+  const currentUid = auth.currentUser?.uid;
+  if (!currentUid) throw new Error('Autenticação administrativa necessária.');
+  const email = input.email.trim().toLowerCase();
+  if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email) || email.length > 160) {
+    throw new Error('E-mail inválido.');
+  }
+  const path = `adminEmails/${email}`;
+  try {
+    await setDoc(doc(db, 'adminEmails', email), {
+      email,
+      name: input.name.trim().slice(0, 120),
+      role: 'admin',
+      addedBy: currentUid,
+      createdAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, path);
+  }
+}
+
+export async function removeAdminEmail(email: string): Promise<void> {
+  const id = email.trim().toLowerCase();
+  const path = `adminEmails/${id}`;
+  try {
+    await deleteDoc(doc(db, 'adminEmails', id));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
   }
 }
 

@@ -80,6 +80,11 @@ export function AdminLeadsTab({ leads }: AdminLeadsTabProps) {
 
   return (
     <div className="space-y-6">
+      <div className="border-l-4 border-[#8F5A22] bg-[#FCF5EE] p-4 text-sm leading-relaxed text-[#3B2614]">
+        <strong className="font-semibold">Os contatos novos chegam direto no WhatsApp.</strong> Desde
+        29/12/2026 o site não guarda mais nome nem mensagem de quem preenche os formulários (LGPD).
+        Esta aba mostra só contatos antigos. Quando não precisar mais deles, apague.
+      </div>
       <div className="flex flex-col gap-4 border border-[#E8DDCD] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="font-serif text-2xl font-medium text-[#3B2614]">
@@ -114,8 +119,8 @@ export function AdminLeadsTab({ leads }: AdminLeadsTabProps) {
             Nenhum atendimento nesta visualização
           </h4>
           <p className="mx-auto max-w-md text-sm text-[#5A4A3C]">
-            Quando visitantes solicitarem visitas, informações ou cadastrarem imóveis para
-            anunciar, os contatos aparecerão aqui em tempo real.
+            Os pedidos de visita, informações e anúncios agora vão direto para o WhatsApp da
+            Novo Solo, sem passar por aqui.
           </p>
         </div>
       ) : (

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   Check,
   Database,
@@ -25,6 +25,8 @@ import {
 } from '../../services/firestoreService';
 import { CATEGORY_LABELS, PURPOSE_LABELS } from '../../services/propertyRepository';
 import { ManagedPropertyRecord } from '../../types/admin';
+import { deleteStoredPhoto, isStoredPhoto } from '../../services/photoStore';
+import { AdminPhotoPicker } from './AdminPhotoPicker';
 import { LandPurpose, PropertyCategory, PropertyPurpose } from '../../types/property';
 
 const PRESET_GALLERY = [
@@ -162,6 +164,29 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'todos' | 'publicados' | 'rascunhos'>('todos');
   const [editor, setEditor] = useState<EditorState | null>(null);
+  // Fotos enviadas enquanto o formulário está aberto. Se o cadastro for cancelado, são apagadas
+  // do banco para não ocupar espaço à toa.
+  const sessionUploads = useRef<Set<string>>(new Set());
+
+  const splitLines = (text: string) =>
+    text
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0);
+
+  const originalImagesOf = (id?: string) =>
+    (id ? properties.find((p) => p.id === id)?.imageUrls : undefined) ?? [];
+
+  const closeEditor = () => {
+    if (editor) {
+      const original = new Set(originalImagesOf(editor.id));
+      sessionUploads.current.forEach((ref) => {
+        if (!original.has(ref)) void deleteStoredPhoto(ref);
+      });
+    }
+    sessionUploads.current = new Set();
+    setEditor(null);
+  };
   const [saving, setSaving] = useState(false);
   const [seeding, setSeeding] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -265,6 +290,13 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
     setSaving(true);
     try {
       await savePropertyAdmin(payload);
+      // Fotos guardadas no banco que saíram do anúncio: apaga para liberar espaço.
+      const kept = new Set(imageUrls);
+      const candidates = new Set([...originalImagesOf(editor.id), ...sessionUploads.current]);
+      candidates.forEach((ref) => {
+        if (isStoredPhoto(ref) && !kept.has(ref)) void deleteStoredPhoto(ref);
+      });
+      sessionUploads.current = new Set();
       setEditor(null);
       setFeedback({
         type: 'ok',
@@ -303,7 +335,9 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
   const handleDelete = async (id: string) => {
     setFeedback(null);
     try {
+      const photos = originalImagesOf(id);
       await deletePropertyAdmin(id);
+      photos.forEach((ref) => void deleteStoredPhoto(ref));
       setConfirmDeleteId(null);
       setFeedback({ type: 'ok', text: 'Imóvel removido do banco de dados.' });
     } catch {
@@ -426,7 +460,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
             </div>
             <button
               type="button"
-              onClick={() => setEditor(null)}
+              onClick={closeEditor}
               className="flex h-9 w-9 items-center justify-center border border-[#E8DDCD] text-[#5A4A3C] hover:border-[#3B2614] hover:text-[#3B2614]"
               aria-label="Fechar formulário"
             >
@@ -752,29 +786,37 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
               />
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-[#3B2614]">
-                URLs das fotografias (uma por linha)
-              </label>
-              <textarea
-                rows={4}
-                value={editor.imageUrlsText}
-                onChange={(e) => setEditor({ ...editor, imageUrlsText: e.target.value })}
-                placeholder="https://..."
-                className="mt-1 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 py-2 text-xs text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
+            <div className="lg:col-span-2 border-t border-[#E8DDCD] pt-4">
+              <AdminPhotoPicker
+                value={splitLines(editor.imageUrlsText)}
+                onChange={(next) => setEditor((prev) => (prev ? { ...prev, imageUrlsText: next.join('\n') } : prev))}
+                onUploaded={(ref) => sessionUploads.current.add(ref)}
               />
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {PRESET_GALLERY.map((preset) => (
-                  <button
-                    key={preset.url}
-                    type="button"
-                    onClick={() => appendPresetImage(preset.url)}
-                    className="border border-[#E8DDCD] bg-[#FCF5EE] px-2 py-1 text-[11px] text-[#5A4A3C] hover:border-[#C3853A] hover:text-[#3B2614]"
-                  >
-                    + {preset.label}
-                  </button>
-                ))}
-              </div>
+              <details className="mt-4">
+                <summary className="cursor-pointer text-xs font-medium text-[#5A4A3C]">
+                  Opções avançadas: colar link de foto ou usar fotos de modelo
+                </summary>
+                <textarea
+                  rows={3}
+                  value={editor.imageUrlsText}
+                  onChange={(e) => setEditor({ ...editor, imageUrlsText: e.target.value })}
+                  placeholder="https://... (um link por linha)"
+                  aria-label="Links das fotos, um por linha"
+                  className="mt-2 w-full border border-[#E8DDCD] bg-[#FCF5EE]/40 px-3 py-2 text-xs text-[#3B2614] focus:border-[#C3853A] focus:bg-[#FFFFFF]"
+                />
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {PRESET_GALLERY.map((preset) => (
+                    <button
+                      key={preset.url}
+                      type="button"
+                      onClick={() => appendPresetImage(preset.url)}
+                      className="border border-[#E8DDCD] bg-[#FCF5EE] px-2 py-1 text-[11px] text-[#5A4A3C] hover:border-[#C3853A] hover:text-[#3B2614]"
+                    >
+                      + {preset.label}
+                    </button>
+                  ))}
+                </div>
+              </details>
             </div>
           </div>
 
@@ -809,7 +851,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
             </button>
             <button
               type="button"
-              onClick={() => setEditor(null)}
+              onClick={closeEditor}
               className="inline-flex min-h-[44px] items-center justify-center border border-[#3B2614] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#3B2614] hover:bg-[#FCF5EE]"
             >
               Cancelar

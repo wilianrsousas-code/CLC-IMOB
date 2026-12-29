@@ -42,7 +42,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setCheckingAdmin(true);
     try {
       const adminSnap = await getDoc(doc(db, 'admins', currentUser.uid));
-      setIsAdmin(adminSnap.exists() && adminSnap.data()?.role === 'admin');
+      if (adminSnap.exists() && adminSnap.data()?.role === 'admin') {
+        setIsAdmin(true);
+        return;
+      }
+      // Acesso liberado pelo e-mail Google na aba Equipe (sem código UID).
+      const email = currentUser.email?.toLowerCase();
+      if (currentUser.emailVerified && email) {
+        const emailSnap = await getDoc(doc(db, 'adminEmails', email));
+        setIsAdmin(emailSnap.exists() && emailSnap.data()?.role === 'admin');
+      } else {
+        setIsAdmin(false);
+      }
     } catch {
       setIsAdmin(false);
     } finally {

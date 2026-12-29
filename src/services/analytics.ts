@@ -122,6 +122,11 @@ export function track(eventName: string, params: Record<string, unknown> = {}): 
   }
 }
 
+/** Formulário enviado pelo WhatsApp (só a origem e o código do imóvel; nada pessoal). */
+export function trackLead(origem: string, codigoImovel?: string): void {
+  track('generate_lead', { origem, codigo_imovel: codigoImovel || undefined });
+}
+
 export function trackPageView(): void {
   track('page_view', {
     page_location: window.location.href,
