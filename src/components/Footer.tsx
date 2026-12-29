@@ -5,6 +5,8 @@ import { AppLink } from '../context/RouterContext';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { useWhatsApp } from '../context/WhatsAppContext';
 import { ClcLogo } from './ClcLogo';
+import { legalInfo } from '../config/legal';
+import { isAnalyticsConfigured, openCookiePreferences } from '../services/analytics';
 
 export function Footer() {
   const { openWhatsApp } = useWhatsApp();
@@ -239,20 +241,24 @@ export function Footer() {
         {/* Barra inferior: CRECI / identificação profissional e links legais */}
         <div className="mt-12 flex flex-col gap-4 border-t border-[#FCF5EE]/15 pt-7 text-xs text-[#FCF5EE]/65 md:flex-row md:items-center md:justify-between">
           <div className="space-y-1">
-            <p>© {currentYear} Novo Solo. Todos os direitos reservados.</p>
-            <p className="text-[#FCF5EE]/55">
-              {settings.creci || settings.responsibleName ? (
-                <>
-                  {settings.responsibleName && <span>{settings.responsibleName}</span>}
-                  {settings.responsibleName && settings.creci && (
-                    <span aria-hidden="true"> · </span>
-                  )}
-                  {settings.creci && <span>CRECI {settings.creci}</span>}
-                </>
-              ) : (
-                <span>Identificação profissional e registro CRECI reservados para divulgação oficial.</span>
-              )}
+            <p>
+              © {currentYear} {legalInfo.companyName || 'Novo Solo'}. Todos os direitos reservados.
             </p>
+            {/* Identificação da empresa: aparece quando CNPJ e CRECI-J forem preenchidos em src/config/legal.ts */}
+            {(legalInfo.cnpj || legalInfo.creciJuridico) && (
+              <p className="text-[#FCF5EE]/70">
+                {legalInfo.cnpj && <span>CNPJ {legalInfo.cnpj}</span>}
+                {legalInfo.cnpj && legalInfo.creciJuridico && <span aria-hidden="true"> · </span>}
+                {legalInfo.creciJuridico && <span>CRECI-J {legalInfo.creciJuridico}</span>}
+              </p>
+            )}
+            {(settings.creci || settings.responsibleName) && (
+              <p className="text-[#FCF5EE]/70">
+                {settings.responsibleName && <span>{settings.responsibleName}</span>}
+                {settings.responsibleName && settings.creci && <span aria-hidden="true"> · </span>}
+                {settings.creci && <span>CRECI {settings.creci}</span>}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -262,6 +268,15 @@ export function Footer() {
             <AppLink to="/termos" className="transition-colors hover:text-[#FCF5EE]">
               Termos de Uso
             </AppLink>
+            {isAnalyticsConfigured && (
+              <button
+                type="button"
+                onClick={openCookiePreferences}
+                className="underline-offset-4 transition-colors hover:text-[#FCF5EE] hover:underline"
+              >
+                Preferências de cookies
+              </button>
+            )}
             <AppLink to="/acesso-restrito" className="transition-colors hover:text-[#FCF5EE]">
               Área Administrativa
             </AppLink>

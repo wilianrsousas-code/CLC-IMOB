@@ -1,7 +1,32 @@
+import React from 'react';
 import { ArrowLeft, Lock } from 'lucide-react';
+import { legalInfo } from '../config/legal';
 import { AppLink } from '../context/RouterContext';
+import { useSiteSettings } from '../context/SiteSettingsContext';
+import { isAnalyticsConfigured, openCookiePreferences } from '../services/analytics';
+
+/**
+ * POLÍTICA DE PRIVACIDADE — MINUTA PARA REVISÃO JURÍDICA.
+ * Texto escrito para cumprir a LGPD (Lei 13.709/2018) com o que o site faz hoje.
+ * Antes de considerar definitiva, um advogado deve revisar. Os dados da empresa
+ * (razão social, CNPJ, CRECI-J, encarregado, prazo de guarda) vêm de src/config/legal.ts.
+ */
+function PolicySection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="space-y-2">
+      <h2 className="font-serif text-2xl font-medium text-[#3B2614]">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+const PENDING = 'será publicado aqui assim que confirmado';
 
 export function PrivacyPolicyPage() {
+  const { settings } = useSiteSettings();
+  const contactEmail = legalInfo.dataOfficerEmail || settings.contactEmail;
+  const whatsappDigits = settings.whatsappNumber;
+
   return (
     <div className="bg-[#FCF5EE] pb-20">
       <section className="border-b border-[#E8DDCD] bg-[#FFFFFF] py-12">
@@ -13,62 +38,222 @@ export function PrivacyPolicyPage() {
             Política de Privacidade
           </h1>
           <p className="mt-3 text-sm text-[#5A4A3C]">
-            Diretrizes iniciais de privacidade e tratamento de dados da plataforma digital Novo Solo
-            Imobiliária.
+            Como a Novo Solo trata os dados pessoais de quem usa este site, de acordo com a Lei
+            Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018).
           </p>
+          <p className="mt-2 text-xs text-[#6B5B4B]">Última atualização: {legalInfo.policyUpdatedAt}.</p>
         </div>
       </section>
 
       <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
-        <div className="space-y-6 border border-[#E8DDCD] bg-[#FFFFFF] p-7 text-sm leading-[1.8] text-[#5A4A3C] sm:p-10">
-          <section className="space-y-2">
-            <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
-              1. Coleta e finalidade dos dados
-            </h2>
+        <div className="space-y-8 border border-[#E8DDCD] bg-[#FFFFFF] p-7 text-sm leading-[1.8] text-[#5A4A3C] sm:p-10">
+          <PolicySection title="1. Quem é responsável pelos seus dados">
             <p>
-              As informações informadas voluntariamente nos formulários de contato, interesse em
-              imóveis, agendamento de visitas ou cadastro de imóveis por proprietários (como nome,
-              telefone, e-mail opcional e preferências imobiliárias) têm como finalidade exclusiva
-              viabilizar o atendimento solicitado junto à Novo Solo.
+              A responsável pelo tratamento (controladora) é a Novo Solo
+              {legalInfo.companyName ? `, razão social ${legalInfo.companyName}` : ''}.
             </p>
-            <p>
-              Para entender quais páginas e imóveis são mais vistos, o site pode usar o Google
-              Analytics, que grava cookies no navegador. Ele só é ativado se o visitante clicar em
-              "Aceitar" no aviso de cookies, e nenhum dado de contato (nome, telefone, e-mail ou
-              mensagem) é enviado ao Google.
-            </p>
-          </section>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>CNPJ: {legalInfo.cnpj || PENDING}.</li>
+              <li>CRECI da empresa (CRECI-J): {legalInfo.creciJuridico || PENDING}.</li>
+              {settings.creci && (
+                <li>
+                  Corretora responsável: {settings.responsibleName ? `${settings.responsibleName}, ` : ''}
+                  CRECI {settings.creci}.
+                </li>
+              )}
+              <li>Endereço: {legalInfo.address || settings.officeAddress || PENDING}.</li>
+            </ul>
+          </PolicySection>
 
-          <section className="space-y-2">
-            <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
-              2. Encaminhamento consciente e consentimento
-            </h2>
+          <PolicySection title="2. Quais dados coletamos">
+            <p>Coletamos apenas o que é preciso para atender você:</p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <strong className="font-semibold text-[#3B2614]">Formulários do site</strong>{' '}
+                (contato, interesse em imóvel, agendamento de visita, lançamentos e anúncio de
+                imóvel): nome, telefone ou WhatsApp, e-mail (opcional), cidade e bairro de
+                interesse, assunto, mensagem e o código do imóvel, quando houver.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#3B2614]">Favoritos e comparação</strong>:
+                ficam guardados só no seu navegador (armazenamento local). Não recebemos essa lista.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#3B2614]">Medição de visitas</strong>, só se
+                você aceitar no aviso de cookies: páginas vistas, imóveis abertos, cliques no
+                WhatsApp, buscas feitas no site, tipo de aparelho e localização aproximada, pelo
+                Google Analytics. Nome, telefone, e-mail e mensagem nunca são enviados ao Google.
+              </li>
+              <li>
+                <strong className="font-semibold text-[#3B2614]">Registros técnicos</strong>: a
+                hospedagem registra dados como endereço IP, data e hora de acesso, para segurança
+                do site.
+              </li>
+            </ul>
             <p>
-              Nenhum formulário realiza envio oculto de informações. Quando o visitante opta por
-              encaminhar seus dados via WhatsApp ou por integração oficial configurada, o envio
-              ocorre somente mediante ação expressa e consentimento prévio, em alinhamento com a
-              Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).
+              Não pedimos CPF, documentos ou dados bancários pelo site. Esses documentos só são
+              tratados depois, no atendimento, se você seguir com uma negociação.
             </p>
-          </section>
+          </PolicySection>
 
-          <section className="space-y-2">
-            <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
-              3. Direitos do titular e atualizações
-            </h2>
+          <PolicySection title="3. Para que usamos e com qual base legal">
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                Responder seu contato, enviar informações de imóveis e agendar visitas: a pedido
+                seu, para procedimentos anteriores a um contrato (LGPD, art. 7º, V).
+              </li>
+              <li>
+                Medição de visitas com Google Analytics: seu consentimento (art. 7º, I), que pode
+                ser retirado a qualquer momento.
+              </li>
+              <li>
+                Segurança do site e prevenção de fraudes: legítimo interesse (art. 7º, IX) e
+                guarda de registros de acesso exigida pelo Marco Civil da Internet (Lei nº
+                12.965/2014).
+              </li>
+              <li>
+                Cumprir obrigações legais ou regulatórias da atividade imobiliária, quando houver
+                (art. 7º, II).
+              </li>
+            </ul>
+            <p>Não vendemos nem alugamos seus dados, e não os usamos para outras finalidades.</p>
+          </PolicySection>
+
+          <PolicySection title="4. Com quem os dados são compartilhados">
+            <p>Usamos serviços de terceiros que tratam dados em nosso nome (operadores):</p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>Google Firebase: guarda as mensagens enviadas pelos formulários.</li>
+              <li>Netlify: hospedagem do site.</li>
+              <li>Google Analytics: medição de visitas, só com seu consentimento.</li>
+              <li>
+                WhatsApp (Meta): quando você escolhe falar conosco pelo WhatsApp, a conversa segue
+                as regras do próprio WhatsApp.
+              </li>
+            </ul>
             <p>
-              O titular poderá solicitar a qualquer momento informações, correção ou exclusão de
-              seus dados pelos canais oficiais de atendimento da Novo Solo. Esta política
-              poderá ser complementada com os dados completos de controladoria e encarregado (DPO)
-              na entrada em operação comercial definitiva.
+              Também podemos compartilhar dados com proprietários, construtoras ou bancos apenas
+              quando for necessário para o atendimento que você pediu, ou quando a lei ou uma
+              autoridade exigir.
             </p>
-          </section>
+          </PolicySection>
+
+          <PolicySection title="5. Transferência para fora do Brasil">
+            <p>
+              Os serviços acima podem guardar dados em servidores fora do Brasil. Nesses casos, a
+              transferência segue o art. 33 da LGPD, com empresas que adotam medidas de proteção
+              compatíveis com a lei brasileira.
+            </p>
+          </PolicySection>
+
+          <PolicySection title="6. Por quanto tempo guardamos">
+            <p>
+              Os contatos recebidos pelo site são guardados{' '}
+              {legalInfo.leadRetention || 'pelo tempo necessário para o atendimento (prazo exato a ser publicado aqui)'}
+              . Depois disso, são apagados, salvo quando a lei exigir guarda por mais tempo.
+              Registros de acesso são guardados por pelo menos 6 meses, como pede o Marco Civil da
+              Internet.
+            </p>
+          </PolicySection>
+
+          <PolicySection title="7. Seus direitos">
+            <p>Pela LGPD (art. 18), você pode pedir a qualquer momento:</p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+              <li>correção de dados incompletos, errados ou desatualizados;</li>
+              <li>anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos;</li>
+              <li>portabilidade dos dados a outro fornecedor;</li>
+              <li>eliminação dos dados tratados com seu consentimento;</li>
+              <li>informação sobre com quem compartilhamos seus dados;</li>
+              <li>revogação do consentimento.</li>
+            </ul>
+            <p>
+              Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD). Para
+              exercer qualquer direito, use o canal da seção 9. Respondemos em até 15 dias.
+            </p>
+          </PolicySection>
+
+          <PolicySection title="8. Cookies e armazenamento no navegador">
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                Necessários: guardam sua escolha sobre cookies e sua lista de favoritos e
+                comparação. Ficam só no seu navegador.
+              </li>
+              <li>
+                Medição (Google Analytics, cookies que começam com "_ga"): só são criados se você
+                clicar em "Aceitar". Se recusar, o site funciona normalmente.
+              </li>
+            </ul>
+            {isAnalyticsConfigured && (
+              <p>
+                Para mudar sua escolha, use{' '}
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="font-medium text-[#3B2614] underline underline-offset-4 hover:text-[#8F5A22]"
+                >
+                  Preferências de cookies
+                </button>
+                . Ao recusar, a medição para na hora e os cookies do Google Analytics deste site são
+                apagados.
+              </p>
+            )}
+          </PolicySection>
+
+          <PolicySection title="9. Canal para assuntos de dados pessoais">
+            <ul className="list-disc space-y-1 pl-5">
+              {legalInfo.dataOfficerName && <li>Responsável: {legalInfo.dataOfficerName}.</li>}
+              <li>
+                E-mail:{' '}
+                {contactEmail ? (
+                  <a
+                    href={`mailto:${contactEmail}`}
+                    className="font-medium text-[#3B2614] underline underline-offset-4"
+                  >
+                    {contactEmail}
+                  </a>
+                ) : (
+                  PENDING
+                )}
+                .
+              </li>
+              {whatsappDigits && (
+                <li>
+                  WhatsApp: pelo botão de WhatsApp do site, informando que o assunto é dados
+                  pessoais.
+                </li>
+              )}
+            </ul>
+            <p>Para sua segurança, podemos pedir uma confirmação de identidade antes de atender o pedido.</p>
+          </PolicySection>
+
+          <PolicySection title="10. Segurança">
+            <p>
+              O site usa conexão criptografada (HTTPS). As mensagens dos formulários ficam em banco
+              de dados com acesso restrito à equipe autorizada, protegido por login. Nenhum sistema
+              é 100% imune, e se houver um incidente que possa trazer risco a você, comunicaremos
+              você e a ANPD como pede a lei.
+            </p>
+          </PolicySection>
+
+          <PolicySection title="11. Crianças e adolescentes">
+            <p>
+              O site é voltado a adultos interessados em imóveis e não coleta, de propósito, dados
+              de menores de 18 anos.
+            </p>
+          </PolicySection>
+
+          <PolicySection title="12. Mudanças nesta política">
+            <p>
+              Esta política pode ser atualizada. A data da última versão fica no topo da página.
+            </p>
+          </PolicySection>
 
           <div className="pt-4">
             <AppLink
               to="/"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#3B2614] underline underline-offset-4 hover:text-[#8F5A22]"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Voltar à página inicial</span>
             </AppLink>
           </div>
@@ -88,7 +273,10 @@ export function TermsOfUsePage() {
           </p>
           <h1 className="mt-2 font-serif text-4xl font-medium text-[#3B2614]">Termos de Uso</h1>
           <p className="mt-3 text-sm text-[#5A4A3C]">
-            Orientações sobre o uso da plataforma digital da Novo Solo.
+            Orientações sobre o uso do site da Novo Solo
+            {legalInfo.companyName ? ` (${legalInfo.companyName}` : ''}
+            {legalInfo.companyName && legalInfo.cnpj ? `, CNPJ ${legalInfo.cnpj}` : ''}
+            {legalInfo.companyName ? ')' : ''}.
           </p>
         </div>
       </section>
@@ -109,19 +297,43 @@ export function TermsOfUsePage() {
 
           <section className="space-y-2">
             <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
-              2. Registros demonstrativos na etapa inicial
+              2. Imóveis ilustrativos
             </h2>
             <p>
-              Enquanto a plataforma estiver em modo demonstrativo, todos os imóveis e
-              empreendimentos marcados como demonstrativos são meramente ilustrativos, não
-              constituindo oferta vinculante nem declaração de parceria oficial com construtoras ou
-              proprietários específicos.
+              Imóveis e empreendimentos marcados com o selo "Imóvel ilustrativo" são apenas
+              exemplos de como os anúncios aparecem no site. Fotos, medidas e valores desses
+              exemplos não correspondem a imóveis disponíveis e não constituem oferta nem parceria
+              com construtoras ou proprietários.
             </p>
           </section>
 
           <section className="space-y-2">
             <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
-              3. Propriedade intelectual
+              3. Simuladores
+            </h2>
+            <p>
+              Os simuladores de financiamento e do Minha Casa, Minha Vida dão uma estimativa
+              educativa. Não são proposta de crédito nem garantia de aprovação: valores, taxas e
+              subsídios só são confirmados pela Caixa ou pelo banco na análise oficial.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
+              4. Dados pessoais
+            </h2>
+            <p>
+              O uso dos seus dados segue a{' '}
+              <AppLink to="/privacidade" className="font-medium text-[#3B2614] underline underline-offset-4">
+                Política de Privacidade
+              </AppLink>
+              .
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
+              5. Propriedade intelectual
             </h2>
             <p>
               A identidade visual, o logotipo da Novo Solo e os textos institucionais
@@ -169,7 +381,7 @@ export function AdminPortalInfoPage() {
       <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
         <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-7 sm:p-10 space-y-6">
           <div className="flex items-start gap-3">
-            <Lock className="mt-1 h-5 w-5 shrink-0 text-[#C3853A]" />
+            <Lock className="mt-1 h-5 w-5 shrink-0 text-[#8F5A22]" />
             <div>
               <h2 className="font-serif text-2xl font-medium text-[#3B2614]">
                 Acesso desabilitado até ativação de autenticação segura

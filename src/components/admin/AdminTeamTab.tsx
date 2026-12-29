@@ -177,7 +177,7 @@ export function AdminTeamTab({ admins }: AdminTeamTabProps) {
               <div>
                 <p className="text-sm font-medium text-[#3B2614]">{admin.name}</p>
                 <p className="text-xs text-[#5A4A3C]">{admin.email}</p>
-                <p className="mt-0.5 font-mono text-[11px] text-[#7A6A5A]">UID: {admin.uid}</p>
+                <p className="mt-0.5 font-mono text-[11px] text-[#6B5B4B]">UID: {admin.uid}</p>
               </div>
 
               {admin.uid !== user?.uid && (
@@ -203,7 +203,7 @@ export function AdminTeamTab({ admins }: AdminTeamTabProps) {
                     <button
                       type="button"
                       onClick={() => setConfirmRemoveUid(admin.uid)}
-                      className="inline-flex items-center gap-1 border border-[#E8DDCD] px-3 py-1.5 text-xs text-[#7A6A5A] hover:border-[#8B2E2E] hover:text-[#8B2E2E]"
+                      className="inline-flex items-center gap-1 border border-[#E8DDCD] px-3 py-1.5 text-xs text-[#6B5B4B] hover:border-[#8B2E2E] hover:text-[#8B2E2E]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Revogar</span>

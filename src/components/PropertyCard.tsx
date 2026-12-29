@@ -156,7 +156,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
           {property.isDemo && (
             <>
               <span aria-hidden="true">·</span>
-              <span className="text-[#7A6A5A]">Imóvel ilustrativo</span>
+              <span className="text-[#6B5B4B]">Imóvel ilustrativo</span>
             </>
           )}
         </div>
@@ -185,7 +185,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
         {/* Atributos adaptados por categoria (sem dormitórios/banheiros para terrenos) */}
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs text-[#5A4A3C] tabular-nums sm:flex sm:flex-wrap sm:items-center sm:gap-x-5">
           <div className="flex items-center gap-1.5">
-            <Maximize2 className="h-3.5 w-3.5 text-[#C3853A]" aria-hidden="true" />
+            <Maximize2 className="h-3.5 w-3.5 text-[#8F5A22]" aria-hidden="true" />
             <dt className="sr-only">Área</dt>
             <dd>{formatArea(property.areaTotal)}</dd>
           </div>
@@ -194,7 +194,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
             <>
               {property.frontageMeters && (
                 <div className="flex items-center gap-1.5">
-                  <Compass className="h-3.5 w-3.5 text-[#C3853A]" aria-hidden="true" />
+                  <Compass className="h-3.5 w-3.5 text-[#8F5A22]" aria-hidden="true" />
                   <dt className="sr-only">Testada</dt>
                   <dd>{property.frontageMeters} m de frente</dd>
                 </div>
@@ -219,7 +219,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
               )}
               {property.bathrooms !== undefined && (
                 <div className="flex items-center gap-1.5">
-                  <Bath className="h-3.5 w-3.5 text-[#C3853A]" aria-hidden="true" />
+                  <Bath className="h-3.5 w-3.5 text-[#8F5A22]" aria-hidden="true" />
                   <dt className="sr-only">Banheiros</dt>
                   <dd>
                     {property.bathrooms} {property.bathrooms === 1 ? 'banheiro' : 'banheiros'}
@@ -228,7 +228,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
               )}
               {property.parkingSpaces !== undefined && property.parkingSpaces > 0 && (
                 <div className="flex items-center gap-1.5">
-                  <Car className="h-3.5 w-3.5 text-[#C3853A]" aria-hidden="true" />
+                  <Car className="h-3.5 w-3.5 text-[#8F5A22]" aria-hidden="true" />
                   <dt className="sr-only">Vagas</dt>
                   <dd>
                     {property.parkingSpaces} {property.parkingSpaces === 1 ? 'vaga' : 'vagas'}
@@ -240,7 +240,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
             <>
               {property.bedrooms !== undefined && (
                 <div className="flex items-center gap-1.5">
-                  <BedDouble className="h-3.5 w-3.5 text-[#C3853A]" aria-hidden="true" />
+                  <BedDouble className="h-3.5 w-3.5 text-[#8F5A22]" aria-hidden="true" />
                   <dt className="sr-only">Dormitórios</dt>
                   <dd>
                     {property.bedrooms} {property.bedrooms === 1 ? 'dorm.' : 'dorms.'}
@@ -249,7 +249,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
               )}
               {property.bathrooms !== undefined && (
                 <div className="flex items-center gap-1.5">
-                  <Bath className="h-3.5 w-3.5 text-[#C3853A]" aria-hidden="true" />
+                  <Bath className="h-3.5 w-3.5 text-[#8F5A22]" aria-hidden="true" />
                   <dt className="sr-only">Banheiros</dt>
                   <dd>
                     {property.bathrooms} {property.bathrooms === 1 ? 'banh.' : 'banhs.'}
@@ -258,7 +258,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
               )}
               {property.parkingSpaces !== undefined && property.parkingSpaces > 0 && (
                 <div className="flex items-center gap-1.5">
-                  <Car className="h-3.5 w-3.5 text-[#C3853A]" aria-hidden="true" />
+                  <Car className="h-3.5 w-3.5 text-[#8F5A22]" aria-hidden="true" />
                   <dt className="sr-only">Vagas</dt>
                   <dd>
                     {property.parkingSpaces} {property.parkingSpaces === 1 ? 'vaga' : 'vagas'}

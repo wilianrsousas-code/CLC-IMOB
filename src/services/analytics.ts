@@ -51,8 +51,41 @@ export function setConsent(choice: ConsentChoice): void {
     // Sem armazenamento local: a escolha vale só nesta visita.
   }
   if (choice === 'aceito') {
+    (window as unknown as Record<string, unknown>)[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
     loadAnalytics();
     trackPageView();
+  } else {
+    stopAnalytics();
+  }
+}
+
+/** Evento que reabre o aviso de cookies (link "Preferências de cookies" no rodapé). */
+export const OPEN_COOKIE_PREFERENCES_EVENT = 'novosolo:preferencias-cookies';
+
+export function openCookiePreferences(): void {
+  window.dispatchEvent(new Event(OPEN_COOKIE_PREFERENCES_EVENT));
+}
+
+/**
+ * Revogação do consentimento (LGPD art. 8º, § 5º): para a medição na hora e apaga os
+ * cookies do Google Analytics deste site.
+ */
+function stopAnalytics(): void {
+  if (!GA_MEASUREMENT_ID) return;
+  (window as unknown as Record<string, unknown>)[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+  loaded = false;
+  try {
+    const host = window.location.hostname;
+    const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`];
+    document.cookie.split(';').forEach((part) => {
+      const name = part.split('=')[0]?.trim();
+      if (!name || !name.startsWith('_ga')) return;
+      domains.forEach((domain) => {
+        document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+      });
+    });
+  } catch {
+    // Sem acesso a cookies: nada a apagar.
   }
 }
 
@@ -61,6 +94,7 @@ export function loadAnalytics(): void {
   if (loaded || !isAnalyticsConfigured || typeof window === 'undefined') return;
   if (getConsent() !== 'aceito') return;
   loaded = true;
+  if (document.querySelector('script[data-novosolo-ga]')) return;
 
   const w = window as AnalyticsWindow;
   w.dataLayer = w.dataLayer || [];
@@ -74,6 +108,7 @@ export function loadAnalytics(): void {
 
   const script = document.createElement('script');
   script.async = true;
+  script.dataset.novosoloGa = '1';
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
   document.head.appendChild(script);
 }

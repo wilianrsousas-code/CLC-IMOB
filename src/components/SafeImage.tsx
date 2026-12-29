@@ -16,7 +16,9 @@ export function SafeImage({
   fallbackTitle = 'Novo Solo',
   loading = 'lazy',
 }: SafeImageProps) {
-  const [failed, setFailed] = useState(false);
+  // Guarda qual endereço falhou: ao trocar de foto (galeria), a nova volta a ser tentada.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = failedSrc !== null && failedSrc === src;
 
   if (failed || !src) {
     return (
@@ -25,7 +27,7 @@ export function SafeImage({
         aria-label={alt}
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F4EADC] via-[#FCF5EE] to-[#EBC79A]/40 p-6 text-center ${className}`}
       >
-        <Building2 className="h-8 w-8 text-[#C3853A]" strokeWidth={1.4} />
+        <Building2 className="h-8 w-8 text-[#8F5A22]" strokeWidth={1.4} />
         <span className="mt-2 font-serif text-lg text-[#3B2614]">{fallbackTitle}</span>
       </div>
     );
@@ -39,7 +41,7 @@ export function SafeImage({
       decoding="async"
       fetchPriority={loading === 'eager' ? 'high' : 'auto'}
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(src)}
       className={className}
     />
   );

@@ -11,3 +11,33 @@
   # (firestore.rules) e em restringir a chave aos domínios do site no Google Cloud.
   # A varredura normal de segredos do Netlify continua ligada.
   SECRETS_SCAN_SMART_DETECTION_ENABLED = "false"
+
+# -----------------------------------------------------------------------------
+# Cabeçalhos de segurança (valem para todas as páginas)
+# -----------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    # Parte da política de conteúdo que já vale (não quebra login, Analytics nem fotos).
+    Content-Security-Policy = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"
+    # Política completa em modo "só relatório": o navegador avisa no console o que seria
+    # bloqueado, sem bloquear. Depois de conferir que nada legítimo aparece, ela pode
+    # virar a política oficial acima.
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://apis.google.com https://*.firebaseapp.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+
+# Arquivos com nome versionado pelo Vite podem ficar em cache por 1 ano.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

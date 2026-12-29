@@ -11,7 +11,7 @@ import { DevelopmentFloorPlan, PartnerDevelopment } from '../types/property';
 function ArchitecturalFloorPlanDiagram({ plan }: { plan: DevelopmentFloorPlan }) {
   return (
     <div className="border border-[#E8DDCD] bg-[#FCF5EE] p-5">
-      <div className="flex items-center justify-between text-xs text-[#7A6A5A]">
+      <div className="flex items-center justify-between text-xs text-[#6B5B4B]">
         <span className="font-medium uppercase tracking-[0.12em] text-[#8F5A22]">
           Esquema de planta ilustrativo
         </span>
@@ -28,7 +28,7 @@ function ArchitecturalFloorPlanDiagram({ plan }: { plan: DevelopmentFloorPlan })
         <rect x="16" y="16" width="328" height="168" stroke="#3B2614" strokeWidth="1.5" fill="#FFFFFF" />
         {/* Varanda */}
         <rect x="16" y="16" width="130" height="44" fill="#FCF5EE" stroke="#C3853A" strokeWidth="1.2" />
-        <text x="81" y="42" textAnchor="middle" fill="#7A6A5A" fontSize="10" fontFamily="Montserrat, sans-serif">
+        <text x="81" y="42" textAnchor="middle" fill="#6B5B4B" fontSize="10" fontFamily="Montserrat, sans-serif">
           {plan.layoutType === 'garden' ? 'TERRAÇO / GARDEN' : 'VARANDA'}
         </text>
         {/* Living */}
@@ -228,7 +228,7 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
                       <h2 className="mt-2 font-serif text-2xl font-medium text-[#3B2614]">
                         {dev.projectName}
                       </h2>
-                      <p className="mt-1 text-xs text-[#7A6A5A]">{dev.developerName}</p>
+                      <p className="mt-1 text-xs text-[#6B5B4B]">{dev.developerName}</p>
                     </div>
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#F4EADC] pt-3 text-xs text-[#5A4A3C]">
                       <span>
@@ -280,13 +280,13 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
                   </h2>
 
                   <p className="mt-2 flex items-center gap-1.5 text-sm text-[#5A4A3C]">
-                    <MapPin className="h-4 w-4 text-[#C3853A]" aria-hidden="true" />
+                    <MapPin className="h-4 w-4 text-[#8F5A22]" aria-hidden="true" />
                     <span>{currentDev.locationNote}</span>
                   </p>
 
                   <dl className="mt-6 grid grid-cols-1 gap-4 border-y border-[#F4EADC] py-5 sm:grid-cols-3 tabular-nums">
                     <div>
-                      <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#7A6A5A]">
+                      <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#6B5B4B]">
                         Tipologias
                       </dt>
                       <dd className="mt-1 text-sm font-semibold text-[#3B2614]">
@@ -294,7 +294,7 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#7A6A5A]">
+                      <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#6B5B4B]">
                         Metragens
                       </dt>
                       <dd className="mt-1 text-sm font-semibold text-[#3B2614]">
@@ -302,7 +302,7 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#7A6A5A]">
+                      <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#6B5B4B]">
                         Referência de valor
                       </dt>
                       <dd className="mt-1 text-sm font-semibold text-[#3B2614]">
@@ -388,7 +388,7 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
                     <h3 className="font-serif text-xl font-medium text-[#3B2614]">
                       Informações comerciais
                     </h3>
-                    <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[#7A6A5A]">
+                    <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[#6B5B4B]">
                       {currentDev.confirmedCommercialInfo.map((info) => (
                         <li key={info}>{info}</li>
                       ))}
@@ -486,7 +486,7 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
                           type="checkbox"
                           checked={consent}
                           onChange={(e) => setConsent(e.target.checked)}
-                          className="mt-0.5 h-4 w-4 accent-[#C3853A]"
+                          className="mt-0.5 h-4 w-4 accent-[#8F5A22]"
                         />
                         <span>
                           Li e estou ciente da{' '}
@@ -516,7 +516,7 @@ export function DevelopmentsPage({ selectedSlug }: DevelopmentsPageProps) {
 
                 {/* Convite institucional a construtoras parceiras */}
                 <div className="border border-[#E8DDCD] bg-[#3B2614] p-6 sm:p-7 text-[#FCF5EE]">
-                  <Building2 className="h-6 w-6 text-[#C3853A]" strokeWidth={1.5} />
+                  <Building2 className="h-6 w-6 text-[#8F5A22]" strokeWidth={1.5} />
                   <h3 className="mt-3 font-serif text-2xl font-medium text-[#FFFFFF]">
                     Parcerias com construtoras e loteadoras
                   </h3>

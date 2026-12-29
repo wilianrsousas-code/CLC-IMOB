@@ -343,7 +343,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
       <div className="flex flex-col gap-4 border border-[#E8DDCD] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1 max-w-md">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#7A6A5A]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#6B5B4B]" />
             <input
               type="text"
               value={search}
@@ -400,7 +400,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-[#7A6A5A] hover:text-[#3B2614]"
+            className="text-[#6B5B4B] hover:text-[#3B2614]"
             aria-label="Fechar aviso"
           >
             <X className="h-3.5 w-3.5" />
@@ -784,7 +784,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 type="checkbox"
                 checked={editor.published}
                 onChange={(e) => setEditor({ ...editor, published: e.target.checked })}
-                className="h-4 w-4 accent-[#C3853A]"
+                className="h-4 w-4 accent-[#8F5A22]"
               />
               <span className="font-medium">Publicar no site imediatamente</span>
             </label>
@@ -793,7 +793,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 type="checkbox"
                 checked={editor.featured}
                 onChange={(e) => setEditor({ ...editor, featured: e.target.checked })}
-                className="h-4 w-4 accent-[#C3853A]"
+                className="h-4 w-4 accent-[#8F5A22]"
               />
               <span className="font-medium">Exibir em destaque na Página Inicial</span>
             </label>
@@ -821,7 +821,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
       {/* Estado vazio com importação opcional */}
       {properties.length === 0 ? (
         <div className="border border-[#E8DDCD] bg-[#FFFFFF] p-10 text-center space-y-4">
-          <Database className="mx-auto h-7 w-7 text-[#C3853A]" strokeWidth={1.5} />
+          <Database className="mx-auto h-7 w-7 text-[#8F5A22]" strokeWidth={1.5} />
           <h3 className="font-serif text-2xl font-medium text-[#3B2614]">
             Nenhum imóvel real cadastrado ainda
           </h3>
@@ -853,7 +853,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
         <div className="border border-[#E8DDCD] bg-[#FFFFFF] overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#E8DDCD] bg-[#FCF5EE] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A6A5A]">
+              <tr className="border-b border-[#E8DDCD] bg-[#FCF5EE] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B5B4B]">
                 <th className="px-4 py-3">Imóvel / Código</th>
                 <th className="px-4 py-3">Tipo &amp; Região</th>
                 <th className="px-4 py-3">Valor / Área</th>
@@ -866,7 +866,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                 <tr key={item.id} className="hover:bg-[#FCF5EE]/40">
                   <td className="px-4 py-4 align-top">
                     <p className="font-medium text-[#3B2614]">{item.title}</p>
-                    <p className="mt-0.5 text-xs text-[#7A6A5A] tabular-nums">
+                    <p className="mt-0.5 text-xs text-[#6B5B4B] tabular-nums">
                       Ref. {item.referenceCode} · /{item.slug}
                     </p>
                   </td>
@@ -883,7 +883,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                       {formatCurrencyBRL(item.price)}
                       {item.priceLabel ? ` ${item.priceLabel}` : ''}
                     </p>
-                    <p className="mt-0.5 text-[#7A6A5A]">{formatArea(item.areaTotal)}</p>
+                    <p className="mt-0.5 text-[#6B5B4B]">{formatArea(item.areaTotal)}</p>
                   </td>
                   <td className="px-4 py-4 align-top text-xs">
                     <div className="flex flex-col gap-1.5 items-start">
@@ -893,7 +893,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                         className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-medium transition-colors ${
                           item.published
                             ? 'border-[#C3853A] bg-[#FCF5EE] text-[#3B2614]'
-                            : 'border-[#E8DDCD] bg-[#FFFFFF] text-[#7A6A5A]'
+                            : 'border-[#E8DDCD] bg-[#FFFFFF] text-[#6B5B4B]'
                         }`}
                       >
                         {item.published ? (
@@ -914,11 +914,11 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                         className={`inline-flex items-center gap-1 text-[11px] transition-colors ${
                           item.featured
                             ? 'font-semibold text-[#8F5A22]'
-                            : 'text-[#7A6A5A] hover:text-[#3B2614]'
+                            : 'text-[#6B5B4B] hover:text-[#3B2614]'
                         }`}
                       >
                         <Star
-                          className={`h-3 w-3 ${item.featured ? 'fill-[#C3853A] text-[#C3853A]' : ''}`}
+                          className={`h-3 w-3 ${item.featured ? 'fill-[#8F5A22] text-[#8F5A22]' : ''}`}
                         />
                         <span>{item.featured ? 'Em destaque' : 'Marcar destaque'}</span>
                       </button>
@@ -960,7 +960,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
                           type="button"
                           onClick={() => setConfirmDeleteId(item.id)}
                           aria-label={`Excluir ${item.title}`}
-                          className="inline-flex items-center justify-center border border-[#E8DDCD] p-1.5 text-[#7A6A5A] hover:border-[#8B2E2E] hover:text-[#8B2E2E]"
+                          className="inline-flex items-center justify-center border border-[#E8DDCD] p-1.5 text-[#6B5B4B] hover:border-[#8B2E2E] hover:text-[#8B2E2E]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -971,7 +971,7 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
               ))}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-xs text-[#7A6A5A]">
+                  <td colSpan={5} className="px-4 py-8 text-center text-xs text-[#6B5B4B]">
                     Nenhum imóvel encontrado para os filtros atuais.
                   </td>
                 </tr>

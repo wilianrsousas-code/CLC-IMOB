@@ -101,7 +101,7 @@ export function FavoritesComparePage() {
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E8DDCD] pb-5">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#8F5A22]">
-                <Scale className="h-4 w-4 text-[#C3853A]" aria-hidden="true" />
+                <Scale className="h-4 w-4 text-[#8F5A22]" aria-hidden="true" />
                 <span>Comparador ({comparedProperties.length}/3)</span>
               </div>
               <h2 className="mt-1 font-serif text-3xl font-medium text-[#3B2614]">
@@ -148,7 +148,7 @@ export function FavoritesComparePage() {
               <table className="w-full min-w-[680px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-[#E8DDCD] bg-[#FCF5EE]/60">
-                    <th className="w-44 p-5 align-top text-xs font-semibold uppercase tracking-[0.12em] text-[#7A6A5A]">
+                    <th className="w-44 p-5 align-top text-xs font-semibold uppercase tracking-[0.12em] text-[#6B5B4B]">
                       Critério
                     </th>
                     {comparedProperties.map((prop) => (
@@ -188,7 +188,7 @@ export function FavoritesComparePage() {
                 </thead>
                 <tbody className="divide-y divide-[#F4EADC] tabular-nums">
                   <tr>
-                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#7A6A5A]">
+                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#6B5B4B]">
                       Finalidade / Tipo
                     </td>
                     {comparedProperties.map((p) => (
@@ -198,7 +198,7 @@ export function FavoritesComparePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#7A6A5A]">
+                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#6B5B4B]">
                       Valor
                     </td>
                     {comparedProperties.map((p) => (
@@ -209,7 +209,7 @@ export function FavoritesComparePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#7A6A5A]">
+                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#6B5B4B]">
                       Valor por m²
                     </td>
                     {comparedProperties.map((p) => (
@@ -221,7 +221,7 @@ export function FavoritesComparePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#7A6A5A]">
+                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#6B5B4B]">
                       Localização
                     </td>
                     {comparedProperties.map((p) => (
@@ -231,7 +231,7 @@ export function FavoritesComparePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#7A6A5A]">
+                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#6B5B4B]">
                       Área total
                     </td>
                     {comparedProperties.map((p) => (
@@ -241,7 +241,7 @@ export function FavoritesComparePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#7A6A5A]">
+                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#6B5B4B]">
                       Dormitórios / Ambientes
                     </td>
                     {comparedProperties.map((p) => (
@@ -261,7 +261,7 @@ export function FavoritesComparePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#7A6A5A]">
+                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#6B5B4B]">
                       Banheiros / Vagas
                     </td>
                     {comparedProperties.map((p) => (
@@ -273,7 +273,7 @@ export function FavoritesComparePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#7A6A5A]">
+                    <td className="p-4 text-xs font-medium uppercase tracking-[0.08em] text-[#6B5B4B]">
                       Ação
                     </td>
                     {comparedProperties.map((p) => (
@@ -299,7 +299,7 @@ export function FavoritesComparePage() {
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E8DDCD] pb-5">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#8F5A22]">
-                <Heart className="h-4 w-4 text-[#C3853A]" aria-hidden="true" />
+                <Heart className="h-4 w-4 text-[#8F5A22]" aria-hidden="true" />
                 <span>Salvos ({favoriteProperties.length})</span>
               </div>
               <h2 className="mt-1 font-serif text-3xl font-medium text-[#3B2614]">

@@ -67,7 +67,8 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
     setFormSubmitted(false);
     setFormError('');
 
-    propertyRepository.getPropertyBySlug(slug).then(async (found) => {
+    const load = async () => {
+      const found = await propertyRepository.getPropertyBySlug(slug);
       if (!active) return;
       setProperty(found);
       if (found) {
@@ -93,8 +94,16 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
         const related = await propertyRepository.getSimilarProperties(found, 3);
         if (active) setSimilar(related);
       }
-      setLoading(false);
-    });
+    };
+
+    // Se a leitura falhar (rede), a página não fica presa em "carregando".
+    load()
+      .catch(() => {
+        if (active) setProperty(null);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
 
     return () => {
       active = false;
@@ -293,7 +302,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
             >
               <Heart
                 className={`h-3.5 w-3.5 ${
-                  isFavorite(property.id) ? 'fill-[#C3853A] text-[#C3853A]' : ''
+                  isFavorite(property.id) ? 'fill-[#8F5A22] text-[#8F5A22]' : ''
                 }`}
               />
               <span>{isFavorite(property.id) ? 'Salvo' : 'Favoritar'}</span>
@@ -391,7 +400,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
               </div>
 
               {activeImage?.caption && (
-                <p className="mt-2.5 text-xs text-[#7A6A5A]">{activeImage.caption}</p>
+                <p className="mt-2.5 text-xs text-[#6B5B4B]">{activeImage.caption}</p>
               )}
 
               {images.length > 1 && (
@@ -442,7 +451,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
               </h1>
 
               <p className="mt-2.5 flex items-center gap-1.5 text-sm text-[#5A4A3C]">
-                <MapPin className="h-4 w-4 text-[#C3853A]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#8F5A22]" aria-hidden="true" />
                 <span>
                   {property.neighborhood}, {property.city} — SP
                 </span>
@@ -451,8 +460,8 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
               {/* Faixa de especificações técnicas */}
               <dl className="mt-7 grid grid-cols-2 gap-4 border-y border-[#F4EADC] py-6 sm:grid-cols-4 tabular-nums">
                 <div>
-                  <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
-                    <Maximize2 className="h-3.5 w-3.5 text-[#C3853A]" />
+                  <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6B5B4B]">
+                    <Maximize2 className="h-3.5 w-3.5 text-[#8F5A22]" />
                     <span>Área total</span>
                   </dt>
                   <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
@@ -462,7 +471,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
 
                 {property.areaBuilt && property.areaBuilt !== property.areaTotal && (
                   <div>
-                    <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
+                    <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#6B5B4B]">
                       Área construída
                     </dt>
                     <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
@@ -475,8 +484,8 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                   <>
                     {property.frontageMeters && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
-                          <Compass className="h-3.5 w-3.5 text-[#C3853A]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6B5B4B]">
+                          <Compass className="h-3.5 w-3.5 text-[#8F5A22]" />
                           <span>Testada</span>
                         </dt>
                         <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
@@ -486,7 +495,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                     )}
                     {property.landPurpose && (
                       <div>
-                        <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
+                        <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#6B5B4B]">
                           Finalidade
                         </dt>
                         <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
@@ -499,7 +508,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                   <>
                     {property.commercialRooms !== undefined && (
                       <div>
-                        <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
+                        <dt className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#6B5B4B]">
                           Ambientes
                         </dt>
                         <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
@@ -509,8 +518,8 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                     )}
                     {property.bathrooms !== undefined && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
-                          <Bath className="h-3.5 w-3.5 text-[#C3853A]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6B5B4B]">
+                          <Bath className="h-3.5 w-3.5 text-[#8F5A22]" />
                           <span>Banheiros</span>
                         </dt>
                         <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
@@ -520,8 +529,8 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                     )}
                     {property.parkingSpaces !== undefined && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
-                          <Car className="h-3.5 w-3.5 text-[#C3853A]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6B5B4B]">
+                          <Car className="h-3.5 w-3.5 text-[#8F5A22]" />
                           <span>Vagas</span>
                         </dt>
                         <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
@@ -534,8 +543,8 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                   <>
                     {property.bedrooms !== undefined && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
-                          <BedDouble className="h-3.5 w-3.5 text-[#C3853A]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6B5B4B]">
+                          <BedDouble className="h-3.5 w-3.5 text-[#8F5A22]" />
                           <span>Dormitórios</span>
                         </dt>
                         <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
@@ -546,8 +555,8 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                     )}
                     {property.bathrooms !== undefined && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
-                          <Bath className="h-3.5 w-3.5 text-[#C3853A]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6B5B4B]">
+                          <Bath className="h-3.5 w-3.5 text-[#8F5A22]" />
                           <span>Banheiros</span>
                         </dt>
                         <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
@@ -557,8 +566,8 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                     )}
                     {property.parkingSpaces !== undefined && (
                       <div>
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#7A6A5A]">
-                          <Car className="h-3.5 w-3.5 text-[#C3853A]" />
+                        <dt className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.1em] uppercase text-[#6B5B4B]">
+                          <Car className="h-3.5 w-3.5 text-[#8F5A22]" />
                           <span>Vagas</span>
                         </dt>
                         <dd className="mt-1.5 text-base font-semibold text-[#3B2614]">
@@ -641,7 +650,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                 <p className="mt-3 text-sm leading-relaxed text-[#5A4A3C]">
                   {property.regionNote}
                 </p>
-                <p className="mt-4 border-t border-[#F4EADC] pt-3 text-xs leading-relaxed text-[#7A6A5A]">
+                <p className="mt-4 border-t border-[#F4EADC] pt-3 text-xs leading-relaxed text-[#6B5B4B]">
                   {property.locationDisclosure}
                 </p>
               </div>
@@ -678,7 +687,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                   )}
                 </dl>
 
-                <ul className="mt-4 space-y-1.5 text-xs leading-relaxed text-[#7A6A5A]">
+                <ul className="mt-4 space-y-1.5 text-xs leading-relaxed text-[#6B5B4B]">
                   {property.commercialNotes.map((note) => (
                     <li key={note}>{note}</li>
                   ))}
@@ -872,7 +881,7 @@ export function PropertyDetailPage({ slug }: PropertyDetailPageProps) {
                         type="checkbox"
                         checked={consent}
                         onChange={(e) => setConsent(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 accent-[#C3853A]"
+                        className="mt-0.5 h-4 w-4 accent-[#8F5A22]"
                       />
                       <span>
                         Estou ciente da{' '}

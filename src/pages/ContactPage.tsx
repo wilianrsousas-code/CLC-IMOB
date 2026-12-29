@@ -263,7 +263,7 @@ export function ContactPage() {
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-[#C3853A]"
+                      className="mt-0.5 h-4 w-4 accent-[#8F5A22]"
                     />
                     <span>
                       Estou ciente da{' '}
@@ -328,7 +328,7 @@ export function ContactPage() {
 
               <ul className="space-y-3 text-sm text-[#5A4A3C]">
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C3853A]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8F5A22]" />
                   <span>
                     Atuação em Franco da Rocha, Caieiras, Francisco Morato, Jundiaí e região da
                     Bacia do Juqueri — SP.
@@ -337,14 +337,14 @@ export function ContactPage() {
 
                 {settings.phoneDisplay && (
                   <li className="flex items-start gap-2.5">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#C3853A]" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#8F5A22]" />
                     <span>{settings.phoneDisplay}</span>
                   </li>
                 )}
 
                 {settings.contactEmail && (
                   <li className="flex items-start gap-2.5">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C3853A]" />
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#8F5A22]" />
                     <a
                       href={`mailto:${settings.contactEmail}`}
                       className="underline decoration-[#C3853A] underline-offset-4 text-[#3B2614]"
@@ -356,21 +356,21 @@ export function ContactPage() {
 
                 {settings.officeAddress && (
                   <li className="flex items-start gap-2.5">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C3853A]" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8F5A22]" />
                     <span>{settings.officeAddress}</span>
                   </li>
                 )}
 
                 {settings.officeHours && (
                   <li className="flex items-start gap-2.5">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#C3853A]" />
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#8F5A22]" />
                     <span>{settings.officeHours}</span>
                   </li>
                 )}
               </ul>
 
               {!settings.phoneDisplay && !settings.contactEmail && !settings.officeAddress && (
-                <p className="border-t border-[#F4EADC] pt-3 text-xs leading-relaxed text-[#7A6A5A]">
+                <p className="border-t border-[#F4EADC] pt-3 text-xs leading-relaxed text-[#6B5B4B]">
                   Telefone comercial, e-mail institucional, endereço de atendimento e registro
                   CRECI são exibidos automaticamente assim que preenchidos no Painel
                   Administrativo.

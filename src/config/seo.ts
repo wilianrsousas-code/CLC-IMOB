@@ -55,7 +55,12 @@ function upsertCanonical(href: string) {
 }
 
 /** Atualiza descrição, endereço canônico e dados de compartilhamento da página aberta. */
-export function applyPageMeta(pathname: string, title: string, description?: string) {
+export function applyPageMeta(
+  pathname: string,
+  title: string,
+  description?: string,
+  notFound = false
+) {
   const desc = description ?? PAGE_DESCRIPTIONS[pathname] ?? DEFAULT_DESCRIPTION;
   const url = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
   upsertMeta('name', 'description', desc);
@@ -63,5 +68,13 @@ export function applyPageMeta(pathname: string, title: string, description?: str
   upsertMeta('property', 'og:description', desc);
   upsertMeta('property', 'og:url', url);
   upsertCanonical(url);
-  upsertMeta('name', 'robots', NOINDEX_PATHS.includes(pathname) ? 'noindex, nofollow' : 'index, follow');
+  upsertMeta(
+    'name',
+    'robots',
+    NOINDEX_PATHS.includes(pathname)
+      ? 'noindex, nofollow'
+      : notFound
+        ? 'noindex, follow'
+        : 'index, follow'
+  );
 }

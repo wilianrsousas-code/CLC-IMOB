@@ -11,6 +11,7 @@ import { fetchActiveCampaignsLive } from '../services/firestoreService';
 import { propertyRepository } from '../services/propertyRepository';
 import { CampaignRecord } from '../types/admin';
 import { PropertyListing } from '../types/property';
+import { safeExternalUrl, safeInternalPath } from '../utils/safeUrl';
 
 const CATEGORY_CARDS = [
   {
@@ -189,8 +190,8 @@ export function HomePage() {
             >
               {campaigns.slice(0, 2).map((camp) => {
                 const isWhatsApp = camp.ctaTarget.toLowerCase() === 'whatsapp';
-                const isExternal =
-                  camp.ctaTarget.startsWith('http://') || camp.ctaTarget.startsWith('https://');
+                const externalUrl = safeExternalUrl(camp.ctaTarget);
+                const isExternal = externalUrl.length > 0;
 
                 return (
                   <div
@@ -198,7 +199,7 @@ export function HomePage() {
                     className="flex flex-col justify-between gap-6 border border-[#E8DDCD] bg-[#FCF5EE] p-7 sm:flex-row sm:items-center sm:p-8"
                   >
                     <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#7A6A5A]">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#6B5B4B]">
                         <span className="font-semibold tracking-[0.16em] uppercase text-[#8F5A22]">
                           {camp.eyebrow || 'Campanha Novo Solo'}
                         </span>
@@ -240,7 +241,7 @@ export function HomePage() {
                         </button>
                       ) : isExternal ? (
                         <a
-                          href={camp.ctaTarget}
+                          href={externalUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex min-h-[44px] items-center gap-2 bg-[#3B2614] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#4A3626] whitespace-nowrap"
@@ -250,7 +251,7 @@ export function HomePage() {
                         </a>
                       ) : (
                         <AppLink
-                          to={camp.ctaTarget.startsWith('/') ? camp.ctaTarget : '/imoveis'}
+                          to={safeInternalPath(camp.ctaTarget, '/imoveis')}
                           className="inline-flex min-h-[44px] items-center gap-2 bg-[#3B2614] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#4A3626] whitespace-nowrap"
                         >
                           <span>{camp.ctaLabel}</span>
@@ -333,7 +334,7 @@ export function HomePage() {
                 Seleção de oportunidades na região
               </h2>
               {isShowingDemoCatalog && (
-                <p className="mt-2 text-xs leading-relaxed text-[#7A6A5A]">
+                <p className="mt-2 text-xs leading-relaxed text-[#6B5B4B]">
                   Exibindo registros demonstrativos iniciais. Assim que os primeiros imóveis reais
                   forem publicados no Painel Administrativo, eles assumirão automaticamente o
                   catálogo oficial.
@@ -463,7 +464,7 @@ export function HomePage() {
                         <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{city.state}</span>
                       </span>
-                      <span className="tabular-nums text-[#7A6A5A]">
+                      <span className="tabular-nums text-[#6B5B4B]">
                         {count} {count === 1 ? 'registro' : 'registros'}
                       </span>
                     </div>
@@ -471,7 +472,7 @@ export function HomePage() {
                     <h3 className="mt-4 font-serif text-2xl font-medium text-[#3B2614] transition-colors group-hover:text-[#8F5A22]">
                       {city.name}
                     </h3>
-                    <p className="mt-1 text-xs font-medium text-[#7A6A5A]">{city.microregion}</p>
+                    <p className="mt-1 text-xs font-medium text-[#6B5B4B]">{city.microregion}</p>
                     <p className="mt-4 text-sm leading-relaxed text-[#5A4A3C]">
                       {city.description}
                     </p>
@@ -510,7 +511,7 @@ export function HomePage() {
               <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 {PILLARS.map((pillar) => (
                   <div key={pillar.number} className="border-t border-[#E8DDCD] pt-5">
-                    <span className="font-serif text-lg font-medium text-[#C3853A] tabular-nums">
+                    <span className="font-serif text-lg font-medium text-[#8F5A22] tabular-nums">
                       {pillar.number}.
                     </span>
                     <h3 className="mt-1 font-serif text-2xl font-medium text-[#3B2614]">

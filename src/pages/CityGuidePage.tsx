@@ -86,7 +86,7 @@ export function CityGuidePage({ citySlug }: CityGuidePageProps) {
               <h1 className="mt-3 font-serif text-4xl leading-tight font-medium text-[#3B2614] sm:text-5xl">
                 Imóveis em {cityInfo.name}
               </h1>
-              <p className="mt-2 font-serif text-xl italic text-[#7A6A5A]">{cityInfo.headline}</p>
+              <p className="mt-2 font-serif text-xl italic text-[#6B5B4B]">{cityInfo.headline}</p>
               <p className="mt-4 max-w-2xl text-sm leading-[1.8] text-[#5A4A3C] sm:text-base">
                 {cityInfo.description}
               </p>
@@ -97,7 +97,7 @@ export function CityGuidePage({ citySlug }: CityGuidePageProps) {
                   <span key={item} className="inline-flex items-center gap-4">
                     <span className="font-medium text-[#3B2614]">{item}</span>
                     {idx < cityInfo.highlights.length - 1 && (
-                      <span aria-hidden="true" className="text-[#C3853A]">
+                      <span aria-hidden="true" className="text-[#8F5A22]">
                         ·
                       </span>
                     )}
@@ -141,7 +141,7 @@ export function CityGuidePage({ citySlug }: CityGuidePageProps) {
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8F5A22]">
                 Explorar por bairro em {cityInfo.name}
               </p>
-              <p className="mt-1 text-xs text-[#7A6A5A]">
+              <p className="mt-1 text-xs text-[#6B5B4B]">
                 Selecione um bairro para filtrar rapidamente os registros disponíveis.
               </p>
             </div>
@@ -187,7 +187,7 @@ export function CityGuidePage({ citySlug }: CityGuidePageProps) {
         </div>
 
         {siteConfig.data.isDemoMode && (
-          <p className="mt-4 text-xs text-[#7A6A5A]">
+          <p className="mt-4 text-xs text-[#6B5B4B]">
             Exibindo registros demonstrativos para {cityInfo.name}. Novos imóveis oficiais serão
             incorporados continuamente ao catálogo regional.
           </p>

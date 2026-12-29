@@ -253,7 +253,7 @@ export function AdminDashboardPage() {
               <h1 className="mt-1 font-serif text-3xl font-medium text-[#3B2614] sm:text-4xl">
                 Central Administrativa
               </h1>
-              <p className="mt-1 text-xs text-[#7A6A5A]">
+              <p className="mt-1 text-xs text-[#6B5B4B]">
                 Conectado como <span className="font-medium text-[#3B2614]">{user.email}</span>
               </p>
             </div>
@@ -280,7 +280,7 @@ export function AdminDashboardPage() {
           {/* Indicadores rápidos */}
           <div className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4 tabular-nums">
             <div className="border border-[#E8DDCD] bg-[#FCF5EE]/60 p-4">
-              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7A6A5A]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6B5B4B]">
                 Imóveis publicados
               </p>
               <p className="mt-1 font-serif text-3xl font-medium text-[#3B2614]">
@@ -288,13 +288,13 @@ export function AdminDashboardPage() {
               </p>
             </div>
             <div className="border border-[#E8DDCD] bg-[#FCF5EE]/60 p-4">
-              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7A6A5A]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6B5B4B]">
                 Rascunhos salvos
               </p>
               <p className="mt-1 font-serif text-3xl font-medium text-[#3B2614]">{draftCount}</p>
             </div>
             <div className="border border-[#E8DDCD] bg-[#FCF5EE]/60 p-4">
-              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7A6A5A]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6B5B4B]">
                 Campanhas ativas
               </p>
               <p className="mt-1 font-serif text-3xl font-medium text-[#3B2614]">
@@ -302,7 +302,7 @@ export function AdminDashboardPage() {
               </p>
             </div>
             <div className="border border-[#E8DDCD] bg-[#FCF5EE]/60 p-4">
-              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7A6A5A]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6B5B4B]">
                 Novos atendimentos
               </p>
               <p className="mt-1 font-serif text-3xl font-medium text-[#8F5A22]">{newLeadsCount}</p>
@@ -325,13 +325,13 @@ export function AdminDashboardPage() {
                   className={`inline-flex items-center gap-2 border-b-2 pb-4 text-xs font-semibold uppercase tracking-[0.1em] transition-colors whitespace-nowrap ${
                     isActive
                       ? 'border-[#C3853A] text-[#3B2614]'
-                      : 'border-transparent text-[#7A6A5A] hover:text-[#3B2614]'
+                      : 'border-transparent text-[#6B5B4B] hover:text-[#3B2614]'
                   }`}
                 >
                   <Icon className="h-4 w-4 text-[#8F5A22]" />
                   <span>{tab.label}</span>
                   {tab.count !== undefined && (
-                    <span className="tabular-nums text-[11px] font-normal text-[#7A6A5A]">
+                    <span className="tabular-nums text-[11px] font-normal text-[#6B5B4B]">
                       ({tab.count})
                     </span>
                   )}

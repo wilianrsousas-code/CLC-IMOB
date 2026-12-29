@@ -103,7 +103,7 @@ export function PropertyFinancingWidget({ property }: PropertyFinancingWidgetPro
       <div className="flex flex-col gap-3 border-b border-[#F4EADC] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex items-center gap-2 text-xs font-medium tracking-[0.16em] uppercase text-[#8F5A22]">
-            <Calculator className="h-4 w-4 text-[#C3853A]" aria-hidden="true" />
+            <Calculator className="h-4 w-4 text-[#8F5A22]" aria-hidden="true" />
             <span>Planejamento financeiro do imóvel</span>
           </div>
           <h2 className="mt-1.5 font-serif text-2xl font-medium text-[#3B2614] sm:text-3xl">
@@ -140,7 +140,7 @@ export function PropertyFinancingWidget({ property }: PropertyFinancingWidgetPro
               step={250}
               value={monthlyIncome}
               onChange={(e) => setMonthlyIncome(Number(e.target.value))}
-              className="mt-2.5 h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#C3853A]"
+              className="mt-2.5 h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#8F5A22]"
             />
           </div>
 
@@ -162,7 +162,7 @@ export function PropertyFinancingWidget({ property }: PropertyFinancingWidgetPro
               step={5000}
               value={downPaymentAndFgts}
               onChange={(e) => setDownPaymentAndFgts(Number(e.target.value))}
-              className="mt-2.5 h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#C3853A]"
+              className="mt-2.5 h-1.5 w-full cursor-pointer appearance-none bg-[#E8DDCD] accent-[#8F5A22]"
             />
           </div>
 
@@ -218,11 +218,11 @@ export function PropertyFinancingWidget({ property }: PropertyFinancingWidgetPro
               </p>
               <p className="mt-1 font-sans text-2xl font-semibold text-[#3B2614] tabular-nums">
                 {formatCurrencyBRL(simulation.selectedFirstInstallment)}
-                <span className="text-xs font-normal text-[#7A6A5A]"> / mês</span>
+                <span className="text-xs font-normal text-[#6B5B4B]"> / mês</span>
               </p>
             </div>
             <div className="text-right tabular-nums">
-              <p className="text-[11px] uppercase tracking-[0.08em] text-[#7A6A5A]">
+              <p className="text-[11px] uppercase tracking-[0.08em] text-[#6B5B4B]">
                 Comprometimento
               </p>
               <p className={`text-xl font-semibold ${statusConfig.text}`}>
@@ -243,7 +243,7 @@ export function PropertyFinancingWidget({ property }: PropertyFinancingWidgetPro
                 aria-hidden="true"
               />
             </div>
-            <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#7A6A5A] tabular-nums">
+            <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#6B5B4B] tabular-nums">
               <span>Financiado: {formatCurrencyBRL(simulation.financedAmount)}</span>
               <span>Teto 30%: {formatCurrencyBRL(simulation.maxAllowedInstallment)}</span>
             </div>
@@ -265,7 +265,7 @@ export function PropertyFinancingWidget({ property }: PropertyFinancingWidgetPro
         </div>
       </div>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-[#7A6A5A]">
+      <p className="mt-4 text-[11px] leading-relaxed text-[#6B5B4B]">
         Estimativa educativa com taxa referencial de ~{(simulation.effectiveAnnualRate * 100).toFixed(2)}%
         a.a. Valores finais, CET, seguros e aprovação dependem de análise oficial da instituição
         financeira.
