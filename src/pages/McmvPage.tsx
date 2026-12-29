@@ -174,11 +174,10 @@ export function McmvPage() {
                   </div>
                   <div>
                     <dt className="uppercase tracking-[0.08em] text-[#7A6A5A]">
-                      Taxa de referência inicial
+                      Juros oficiais (Sul, Sudeste e Centro-Oeste)
                     </dt>
                     <dd className="mt-1 text-sm font-medium text-[#8F5A22]">
-                      ~{(bracket.baseAnnualRate * 100).toFixed(2)}% a.a.
-                      {bracket.fgtsDiscount > 0 ? ' (menor para cotista FGTS)' : ''}
+                      {bracket.rateRangeLabel}
                     </dd>
                   </div>
                 </dl>

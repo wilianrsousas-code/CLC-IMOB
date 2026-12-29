@@ -125,7 +125,7 @@ export const MCMV_FAQ_ITEMS: McmvFaqItem[] = [
     category: 'fgts',
     question: 'Quem tem direito ao subsídio do governo e preciso devolver esse valor?',
     answer:
-      'O subsídio é um desconto concedido pelo governo federal principalmente para as Faixas 1 e 2, calculado conforme renda familiar, composição familiar e município. Esse valor não precisa ser devolvido enquanto cumpridas as regras do contrato habitacional. Na Faixa 3 e na Faixa 4 não há subsídio direto, mas há juros diferenciados.',
+      'O subsídio é um desconto do governo federal para famílias com renda de até R$ 5.000 (Faixas 1 e 2). Ele pode chegar a R$ 55 mil (R$ 65 mil na Região Norte) e é maior para quem tem renda menor, considerando também o município. Esse valor não precisa ser devolvido enquanto as regras do contrato forem cumpridas. Na Faixa 3 e na Classe Média não há subsídio, mas os juros são menores que os do mercado. Fonte: Ministério das Cidades.',
   },
   {
     id: 'faq-entrada-zero',
