@@ -8,11 +8,19 @@
  * e aprovação de crédito dependem exclusivamente de análise oficial da Caixa Econômica
  * Federal ou instituição financeira habilitada.
  *
- * Faixas de renda e tetos de imóvel: Portaria MCID nº 333/2026 (DOU 01/04/2026), operada pela
- * Caixa desde 22/04/2026. Fontes: gov.br/secom (notícia de 04/2026) e Agência Gov (22/04/2026).
- * Faixas 1 e 2: teto regional de até R$ 275 mil, conforme o porte do município (usamos o máximo).
- * As taxas de juros e a curva de subsídio abaixo NÃO foram atualizadas com a portaria: são
- * apenas referência educativa e precisam ser conferidas na tabela atual da Caixa.
+ * Fontes oficiais (conferidas em 29/12/2026):
+ * - Faixas de renda: Portaria MCID nº 333, de 30/03/2026 (DOU 01/04/2026).
+ * - Juros, tetos e subsídio: página "Minha Casa, Minha Vida - Linha Financiada" do Ministério
+ *   das Cidades (gov.br/cidades), atualizada em 28/10/2026. Usamos a coluna S/SE/CO, porque o
+ *   site atende municípios de SP. Cotista do FGTS tem juros menores só nas faixas de renda que
+ *   a tabela oficial separa (até R$ 3.500).
+ * - Teto das Faixas 1 e 2: de R$ 210 mil a R$ 275 mil conforme o município (tabela da Caixa
+ *   por município). Usamos R$ 275 mil, o máximo; o teto real da cidade pode ser menor.
+ * - Subsídio: até R$ 55 mil fora da Região Norte, para renda até R$ 5.000. A fórmula oficial
+ *   não é pública: a curva abaixo é só uma estimativa do site.
+ * - Em 17/12/2026 o Conselho Curador do FGTS aprovou juros menores (Faixa 3 de R$ 5.000 a
+ *   R$ 7.600: 7,5%; Classe Média até R$ 11.600: 9%) e tetos maiores para as Faixas 1 e 2
+ *   (até R$ 290 mil), ainda sem data de vigência publicada. NÃO aplicados aqui.
  */
 
 export type McmvBracketId = 'faixa-1' | 'faixa-2' | 'faixa-3' | 'faixa-4' | 'sbpe';
@@ -37,6 +45,7 @@ export interface McmvBracketInfo {
   incomeRangeLabel: string;
   propertyCap: number;
   baseAnnualRate: number;
+  rateRangeLabel: string;
   fgtsDiscount: number;
   eligibleForSubsidy: boolean;
   isMcmv: boolean;
@@ -75,6 +84,27 @@ export interface McmvSimulationResult {
   suggestions: ViabilityAction[];
 }
 
+/**
+ * Juros nominais oficiais (a.a.), coluna S/SE/CO da tabela do Ministério das Cidades
+ * (atualizada em 28/10/2026). "cotista" vale só onde a tabela separa cotista de não cotista.
+ */
+const OFFICIAL_RATE_TABLE_SE: { maxIncome: number; cotista: number; naoCotista: number }[] = [
+  { maxIncome: 2160, cotista: 0.0425, naoCotista: 0.0475 },
+  { maxIncome: 2850, cotista: 0.045, naoCotista: 0.05 },
+  { maxIncome: 3200, cotista: 0.0475, naoCotista: 0.0525 },
+  { maxIncome: 3500, cotista: 0.05, naoCotista: 0.055 },
+  { maxIncome: 4000, cotista: 0.06, naoCotista: 0.06 },
+  { maxIncome: 5000, cotista: 0.07, naoCotista: 0.07 },
+  { maxIncome: 9600, cotista: 0.0816, naoCotista: 0.0816 },
+  { maxIncome: 13000, cotista: 0.1, naoCotista: 0.1 },
+];
+
+export function officialMcmvRate(totalIncome: number, cotistaFgts: boolean): number | null {
+  const row = OFFICIAL_RATE_TABLE_SE.find((r) => totalIncome <= r.maxIncome);
+  if (!row) return null;
+  return cotistaFgts ? row.cotista : row.naoCotista;
+}
+
 export const MCMV_BRACKETS: McmvBracketInfo[] = [
   {
     id: 'faixa-1',
@@ -82,6 +112,7 @@ export const MCMV_BRACKETS: McmvBracketInfo[] = [
     incomeRangeLabel: 'Até R$ 3.200 / mês',
     propertyCap: 275000,
     baseAnnualRate: 0.0475,
+    rateRangeLabel: '4,25% a 5,25% a.a. (menor para cotista FGTS)',
     fgtsDiscount: 0.005,
     eligibleForSubsidy: true,
     isMcmv: true,
@@ -92,7 +123,8 @@ export const MCMV_BRACKETS: McmvBracketInfo[] = [
     name: 'Faixa 2',
     incomeRangeLabel: 'R$ 3.200,01 a R$ 5.000 / mês',
     propertyCap: 275000,
-    baseAnnualRate: 0.065,
+    baseAnnualRate: 0.055,
+    rateRangeLabel: '5,00% a 7,00% a.a., conforme a renda',
     fgtsDiscount: 0.005,
     eligibleForSubsidy: true,
     isMcmv: true,
@@ -104,10 +136,11 @@ export const MCMV_BRACKETS: McmvBracketInfo[] = [
     incomeRangeLabel: 'R$ 5.000,01 a R$ 9.600 / mês',
     propertyCap: 400000,
     baseAnnualRate: 0.0816,
-    fgtsDiscount: 0.005,
+    rateRangeLabel: '8,16% a.a.',
+    fgtsDiscount: 0,
     eligibleForSubsidy: false,
     isMcmv: true,
-    shortNote: 'Sem subsídio direto, mas com taxas abaixo do mercado tradicional e uso do FGTS.',
+    shortNote: 'Sem subsídio direto, mas com juros abaixo do mercado tradicional. O FGTS pode ser usado na entrada.',
   },
   {
     id: 'faixa-4',
@@ -115,6 +148,7 @@ export const MCMV_BRACKETS: McmvBracketInfo[] = [
     incomeRangeLabel: 'R$ 9.600,01 a R$ 13.000 / mês',
     propertyCap: 600000,
     baseAnnualRate: 0.1,
+    rateRangeLabel: '10,00% a.a.',
     fgtsDiscount: 0,
     eligibleForSubsidy: false,
     isMcmv: true,
@@ -128,6 +162,7 @@ const SBPE_FALLBACK: McmvBracketInfo = {
   incomeRangeLabel: 'Acima de R$ 13.000 / mês',
   propertyCap: 1500000,
   baseAnnualRate: 0.1099,
+  rateRangeLabel: '~10,99% a.a. (estimativa de mercado, não oficial)',
   fgtsDiscount: 0,
   eligibleForSubsidy: false,
   isMcmv: false,
@@ -200,10 +235,9 @@ export function simulateMcmv(input: McmvSimulationInput): McmvSimulationResult {
   const exceedsPropertyCap = bracket.isMcmv && propertyValue > bracket.propertyCap;
 
   // Se o imóvel ultrapassa o teto da faixa atual mas cabe em outra faixa MCMV, sinalizamos claramente
-  const effectiveAnnualRate = Math.max(
-    bracket.baseAnnualRate - (input.hasFgts3Years ? bracket.fgtsDiscount : 0),
-    0.04
-  );
+  // Juros oficiais por renda (tabela S/SE/CO); fora do MCMV, estimativa de mercado.
+  const officialRate = bracket.isMcmv ? officialMcmvRate(totalIncome, input.hasFgts3Years) : null;
+  const effectiveAnnualRate = officialRate ?? bracket.baseAnnualRate;
   const monthlyRate = Math.pow(1 + effectiveAnnualRate, 1 / 12) - 1;
 
   const estimatedSubsidy =
