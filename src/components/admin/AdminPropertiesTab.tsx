@@ -29,6 +29,31 @@ import { deleteStoredPhoto, isStoredPhoto } from '../../services/photoStore';
 import { AdminPhotoPicker } from './AdminPhotoPicker';
 import { LandPurpose, PropertyCategory, PropertyPurpose } from '../../types/property';
 
+/**
+ * Traduz o erro do banco em uma frase que diga o que fazer, com o motivo técnico no fim
+ * (ajuda a descobrir o problema sem abrir o console do navegador).
+ */
+function describeSaveError(err: unknown): string {
+  let raw = err instanceof Error ? err.message : String(err);
+  try {
+    const parsed = JSON.parse(raw) as { error?: string };
+    if (parsed.error) raw = parsed.error;
+  } catch {
+    // mensagem já é texto simples
+  }
+  const lower = raw.toLowerCase();
+  if (lower.includes('permission') || lower.includes('insufficient')) {
+    return `O banco recusou o cadastro. Confira se todos os campos estão dentro dos limites e se você entrou com uma conta da equipe. Detalhe técnico: ${raw}`;
+  }
+  if (lower.includes('offline') || lower.includes('unavailable') || lower.includes('network')) {
+    return 'Sem conexão com o banco agora. Confira a internet e tente de novo.';
+  }
+  if (lower.includes('exceeds') || lower.includes('too large') || lower.includes('maximum')) {
+    return `O anúncio ficou grande demais para o banco. Tente com menos texto ou menos fotos. Detalhe técnico: ${raw}`;
+  }
+  return `Não foi possível salvar o imóvel. Detalhe técnico: ${raw}`;
+}
+
 const PRESET_GALLERY = [
   { label: 'Residência contemporânea', url: MEDIA_ASSETS.heroResidence },
   { label: 'Casa moderna', url: MEDIA_ASSETS.casaContemporanea },
@@ -304,11 +329,8 @@ export function AdminPropertiesTab({ properties }: AdminPropertiesTabProps) {
           ? 'Imóvel atualizado e sincronizado com o site.'
           : 'Novo imóvel cadastrado no banco de dados com sucesso.',
       });
-    } catch {
-      setFeedback({
-        type: 'err',
-        text: 'Não foi possível salvar o imóvel. Verifique os campos obrigatórios e tente novamente.',
-      });
+    } catch (err) {
+      setFeedback({ type: 'err', text: describeSaveError(err) });
     } finally {
       setSaving(false);
     }

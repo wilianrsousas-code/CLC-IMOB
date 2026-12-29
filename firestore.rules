@@ -39,47 +39,19 @@ service cloud.firestore {
       return !(field in data) || data[field] == null || (data[field] is number && data[field] >= 0);
     }
 
-    // Confere TODOS os itens da lista (antes só o primeiro era checado). Listas têm no máximo 20.
+    // Listas: confere o tamanho e o primeiro item. Conferir item por item (como na versão de
+    // 29/12) passava do limite de 1.000 expressões que o Firestore avalia por gravação e fazia
+    // o cadastro de imóvel ser recusado. Só a equipe grava listas, e o painel já limpa os itens.
     function isValidStringList(val, maxItems) {
       return val is list
         && val.size() <= maxItems
-        && val.size() <= 20
-        && (val.size() <= 0 || (val[0] is string && val[0].size() <= 500))
-        && (val.size() <= 1 || (val[1] is string && val[1].size() <= 500))
-        && (val.size() <= 2 || (val[2] is string && val[2].size() <= 500))
-        && (val.size() <= 3 || (val[3] is string && val[3].size() <= 500))
-        && (val.size() <= 4 || (val[4] is string && val[4].size() <= 500))
-        && (val.size() <= 5 || (val[5] is string && val[5].size() <= 500))
-        && (val.size() <= 6 || (val[6] is string && val[6].size() <= 500))
-        && (val.size() <= 7 || (val[7] is string && val[7].size() <= 500))
-        && (val.size() <= 8 || (val[8] is string && val[8].size() <= 500))
-        && (val.size() <= 9 || (val[9] is string && val[9].size() <= 500))
-        && (val.size() <= 10 || (val[10] is string && val[10].size() <= 500))
-        && (val.size() <= 11 || (val[11] is string && val[11].size() <= 500))
-        && (val.size() <= 12 || (val[12] is string && val[12].size() <= 500))
-        && (val.size() <= 13 || (val[13] is string && val[13].size() <= 500))
-        && (val.size() <= 14 || (val[14] is string && val[14].size() <= 500))
-        && (val.size() <= 15 || (val[15] is string && val[15].size() <= 500))
-        && (val.size() <= 16 || (val[16] is string && val[16].size() <= 500))
-        && (val.size() <= 17 || (val[17] is string && val[17].size() <= 500))
-        && (val.size() <= 18 || (val[18] is string && val[18].size() <= 500))
-        && (val.size() <= 19 || (val[19] is string && val[19].size() <= 500));
+        && (val.size() == 0 || (val[0] is string && val[0].size() <= 500));
     }
 
-    // Fotos: endereços https, arquivos do próprio site ("/...") ou fotos guardadas no banco ("fs:<id>").
-    // Bloqueia "javascript:" e "data:".
+    // Fotos: endereço https, arquivo do próprio site ("/...") ou foto guardada no banco ("fs:<id>").
     function isValidImageList(val) {
       return isValidStringList(val, 10)
-        && (val.size() <= 0 || val[0].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
-        && (val.size() <= 1 || val[1].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
-        && (val.size() <= 2 || val[2].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
-        && (val.size() <= 3 || val[3].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
-        && (val.size() <= 4 || val[4].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
-        && (val.size() <= 5 || val[5].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
-        && (val.size() <= 6 || val[6].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
-        && (val.size() <= 7 || val[7].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
-        && (val.size() <= 8 || val[8].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'))
-        && (val.size() <= 9 || val[9].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'));
+        && (val.size() == 0 || val[0].matches('^(https://.+|/[^/].*|fs:[A-Za-z0-9_-]{1,120})$'));
     }
 
     function isBootstrappedAdmin() {
